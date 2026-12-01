@@ -1,5 +1,13 @@
 name: validate
 
+# Push and pull_request keep their path filters. The weekly refresh commits
+# with the default GITHUB_TOKEN, and GitHub does not start push workflows
+# from that token, so those commits never matched the triggers below
+# (validate last ran on 2026-07-27). workflow_run fires when the refresh
+# workflow finishes — success, failure, or a no-op week — without a new
+# secret. Checkout uses the refresh's branch tip, not workflow_run.head_sha:
+# head_sha is the commit the refresh started on, before any bot commit.
+
 on:
   push:
     branches: [main]
@@ -20,12 +28,36 @@ on:
       - 'outputs/ranked_*.csv'
       - 'pyproject.toml'
       - '.github/workflows/validate.yml'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Refresh pipeline (weekly)"]
+    types:
+      - completed
+
+permissions:
+  contents: read
 
 jobs:
   validate-smiles:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # push / pull_request / workflow_dispatch: github.ref (PR merge ref
+          # or branch). workflow_run: branch tip, which includes the refresh
+          # bot commit that head_sha does not.
+          ref: "${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref }}"
+
+      - name: Note refresh follow-up
+        if: github.event_name == 'workflow_run'
+        run: |
+          {
+            echo "## Follow-up to weekly refresh"
+            echo ""
+            echo "Triggered because [\`${{ github.event.workflow_run.name }}\`](${{ github.event.workflow_run.html_url }}) completed with conclusion \`${{ github.event.workflow_run.conclusion }}\`."
+            echo ""
+            echo "Checked out \`${{ github.event.workflow_run.head_branch }}\` at \`$(git rev-parse --short HEAD)\` (branch tip, including any refresh-bot commit)."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -52,6 +84,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: "${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref }}"
 
       - name: Set up Python
         uses: actions/setup-python@v5

@@ -115,7 +115,10 @@ information so a clinician + patient pair can make the call.
 If you have a route + compound + onset pattern that has worked or
 hasn't worked for you, please submit a
 [response observation](../.github/ISSUE_TEMPLATE/response_observation.md).
-Anonymous by design. We aggregate the patterns; no PHI.
+Anonymous by design. We aggregate the patterns; no PHI. The canonical
+filled-in example is
+[issue #1](https://github.com/mrdulasolutions/MCAS.Opensource/issues/1)
+(buccal diphenhydramine, ~10 min onset).
 
 ## References
 

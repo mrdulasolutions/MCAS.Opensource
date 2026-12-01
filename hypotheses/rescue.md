@@ -100,6 +100,8 @@ surfaces the information for a clinician + patient pair to decide.
 Anonymous response observations (compound + route + onset patterns
 patients have personally found useful) are tracked via the
 [response-observation issue template](../.github/ISSUE_TEMPLATE/response_observation.md).
+The canonical filled-in example is
+[issue #1](https://github.com/mrdulasolutions/MCAS.Opensource/issues/1).
 The aggregate data informs future ranking refinements.
 
 ## Wet-lab validation

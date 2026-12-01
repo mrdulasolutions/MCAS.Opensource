@@ -1,5 +1,10 @@
 # Disclaimers
 
+This repository contains hypothesis-generation tooling and in silico predictions
+for research and educational purposes only. It is not medical advice, not a
+substitute for clinical care, and must not be used to self-diagnose or
+self-treat MCAS, MCAD, or any other condition.
+
 ## This is not medical advice.
 
 This repository contains **hypothesis-generation tooling** and **in silico

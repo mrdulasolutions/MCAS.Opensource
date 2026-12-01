@@ -19,9 +19,10 @@
 [![Live viewer](https://img.shields.io/badge/%F0%9F%A4%97_HF_Spaces-live_viewer-blue)](https://huggingface.co/spaces/MRDula/openmcas-browser)
 [![A2A Agent Card](https://img.shields.io/badge/A2A-agent_card-orange)](AGENT_CARD.md)
 
-> ⚠️ **Not medical advice.** Computational hypotheses + in silico predictions
-> only. Not a substitute for clinical care. Do not self-treat.
-> See [docs/disclaimers.md](docs/disclaimers.md).
+> ⚠️ **Not medical advice.** Hypothesis-generation tooling and in silico
+> predictions for research and educational purposes only. Not a substitute
+> for clinical care. Do not self-diagnose or self-treat MCAS, MCAD, or any
+> other condition. Full text: [docs/disclaimers.md](docs/disclaimers.md).
 
 ## What this is, in one paragraph
 
@@ -220,6 +221,7 @@ docs/                   Methods, disclaimers, wet-lab protocols, contributing, F
 
 ## Contribute
 
+[CONTRIBUTING.md](CONTRIBUTING.md) ·
 [Add a compound](.github/ISSUE_TEMPLATE/compound_suggestion.md) ·
 [Report a trigger](.github/ISSUE_TEMPLATE/trigger_report.md) ·
 [Propose a hypothesis](.github/ISSUE_TEMPLATE/hypothesis_proposal.md) ·
@@ -227,12 +229,15 @@ docs/                   Methods, disclaimers, wet-lab protocols, contributing, F
 [Nonprofit partnership](.github/ISSUE_TEMPLATE/nonprofit_partnership.md) ·
 [Wet-lab pre-registration](.github/ISSUE_TEMPLATE/wet_lab_preregistration.md)
 
+Full guide: [docs/how_to_contribute.md](docs/how_to_contribute.md).
+
 Or in [Claude Code](https://claude.ai/code), use one of the bundled skills:
 `/openmcas-add-compound`, `/openmcas-report-trigger`,
 `/openmcas-run-experiment`, `/openmcas-new-experiment-report`. See [.claude/README.md](.claude/README.md).
 
 ### Code of Conduct + governance
 
+[CONTRIBUTING.md](CONTRIBUTING.md) ·
 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) ·
 [SECURITY.md](SECURITY.md) ·
 [ROADMAP.md](ROADMAP.md) ·
@@ -253,7 +258,11 @@ explainers live in the [**OpenMCAS wiki**](https://github.com/mrdulasolutions/MC
 
 Anonymous reports of what compound + route + dose pattern has worked
 or hasn't worked are tracked via the [response observation issue template](.github/ISSUE_TEMPLATE/response_observation.md).
-No PHI; pattern-level data only. See an [example issue](https://github.com/mrdulasolutions/MCAS.Opensource/issues/1).
+No PHI; pattern-level data only.
+
+**Canonical example:** [issue #1 — Buccal diphenhydramine, ~10 min onset](https://github.com/mrdulasolutions/MCAS.Opensource/issues/1).
+That issue is the reference for how to file a response observation: compound,
+route, onset, what did not work, and no identifying detail. Match its shape.
 
 ### Agent2Agent (A2A) protocol
 
@@ -299,5 +308,7 @@ Quarterly Zenodo DOI snapshots are on the [roadmap](ROADMAP.md).
 
 ## License
 
-MIT. Fork it, remix it, publish on bioRxiv, run wet-lab assays, build
+[MIT](LICENSE). Fork it, remix it, publish on bioRxiv, run wet-lab assays, build
 better. Attribution appreciated, not required.
+
+Not medical advice. [docs/disclaimers.md](docs/disclaimers.md).

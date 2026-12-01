@@ -87,9 +87,12 @@ starting.
 
 ## CI
 
-`.github/workflows/validate.yml` runs `validate_smiles.py` on PRs touching
-`data/compounds/`. We will expand CI to cover the full pipeline once
-runtimes are predictable.
+`.github/workflows/validate.yml` runs `validate_smiles.py` and
+`scripts/check_audit_gates.py` on pull requests that touch the library,
+benchmarks, scripts, or the workflow, and again after every completed
+run of `refresh-pipeline.yml` (`workflow_run` — the refresh bot pushes
+with `GITHUB_TOKEN`, which does not start `push` workflows). We will
+expand CI to cover the full pipeline once runtimes are predictable.
 
 ## Code of conduct + license
 

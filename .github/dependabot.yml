@@ -1,0 +1,36 @@
+# Weekly version updates for pip manifests and GitHub Actions.
+#
+# No lockfile and no new upper bounds. CI and the weekly refresh install a
+# small unpinned set (rdkit, pandas, PyTDC, scikit-learn, …) rather than
+# resolving the project from a lock. Manifests use open lower bounds
+# (`pandas>=2.0` and the same shape in requirements-app.txt,
+# requirements-colab.txt, and pyproject.toml).
+#
+# versioning-strategy is increase-if-necessary on purpose. Dependabot's
+# default `auto` treats an unpublished package as an application and
+# rewrites every lower bound up to the newest release (`increase`). That
+# would open a floor-bump PR on most weeks without making CI, which never
+# installs from a lock, any more reproducible. increase-if-necessary leaves
+# a range alone when it already allows the new release, and still opens a
+# PR when a constraint excludes it. github-actions tags (`checkout@v4`,
+# `setup-python@v5`) are what will actually move.
+#
+# Upper bounds were left off on purpose. rdkit, PyTDC, and torch publish
+# wheels on their own cadence, and a ceiling in pyproject.toml would fail
+# resolution in the refresh job without pinning the unpinned `pip install`
+# lines in CI.
+
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    versioning-strategy: increase-if-necessary
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
