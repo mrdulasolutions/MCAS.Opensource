@@ -55,7 +55,7 @@ jobs:
       HF_SPACE: ${{ vars.HF_SPACE || 'openmcas-browser' }}
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
         uses: actions/setup-python@v5
