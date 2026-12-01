@@ -1,7 +1,11 @@
 name: Refresh pipeline (weekly)
 
-# Reruns the full lightweight scoring pipeline on a weekly schedule, commits
-# any deltas, and lets the sync-hf-space workflow auto-pick up the changes.
+# Reruns the full lightweight scoring pipeline on a weekly schedule and commits
+# any deltas. The push uses the default GITHUB_TOKEN, which does not start
+# other workflows' `push` triggers. validate.yml listens with `workflow_run`
+# and runs the SMILES + audit gates after every completed refresh, including
+# weeks where nothing changed. sync-hf-space.yml still picks up data changes
+# on its own Sunday 03:17 UTC cron (same GITHUB_TOKEN limitation).
 #
 # Catches: PubChem SMILES drift for known CIDs, PyTDC dataset updates that
 # meaningfully change the QSAR validation, and any code paths that touch
@@ -96,7 +100,7 @@ jobs:
             fi
             git commit -m "$MSG" -m "Automated weekly refresh from .github/workflows/refresh-pipeline.yml" -m "Co-Authored-By: OpenMCAS refresh-bot <refresh-bot@mrdula.solutions>"
             git push
-            echo "::notice::pushed refreshed outputs — sync-hf-space will auto-trigger"
+            echo "::notice::pushed refreshed outputs — validate.yml follows via workflow_run; HF Space syncs on its Sunday cron"
           fi
 
       - name: Summary
@@ -109,5 +113,5 @@ jobs:
             echo ""
             echo "**Triggered by:** \`${{ github.event_name }}\`"
             echo ""
-            echo "If outputs changed, a commit landed on main and the **Sync Hugging Face Space** workflow will pick it up at the next cron tick or auto-trigger immediately on push."
+            echo "If outputs changed, a commit landed on main. **validate** runs next via \`workflow_run\` (a GITHUB_TOKEN push does not trigger \`validate.yml\` on its own). **Sync Hugging Face Space** picks up data changes on its Sunday 03:17 UTC cron."
           } >> "$GITHUB_STEP_SUMMARY"

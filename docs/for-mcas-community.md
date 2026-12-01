@@ -111,12 +111,14 @@ There are three honest reasons we are NOT recommending this:
 
 ## How you can help (no spending required)
 
-- **Share what helps you and what doesn't.** Use the GitHub issue
-  template at
-  [`Compound response observation`](https://github.com/mrdulasolutions/MCAS.Opensource/issues/new/choose).
-  You can use a pseudonym. You don't need to share names, dates,
-  diagnoses, or any health info you're not comfortable making
-  public.
+- **Share what helps you and what doesn't.** Use the
+  [response observation template](https://github.com/mrdulasolutions/MCAS.Opensource/issues/new?template=response_observation.md).
+  The canonical example of a completed report is
+  [issue #1](https://github.com/mrdulasolutions/MCAS.Opensource/issues/1)
+  (buccal diphenhydramine, ~10 min onset) — copy its shape, not its
+  medical content. You can use a pseudonym. You don't need to share
+  names, dates, diagnoses, or any health info you're not comfortable
+  making public.
 - **Tell a clinician about us.** Especially mast-cell-knowledgeable
   allergists, immunologists, hematologists. If your clinician would
   consider running a β-hex pilot, point them at

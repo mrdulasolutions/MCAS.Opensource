@@ -1,6 +1,6 @@
 [project]
 name = "mcas-opensource"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open-source hypothesis-generation pipeline for MCAS/MCAD rescue, maintenance, and remission compounds."
 readme = "README.md"
 license = { text = "MIT" }

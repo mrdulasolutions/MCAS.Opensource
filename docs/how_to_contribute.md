@@ -10,6 +10,11 @@ and skeptics are all welcome. Below is the fastest path in for each role.
 - Open a [compound suggestion](../.github/ISSUE_TEMPLATE/compound_suggestion.md)
   if there's a pharma drug, herb, or supplement you've found helpful (or
   harmful) that isn't in the library.
+- Open a [response observation](../.github/ISSUE_TEMPLATE/response_observation.md)
+  for a compound + route + onset pattern. The canonical filled-in example is
+  [issue #1](https://github.com/mrdulasolutions/MCAS.Opensource/issues/1)
+  (buccal diphenhydramine, ~10 min onset). Match that shape: compound, route,
+  onset, what did not work, and nothing that identifies you.
 - We never ask for personal medical data. You don't have to share anything you
   don't want to. Anonymous contributions are fine.
 
@@ -53,7 +58,8 @@ and skeptics are all welcome. Below is the fastest path in for each role.
    ```
    and commit any updated CSVs.
 3. Open a PR with a clear description and (if relevant) link to the issue.
-4. CI runs the SMILES validator on data PRs.
+4. CI runs the SMILES validator and audit gates on data PRs, and the same
+   workflow runs after each weekly refresh.
 5. A maintainer will review and merge.
 
 ## Style notes
@@ -65,6 +71,16 @@ and skeptics are all welcome. Below is the fastest path in for each role.
 - No marketing language. No "miracle cure" claims. Frame everything as
   hypothesis + evidence level + how it can be falsified.
 
+## Conduct and security
+
+- [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) — no medical advice in issues or
+  pull requests, no PHI, no personal attacks.
+- [SECURITY.md](../SECURITY.md) — patient-safety reports are public issues
+  tagged `safety`. Software vulnerabilities go to a private GitHub Security
+  Advisory, not a public issue.
+- [docs/disclaimers.md](disclaimers.md) — not medical advice.
+
 ## License
 
 MIT. By contributing, you agree your contribution is MIT-licensed too.
+Short map of the above: [CONTRIBUTING.md](../CONTRIBUTING.md).
