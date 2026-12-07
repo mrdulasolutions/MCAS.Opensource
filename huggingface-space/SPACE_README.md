@@ -28,6 +28,10 @@ tags:
 
 This Space is a read-only browser for the [**OpenMCAS** open hypothesis engine](https://github.com/mrdulasolutions/MCAS.Opensource) — an MIT-licensed pipeline that ranks compounds (pharma + herbs + supplements + AI-generated analogs) for MCAS / MCAD **rescue**, **maintenance**, and **remission** potential.
 
+## MRGPRX2 and peptides
+
+Open the **MRGPRX2 & peptides** tab for the PSB-172656, QWF and lomitapide scores, the EVO756 structure status, six additional antagonists, and the peptide guide. [Screen report and data](https://huggingface.co/spaces/MRDula/openmcas-browser/tree/main/outputs/three_candidate_screen) · [Peptide guide](https://huggingface.co/spaces/MRDula/openmcas-browser/blob/main/data/compounds/README.md#peptides-and-mrgprx2)
+
 ## What you can do here (v0.2)
 
 - Browse **top-candidate cards** with a one-line “why this ranked”.

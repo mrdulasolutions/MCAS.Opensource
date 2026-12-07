@@ -9,8 +9,10 @@ Deploy: free Hugging Face Space — see docs/deploying-the-viewer.md.
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urljoin
 
 import pandas as pd
 import streamlit as st
@@ -580,6 +582,7 @@ tabs = st.tabs([
     "🧪 Injury mechanisms",
     "✅ Benchmarks",
     "ℹ️ About",
+    "MRGPRX2 & peptides",
 ])
 
 # -----------------------------
@@ -1187,3 +1190,20 @@ with tabs[10]:
         f"Page rendered {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}. "
         f"Underlying data refreshes whenever `scripts/rank_hypotheses.py` is rerun in the repo."
     )
+
+# Render the published Markdown so the viewer and the downloadable reports agree.
+def report_markdown(path: Path) -> str:
+    source = "https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/"
+    base = source + path.relative_to(REPO_ROOT).as_posix()
+    return re.sub(
+        r"\]\((?!https?://)([^)]+)\)",
+        lambda link: "](" + urljoin(base, link.group(1)) + ")",
+        path.read_text(encoding="utf-8"),
+    )
+
+
+with tabs[11]:
+    st.markdown(report_markdown(OUT_DIR / "three_candidate_screen" / "README.md"))
+    peptide_heading = "## Peptides and MRGPRX2"
+    guide = report_markdown(REPO_ROOT / "data" / "compounds" / "README.md")
+    st.markdown(peptide_heading + guide.split(peptide_heading, 1)[1])

@@ -68,21 +68,13 @@ SPACE_DIR="$TMPDIR/space"
 
 # 3. Sync needed files.
 echo "[3/4] Syncing files..."
-cp "${REPO_ROOT}/app.py"                          "${SPACE_DIR}/app.py"
-cp "${REPO_ROOT}/requirements-app.txt"            "${SPACE_DIR}/requirements.txt"
-cp "${REPO_ROOT}/huggingface-space/SPACE_README.md" "${SPACE_DIR}/README.md"
-mkdir -p "${SPACE_DIR}/data/compounds" "${SPACE_DIR}/data/triggers" "${SPACE_DIR}/data/injury_mechanisms" "${SPACE_DIR}/data/targets"
-cp "${REPO_ROOT}/data/compounds/MCAS_Compound_Library_v1.csv"    "${SPACE_DIR}/data/compounds/"
-cp "${REPO_ROOT}/data/triggers/MCAS_Triggers_v1.csv"             "${SPACE_DIR}/data/triggers/"
-cp "${REPO_ROOT}/data/injury_mechanisms/MCAS_Injury_Mechanisms_v1.csv" "${SPACE_DIR}/data/injury_mechanisms/"
-cp "${REPO_ROOT}/data/targets/MCAS_Targets.csv"                  "${SPACE_DIR}/data/targets/"
-mkdir -p "${SPACE_DIR}/outputs"
-cp "${REPO_ROOT}/outputs/"ranked_*.csv                           "${SPACE_DIR}/outputs/" 2>/dev/null || true
-cp "${REPO_ROOT}/outputs/"docking_*.csv                          "${SPACE_DIR}/outputs/" 2>/dev/null || true
-cp "${REPO_ROOT}/outputs/warhead_scores.csv"                     "${SPACE_DIR}/outputs/" 2>/dev/null || true
-cp "${REPO_ROOT}/outputs/qsar_predictions.csv"                   "${SPACE_DIR}/outputs/" 2>/dev/null || true
-cp "${REPO_ROOT}/outputs/reinvent_generated.csv"                 "${SPACE_DIR}/outputs/" 2>/dev/null || true
-cp "${REPO_ROOT}/outputs/benchmark_known_actives.csv"            "${SPACE_DIR}/outputs/" 2>/dev/null || true
+PYTHONPATH="${REPO_ROOT}/scripts" python3 - "${SPACE_DIR}" <<'PYTHON'
+import sys
+from pathlib import Path
+from sync_hf_space import stage
+
+stage(Path(sys.argv[1]))
+PYTHON
 
 # 4. Commit + push.
 echo "[4/4] Committing + pushing..."

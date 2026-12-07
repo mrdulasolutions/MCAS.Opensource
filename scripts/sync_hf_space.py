@@ -58,6 +58,8 @@ def stage(stage_dir: Path) -> int:
 
     for sub in (
         "data/compounds/MCAS_Compound_Library_v1.csv",
+        "data/compounds/README.md",
+        "data/compounds/seeds.json",
         "data/triggers/MCAS_Triggers_v1.csv",
         "data/injury_mechanisms/MCAS_Injury_Mechanisms_v1.csv",
         "data/targets/MCAS_Targets.csv",
@@ -65,9 +67,14 @@ def stage(stage_dir: Path) -> int:
         _cp(REPO_ROOT / sub, stage_dir / sub)
 
     out_dir = stage_dir / "outputs"
-    out_dir.mkdir()
+    out_dir.mkdir(exist_ok=True)
     for f in sorted((REPO_ROOT / "outputs").glob("*.csv")):
         _cp(f, out_dir / f.name)
+
+    screen = REPO_ROOT / "outputs" / "three_candidate_screen"
+    _cp(screen / "README.md", out_dir / screen.name / "README.md")
+    for f in sorted(screen.glob("*.csv")):
+        _cp(f, out_dir / screen.name / f.name)
 
     return count
 
