@@ -2,22 +2,22 @@
 
 **Open, reproducible hypothesis generation for MCAS / MCAD compounds — ranked transparently for rescue, maintenance, and remission.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](docs/badges/license.svg)](LICENSE)
 [![Validate SMILES](https://github.com/mrdulasolutions/MCAS.Opensource/actions/workflows/validate.yml/badge.svg)](https://github.com/mrdulasolutions/MCAS.Opensource/actions/workflows/validate.yml)
 [![Sync HF Space](https://github.com/mrdulasolutions/MCAS.Opensource/actions/workflows/sync-hf-space.yml/badge.svg)](https://github.com/mrdulasolutions/MCAS.Opensource/actions/workflows/sync-hf-space.yml)
-[![Experiments](https://img.shields.io/badge/experiments-25-blue)](experiments/)
-[![Mast-cell predictor AUC](https://img.shields.io/badge/mast--cell%20predictor%20AUC-0.916-brightgreen)](experiments/EXP-016-mast-cell-predictor.md)
-[![ChEMBL records](https://img.shields.io/badge/ChEMBL%20records-67k-blue)](experiments/EXP-011-chembl-bioassay-predictor.md)
-[![Compounds](https://img.shields.io/badge/compounds-118-green)](data/compounds/MCAS_Compound_Library_v1.csv)
-[![Generated analogs](https://img.shields.io/badge/SFN--class%20analogs-176-purple)](outputs/reinvent_generated.csv)
-[![Recovery@20](https://img.shields.io/badge/known--actives%20recovery%40_20-84.6%25-brightgreen)](experiments/EXP-024-expanded-benchmarks-self-debias.md)
-[![Recovery@10](https://img.shields.io/badge/known--actives%20recovery%40_10-25%25-yellow)](experiments/EXP-024-expanded-benchmarks-self-debias.md)
-[![Negative precision@10](https://img.shields.io/badge/neg--control%20precision%40_10-100%25-brightgreen)](experiments/EXP-024-expanded-benchmarks-self-debias.md)
-[![Audit gates](https://img.shields.io/badge/CI-audit%20gates-blue)](scripts/check_audit_gates.py)
-[![Min Spearman ρ](https://img.shields.io/badge/sensitivity%20min%20%CF%81-0.93-brightgreen)](experiments/EXP-008-sensitivity-analysis.md)
-[![KEAP1 Vina](https://img.shields.io/badge/KEAP1%20Vina-49%2F50%20docked-brightgreen)](experiments/EXP-009-keap1-vina-docking.md)
-[![Live viewer](https://img.shields.io/badge/%F0%9F%A4%97_HF_Spaces-live_viewer-blue)](https://huggingface.co/spaces/MRDula/openmcas-browser)
-[![A2A Agent Card](https://img.shields.io/badge/A2A-agent_card-orange)](AGENT_CARD.md)
+[![Experiments](docs/badges/experiments.svg)](experiments/)
+[![Mast-cell predictor AUC](docs/badges/mast-cell-predictor.svg)](experiments/EXP-016-mast-cell-predictor.md)
+[![ChEMBL records](docs/badges/chembl-records.svg)](experiments/EXP-011-chembl-bioassay-predictor.md)
+[![Compounds](docs/badges/compounds.svg)](data/compounds/MCAS_Compound_Library_v1.csv)
+[![Generated analogs](docs/badges/generated-analogs.svg)](outputs/reinvent_generated.csv)
+[![Recovery@20](docs/badges/recovery-at-20.svg)](experiments/EXP-024-expanded-benchmarks-self-debias.md)
+[![Recovery@10](docs/badges/recovery-at-10.svg)](experiments/EXP-024-expanded-benchmarks-self-debias.md)
+[![Negative precision@10](docs/badges/negative-precision-at-10.svg)](experiments/EXP-024-expanded-benchmarks-self-debias.md)
+[![Audit gates](docs/badges/audit-gates.svg)](scripts/check_audit_gates.py)
+[![Min Spearman ρ](docs/badges/min-spearman.svg)](experiments/EXP-008-sensitivity-analysis.md)
+[![KEAP1 Vina](docs/badges/keap1-vina.svg)](experiments/EXP-009-keap1-vina-docking.md)
+[![Live viewer](docs/badges/live-viewer.svg)](https://huggingface.co/spaces/MRDula/openmcas-browser)
+[![A2A Agent Card](docs/badges/agent-card.svg)](AGENT_CARD.md)
 
 > ⚠️ **Not medical advice.** Hypothesis-generation tooling and in silico
 > predictions for research and educational purposes only. Not a substitute
