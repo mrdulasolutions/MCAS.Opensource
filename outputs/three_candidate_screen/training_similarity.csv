@@ -1,0 +1,7 @@
+name,model,training_n,exact_inchikey_match,nearest_tanimoto,nearest_chembl_ids,training_loo_nn_percentile
+PSB-172656,mast_cell,1101,False,0.25,CHEMBL49380,1.36
+QWF,mast_cell,1101,False,0.3274,CHEMBL4226740,3.27
+Lomitapide,mast_cell,1101,False,0.2414,CHEMBL422,1.18
+PSB-172656,MRGPRX2,71,False,0.1782,CHEMBL5205680,4.23
+QWF,MRGPRX2,71,False,0.2966,CHEMBL500830,8.45
+Lomitapide,MRGPRX2,71,False,0.2213,CHEMBL505263,8.45

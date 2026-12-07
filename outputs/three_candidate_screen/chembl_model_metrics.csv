@@ -1,0 +1,2 @@
+target,n_train,status,cv_r2_mean,cv_r2_std,cv_rmse_mean
+MRGPRX2,71,ok,0.5867,0.1612,0.6511

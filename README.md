@@ -42,6 +42,8 @@ The ranking has been audited in four independent ways:
 
 CI enforces floor gates via [`scripts/check_audit_gates.py`](scripts/check_audit_gates.py).
 
+The [MRGPRX2 candidate screen](outputs/three_candidate_screen/README.md) compares three model predictions with published mast-cell assays. The [peptide guide](data/compounds/README.md#peptides-and-mrgprx2) covers chemical identity, antagonist evidence and challenge agents.
+
 ## Try it in your browser (no clone, no install)
 
 🌐 **Live viewer:** **[huggingface.co/spaces/MRDula/openmcas-browser](https://huggingface.co/spaces/MRDula/openmcas-browser)** — public, MIT-licensed. Viewer **v0.2** adds top cards with one-line “why”, honest recovery@5/10/20 curves, negative-control table, and per-compound **falsify me** notes. Filter by mechanism / evidence / warhead; inspect ADMET + ChEMBL + mast-cell scores. (Self-host: [docs/deploying-the-viewer.md](docs/deploying-the-viewer.md).)

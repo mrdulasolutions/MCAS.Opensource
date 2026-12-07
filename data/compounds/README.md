@@ -33,3 +33,15 @@
 | `evidence_notes` | Brief evidence summary |
 | `source_refs` | Comma-separated citation tags |
 | `biologic_flag` | If non-small-molecule, the kind of biologic |
+
+## Peptides and MRGPRX2
+
+A peptide's role depends on the receptor and the assay. Record the exact chemical form, the direction of the measured response, the cell system and species, and the source. For an inhibition experiment, record which stimulus the peptide blocked. A reduction in mediator release alone leaves the molecular target unresolved.
+
+| Peptide | Role in the evidence | Implication for curation |
+|---|---|---|
+| QWF | Modified tripeptide antagonist of human MRGPRX2 and NK1. It inhibited substance P–triggered degranulation in LAD2 cells. | The test article is Boc-Gln-D-Trp(formyl)-Phe benzyl ester. The bare three-letter sequence omits stereochemistry and terminal modifications. [Structure record](https://pubchem.ncbi.nlm.nih.gov/compound/130847) · [Functional study](https://insight.jci.org/articles/view/89362) |
+| Substance P and cortistatin-14 | These neuropeptides activate MRGPRX2. Studies use them as stimuli to measure inhibition by another compound. | Record them as challenge agents when interpreting antagonist assays. [Human mast-cell study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11527646/) |
+| Semaglutide and tirzepatide | The library includes these larger peptides for their incretin-receptor pharmacology. | Preserve their biologic flags and cite evidence for each target independently. Their presence in the library does not establish direct MRGPRX2 antagonism. [Library entries](seeds.json) |
+
+For a structure-based research screen, preserve the tested form's isomeric SMILES or structure file, PubChem CID when available, and InChIKey. Record D/L residues, terminal caps, cyclization and salt form where applicable. The current Morgan fingerprint settings omit chirality, so even a verified input can receive the same score as its stereoisomer. See the [candidate screen and additional antagonists](../../outputs/three_candidate_screen/README.md).
