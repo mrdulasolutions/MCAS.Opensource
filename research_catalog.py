@@ -31,6 +31,8 @@ def study_records():
     for r in rows("data/benchmarks/mast_cell_validation/external_hcmc.csv"):
         studies.append(dict(compound=r["compound"], mechanism="Degranulation", type="In vitro",
                             design="Human cultured mast cells, Table 1",
+                            plainFinding=(f"In this cell test, {r['ic50_uM']} micromoles per liter cut the release of tryptase in half."
+                                          if r["relation"] == "=" else f"The test needed more than {r['ic50_uM']} micromoles per liter to cut tryptase release in half."),
                             finding=f"Tryptase-release inhibition IC50 {r['relation']} {r['ic50_uM']} µM.",
                             url="https://doi.org/" + r["doi"]))
     return studies

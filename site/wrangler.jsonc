@@ -2,8 +2,12 @@
   "name": "openmcas",
   "compatibility_date": "2026-05-01",
   "workers_dev": true,
+  "main": "service.js",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/mcp", "/a2a"],
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page"
   },

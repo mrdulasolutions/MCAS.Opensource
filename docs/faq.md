@@ -32,7 +32,7 @@ A: Because that's the actual covalent binding site. Sulforaphane and other elect
 A: A compound that's in both the library AND its target's reference set will trivially score 1.0 against itself. The ranking script knows this and weights by the broader composite. The interesting predictions are the *novel* compounds (generated analogs prefixed `GEN_NNNN`) or the library compounds scoring high against a target they're *not* in the reference set for.
 
 **Q: How do I cite this?**
-A: See [CITATION.cff](../CITATION.cff). Cite the repo + the commit hash you used. Quarterly Zenodo DOI snapshots are on the [roadmap](../ROADMAP.md).
+A: See [CITATION.cff](../CITATION.cff). Cite the repo + the commit hash you used. Use the [versioned dataset citation](https://openmcas.org/datasets/) for the data.
 
 **Q: Can I use this in a paper?**
 A: Yes. MIT license. We ask only that you cite us and that you publish your follow-on results openly (positive or negative).

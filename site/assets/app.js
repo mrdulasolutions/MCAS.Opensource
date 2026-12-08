@@ -1,3 +1,4 @@
+import { activateReading } from "/reading.js";
 const main = document.querySelector("main");
 const repo = "https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/";
 const scoreNote =
@@ -201,9 +202,15 @@ function compounds(params) {
   const names = data.compounds.map((r) => r.name),
     other = params.get("other");
   main.innerHTML = `<p class="crumb"><a href="/compounds/">Compound Explorer</a><span>/</span>Record</p>
-    <h1>${esc(name)}</h1><p class="intro">${esc(byName.get(name).mechanism || byName.get(name).target || "Research compound record")}</p>
+    <h1>${esc(name)}</h1><p class="intro plain-summary">${esc(byName.get(name).plainSummary)}</p><p class="intro technical-intro">${esc(byName.get(name).mechanism || byName.get(name).target || "Research compound record")}</p>
+    <section class="plain-summary">${data.studies
+      .filter((s) => s.compound === name)
+      .map(
+        (s) => `<p>${esc(s.plainFinding)} ${link(s.url, "Study source")}</p>`,
+      )
+      .join("")}</section>
     <div class="toolbar filterbar">${field("First compound", "left", names, name)}${field("Compare with", "right", ["Choose a compound", ...names.filter((n) => n !== name)], other)}</div>
-    <p class="note">${scoreNote}</p><section id="comparison" aria-label="Compound measurements"></section>`;
+    <p class="note">${scoreNote}</p><details data-advanced><summary>Scores, evidence and scientific details</summary><section id="comparison" aria-label="Compound measurements"></section></details>`;
   function compare() {
     const selected = [...new Set([get("left").value, get("right").value])]
       .map((n) => byName.get(n))
@@ -296,6 +303,7 @@ function pathwaysView(params) {
   }
   const name = params.get("target"),
     p = pathways[name];
+  const steps = data.reading.pathwaySteps[name];
   const candidates = data.compounds
     .filter((r) => r.target.toUpperCase().includes(p[5]))
     .map((r) => r.name);
@@ -310,13 +318,18 @@ function pathwaysView(params) {
       )
       .join(
         "",
-      )}</nav><section class="panel"><h2>${name}</h2><div class="flow">${p
-      .slice(0, 3)
-      .map(esc)
-      .map((x) => `<span>${x}</span>`)
-      .join(
-        " → ",
-      )}</div><p>${p[3]}</p><p>${link(p[4], "Pathway source")}${name === "FcεRI" ? ' · <a href="/pathways/syk/">Follow SYK signaling →</a>' : ""}</p><h3>Compounds with a pathway annotation</h3><p>${candidates.map(compoundLink).join(" · ") || "No matching annotation in this catalog."}</p><p class="meta">Library and literature annotations vary in evidence quality. ${evidenceLink(name)}</p></section></div>`;
+      )}</nav><section class="panel"><h2>${name}</h2><div class="path-diagram" role="group" aria-label="Pathway steps">${steps.map(([role], i) => `<button type="button" data-step="${i}" aria-pressed="${i === 1}" aria-controls="step-note"><small>${esc(role)}</small><strong><span class="plain-summary">${esc(steps[i][2])}</span><span class="technical-intro">${esc(p[i])}</span></strong></button>`).join('<span class="arrow" aria-hidden="true">→</span>')}</div><p id="step-note" class="step-explainer" aria-live="polite">${esc(steps[1][1])}</p><p class="technical-intro">${p[3]}</p><p>${link(p[4], "Pathway source")}${name === "FcεRI" ? ' · <a href="/pathways/syk/">Follow SYK signaling →</a>' : ""}</p><h3>Compounds with a pathway annotation</h3><p>${candidates.map(compoundLink).join(" · ") || "No matching annotation in this catalog."}</p><p class="meta">Library and literature annotations vary in evidence quality. ${evidenceLink(name)}</p></section></div>`;
+  main.querySelector(".path-diagram").onclick = (event) => {
+    const selected = event.target.closest("button[data-step]");
+    if (!selected) return;
+    for (const button of main.querySelectorAll("[data-step]"))
+      button.setAttribute("aria-pressed", String(button === selected));
+    get("step-note").replaceChildren(
+      Object.assign(document.createElement("span"), {
+        textContent: steps[Number(selected.dataset.step)][1],
+      }),
+    );
+  };
 }
 function evidence(params) {
   const settings = [
@@ -357,7 +370,7 @@ function evidence(params) {
       rs
         .map(
           (r) =>
-            `<article class="study"><div class="study-context"><strong>${esc(r.type)}</strong><span>${esc(r.design)}</span></div><div><h2>${compoundLink(r.compound)} <span> / ${esc(r.mechanism)}</span></h2><p>${esc(r.finding)}</p></div><div class="source">${link(r.url, "Source")}</div></article>`,
+            `<article class="study"><div class="study-context"><strong>${esc(r.type)}</strong><span>${esc(r.design)}</span></div><div><h2>${compoundLink(r.compound)} <span> / ${esc(r.mechanism)}</span></h2><p class="plain-summary">${esc(r.plainFinding)}</p><p class="technical-intro">${esc(r.finding)}</p></div><div class="source">${link(r.url, "Source")}</div></article>`,
         )
         .join("") +
       (rs.length
@@ -450,7 +463,7 @@ function patients() {
       "Patient guide",
       "A starting point for people living with mast cell disorders and those who care for them.",
     ) +
-    `<section class="panel"><h2>What can a score tell me?</h2><p>A high score gives researchers a reason to investigate. It cannot tell you how likely a treatment is to help you or whether it is safe for you. A computer estimate and a study in people answer different questions.</p><h3>Five outcomes you may see</h3><ul><li><b>Symptom control.</b> Symptoms such as itching improve.</li><li><b>Mast cell stabilization.</b> Cells release fewer chemical messengers under a particular test condition.</li><li><b>Pathway modulation.</b> A measurable signal inside a cell changes.</li><li><b>Disease modification.</b> Evidence shows the underlying course of disease changes over time.</li><li><b>Sustained clinical remission.</b> A human study documents lasting improvement that meets a defined remission endpoint.</li></ul><p>OpenMCAS has no clinical remission endpoint. The disease modification category collects hypotheses for future research.</p></section><section class="panel"><h2>Read a study in context</h2><p>Start with who or what was studied. A laboratory can use human cells without enrolling patients in a treatment trial. Check the condition, comparison group, outcome and length of follow-up before drawing conclusions.</p><p>For example, the cetirizine trial indexed here measured itching and hives in people with chronic urticaria. That is a different question from whether a compound changes the course of MCAS.</p>${evidenceLink("Cetirizine")}</section><p>For personal care decisions, discuss the original evidence and your circumstances with your clinician.</p>`;
+    `<section class="panel"><h2>What can a score tell me?</h2><p>A high score gives researchers a reason to study a compound. It cannot tell you how likely a treatment is to help you or whether it is safe for you. A computer estimate and a study in people answer different questions.</p><h3>Five outcomes you may see</h3><ul><li><b>Symptom control.</b> Symptoms such as itching improve.</li><li><b>Mast cell stabilization.</b> In a test, cells release less of a chemical such as histamine.</li><li><b>Pathway modulation.</b> A test shows that a signal inside a cell changes.</li><li><b>Disease modification.</b> A study shows that the course of the disease changes over time.</li><li><b>Sustained clinical remission.</b> People stay well for a set time and meet the study’s rules for remission.</li></ul><p>OpenMCAS has no trial that measures remission. Its disease modification records are ideas for future studies.</p></section><section class="panel"><h2>Read a study in context</h2><p>Start with who or what was studied. A lab can test human cells in a dish. A trial can test a treatment in people. Check who took part, what the team measured and how long the study lasted.</p><p>For example, one trial of cetirizine measured itching in people with hives. It tells us about those symptoms. It did not track the course of MCAS.</p>${evidenceLink("Cetirizine")}</section><p>If a study raises questions about your care, talk it over with your care team.</p>`;
   const guide = document.createElement("section");
   guide.className = "panel";
   const indexed = [...new Set(data.studies.map((s) => s.compound))].sort();
@@ -469,10 +482,10 @@ function patients() {
       rs
         .map(
           (s) =>
-            `<p><b>${language[s.type]}</b><br>${esc(s.finding)} ${link(s.url, "Source")}</p>`,
+            `<p><b>${language[s.type]}</b><br><span class="plain-summary">${esc(s.plainFinding)}</span><span class="technical-intro">${esc(s.finding)}</span> ${link(s.url, "Source")}</p>`,
         )
         .join("") +
-      `<p class="meta">These findings apply to the setting studied. The project has no clinical trial showing that ${esc(name)} produces lasting remission in MCAS.</p>`;
+      `<p class="meta">These results apply to the group or cells studied. The atlas has no trial showing that ${esc(name)} leads to lasting remission in MCAS.</p>`;
   }
   get("patientCompound").onchange = patientRecord;
   patientRecord();
@@ -488,6 +501,9 @@ function render() {
     lab: laboratory,
     registry,
     patients,
+    glossary: () => {},
+    datasets: () => {},
+    integrations: () => {},
   };
   const [legacy, ...query] = location.hash.slice(1).split("?");
   if (Object.hasOwn(views, legacy)) {
@@ -546,11 +562,22 @@ try {
   pathways = data.pathways;
   byName = new Map(data.compounds.map((r) => [r.name, r]));
   render();
+  activateReading(data.reading, main.dataset.page);
+  if (
+    new URLSearchParams(location.search).has("other") &&
+    main.querySelector("[data-advanced]")
+  )
+    main.querySelector("[data-advanced]").open = true;
   window.addEventListener("hashchange", () => {
     if (location.hash === "#main") {
       main.focus();
       return;
     }
+    if (
+      !Object.hasOwn(modules, location.hash.slice(1).split("?")[0]) &&
+      !["home", "patients"].includes(location.hash.slice(1))
+    )
+      return;
     render();
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);

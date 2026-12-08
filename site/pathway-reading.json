@@ -1,0 +1,104 @@
+{
+  "MRGPRX2": [
+    [
+      "Trigger",
+      "Some molecules, including substance P, can send this signal.",
+      "A chemical signal"
+    ],
+    [
+      "Receptor",
+      "MRGPRX2 is a receptor on some mast cells. It can switch them on without the usual IgE allergy signal.",
+      "A sensor on the mast cell"
+    ],
+    [
+      "Cell response",
+      "The cell can release histamine and other chemicals. Researchers are testing whether blocking the receptor reduces this response.",
+      "Release of histamine"
+    ]
+  ],
+  "KIT": [
+    [
+      "Growth signal",
+      "A protein called stem cell factor carries a growth signal.",
+      "A growth signal"
+    ],
+    [
+      "Receptor",
+      "KIT senses this signal at the cell surface. Some changes to KIT can leave it switched on.",
+      "KIT senses the signal"
+    ],
+    [
+      "Cell response",
+      "The signal can help mast cells survive and grow. Results can depend on which version of KIT the cells carry.",
+      "Cell survival and growth"
+    ]
+  ],
+  "FcεRI": [
+    [
+      "Trigger",
+      "A trigger can link IgE antibodies held at the cell surface.",
+      "A trigger links antibodies"
+    ],
+    [
+      "Receptor",
+      "FcεRI holds IgE on mast cells. Linking several of these receptors starts a signal inside the cell.",
+      "The IgE receptor"
+    ],
+    [
+      "Cell response",
+      "SYK helps carry the signal. Further steps can lead to the release of histamine.",
+      "A signal inside the cell"
+    ]
+  ],
+  "SYK": [
+    [
+      "Trigger",
+      "An activated immune receptor starts a signal inside the cell.",
+      "A signal arrives"
+    ],
+    [
+      "Signal protein",
+      "SYK is a kinase. It carries part of that signal by adding phosphate groups to proteins.",
+      "SYK passes it along"
+    ],
+    [
+      "Cell response",
+      "Other proteins pass the signal onward. The final effect depends on the cell and the trigger.",
+      "Other proteins respond"
+    ]
+  ],
+  "KEAP1": [
+    [
+      "Cell stress",
+      "Some reactive molecules change the way KEAP1 works.",
+      "Chemical stress"
+    ],
+    [
+      "Control protein",
+      "Under usual conditions, KEAP1 helps the cell break down NRF2.",
+      "KEAP1 changes its grip"
+    ],
+    [
+      "Gene response",
+      "When more NRF2 is available, it can turn on genes that help protect the cell from stress.",
+      "Protective genes switch on"
+    ]
+  ],
+  "H1": [
+    [
+      "Signal",
+      "Mast cells can release histamine into the tissue around them.",
+      "Histamine is released"
+    ],
+    [
+      "Receptor",
+      "The H1 receptor senses histamine on cells that receive the signal.",
+      "Cells sense histamine"
+    ],
+    [
+      "Tissue response",
+      "The signal can contribute to symptoms such as itching. Blocking H1 can reduce the response to histamine already released.",
+      "The tissue responds"
+    ]
+  ]
+}

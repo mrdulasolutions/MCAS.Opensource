@@ -5,6 +5,7 @@ from html import escape
 from string import Template
 from xml.etree import ElementTree as ET
 
+from scripts.atlas_reading import additional_pages, release_manifests
 from research_catalog import ROOT, SCORE_NOTE, SOURCE, record_slug
 
 BASE = "https://openmcas.org"
@@ -105,7 +106,8 @@ def make_pages(data):
         summary = (
             f"{r['name']} is indexed in the OpenMCAS {r['source'].lower()}. Evidence setting: {r['types']}."
         )
-        page = pages[path] = Page(path, r["name"], summary)
+        page = pages[path] = Page(path, r["name"], r["plainSummary"])
+        page.paragraph(summary)
         page.links([("Compound Explorer", "/compounds/")])
         page.heading("Research record")
         for key, label in [
@@ -208,6 +210,7 @@ def make_pages(data):
         "A change in a cell assay, symptom relief in a human study and a lasting change in the course of disease are different outcomes. Each indexed finding links to its source and identifies the setting in which it was measured."
     )
     guide.links([("Read the evidence", "/evidence/"), ("Read the validation results", "/registry/")])
+    additional_pages(pages, Page, data)
     return pages
 
 
@@ -229,7 +232,7 @@ def home_content(data):
             for key, label, count in inventory
         ),
         tools="".join(
-            f'<a href="{path}"><div><h3>{title}</h3><p>{desc}</p></div><span aria-hidden="true">→</span></a>'
+            f'<a href="{path}"><div><h3>{title}</h3><p class="technical-intro">{desc}</p><p class="plain-summary">{escape(data["reading"]["sections"][path.strip("/")])}</p></div><span aria-hidden="true">→</span></a>'
             for path, (title, desc) in SECTIONS.items()
             if path not in {"/", "/patients/"}
         ),
@@ -247,6 +250,7 @@ def publish(dest, data):
     pages = make_pages(data)
     template = (ROOT / "site/assets/index.html").read_text()
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    releases = {m["url"]: m for m in release_manifests()}
     full = []
     for path, page in pages.items():
         url = BASE + path
@@ -278,6 +282,22 @@ def publish(dest, data):
                     "@type": "DataDownload",
                     "encodingFormat": "application/json",
                     "contentUrl": BASE + "/research.json",
+                },
+            }
+        if url in releases:
+            m = releases[url]
+            schema["mainEntity"] = {
+                "@type": "Dataset",
+                "name": m["title"],
+                "identifier": ("https://doi.org/" + m["doi"]) if m["doi"] else url,
+                "version": m["version"],
+                "datePublished": m["date"],
+                "description": page.summary,
+                "url": url,
+                "distribution": {
+                    "@type": "DataDownload",
+                    "encodingFormat": "application/json",
+                    "contentUrl": m["download"],
                 },
             }
         head = [
@@ -344,6 +364,12 @@ def publish(dest, data):
             f"- [Full research atlas]({BASE}/llms-full.txt): Every compound record, pathway summary, indexed finding and research module.\n- [Research catalog]({BASE}/research.json): Structured records, raw model outputs and the same-pool ablation results.\n- [Agent manifest]({BASE}/.well-known/agents.json): Read-only catalog access.",
         ]
     )
+    guide.extend(
+        [
+            "## Data access",
+            f"- [Public API, MCP and A2A]({BASE}/integrations/index.md): Connection details for software clients.\n- [Dataset releases]({BASE}/datasets/index.md): Version-specific citations and downloads.\n- [Glossary]({BASE}/glossary/index.md): Definitions used throughout the atlas.",
+        ]
+    )
     (dest / "llms.txt").write_text("\n\n".join(guide) + "\n")
     publish_agent_manifest(dest)
     # Drop retired records when rebuilding a previous atlas in place.
@@ -388,13 +414,96 @@ def publish_agent_manifest(dest):
             }
         },
     }
+    paths = {"/research.json": {"get": operation}}
+    for suffix, op, description, parameters, schema in [
+        ("", "getApi", "Discover the versioned catalog API", [], {"type": "object"}),
+        (
+            "/compounds",
+            "searchCompounds",
+            "Search compounds by name, target or mechanism",
+            ["q", "limit", "offset"],
+            {"$ref": "#/components/schemas/Page"},
+        ),
+        (
+            "/compounds/{slug}",
+            "getCompound",
+            "Read one compound and its indexed studies",
+            ["slug"],
+            {"type": "object"},
+        ),
+        (
+            "/evidence",
+            "getEvidence",
+            "Read published findings and source links",
+            ["compound", "limit", "offset"],
+            {"$ref": "#/components/schemas/Page"},
+        ),
+        (
+            "/pathways",
+            "getPathways",
+            "Read the annotated pathway maps",
+            [],
+            {"type": "array", "items": {"type": "object"}},
+        ),
+        (
+            "/datasets",
+            "getDatasetVersions",
+            "List frozen releases and citations",
+            [],
+            {"type": "array", "items": {"type": "object"}},
+        ),
+    ]:
+        params = []
+        for key in parameters:
+            field = (
+                {"type": "integer", "minimum": 0}
+                if key == "offset"
+                else {"type": "integer", "minimum": 1, "maximum": 100}
+                if key == "limit"
+                else {"type": "string"}
+            )
+            params.append(
+                {
+                    "name": key,
+                    "in": "path" if key == "slug" else "query",
+                    "required": key == "slug",
+                    "schema": field,
+                }
+            )
+        paths["/api/v1" + suffix] = {
+            "get": {
+                "operationId": op,
+                "summary": description,
+                "parameters": params,
+                "responses": {
+                    "200": {
+                        "description": "Catalog response",
+                        "content": {"application/json": {"schema": schema}},
+                    }
+                },
+            }
+        }
     write_json(
         dest / "openapi.json",
         {
             "openapi": "3.0.3",
             "info": info,
             "servers": [{"url": BASE}],
-            "paths": {"/research.json": {"get": operation}},
+            "paths": paths,
+            "components": {
+                "schemas": {
+                    "Page": {
+                        "type": "object",
+                        "required": ["items", "offset", "limit", "total"],
+                        "properties": {
+                            "items": {"type": "array", "items": {"type": "object"}},
+                            "offset": {"type": "integer"},
+                            "limit": {"type": "integer"},
+                            "total": {"type": "integer"},
+                        },
+                    }
+                }
+            },
         },
     )
     flow = {
@@ -417,3 +526,5 @@ def publish_agent_manifest(dest):
     (dest / ".well-known").mkdir(exist_ok=True)
     write_json(dest / ".well-known/agents.json", manifest)
     write_json(dest / "agents.json", manifest)
+    for name in [".well-known/agent-card.json", ".well-known/agent.json", "a2a.json"]:
+        (dest / name).write_bytes((ROOT / name).read_bytes())

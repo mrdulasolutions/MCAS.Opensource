@@ -13,8 +13,8 @@
 
 | Field | Value |
 |---|---|
-| **Name** | OpenMCAS Hypothesis Agent |
-| **Version** | 0.1.0 |
+| **Name** | OpenMCAS Catalog Agent |
+| **Version** | 1.0.0 |
 | **License** | MIT |
 | **Provider** | MR Dula Medical (DBA of MR Dula Enterprise, LLC) — Raleigh, NC, USA |
 | **Repository** | https://github.com/mrdulasolutions/MCAS.Opensource |
@@ -22,19 +22,9 @@
 | **Code of Conduct** | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
 | **Security / safety reporting** | [SECURITY.md](SECURITY.md) |
 
-## Status
+## Hosted catalog agent
 
-**Manifest, not a hosted A2A endpoint (yet).** All skills described below
-are implemented as scripts in this repository and runnable locally on a
-CPU laptop in about 3 minutes. A hosted A2A endpoint is on the
-[roadmap](ROADMAP.md). The browse-only read interface to current
-predictions is already live as a public Hugging Face Space:
-
-🌐 **[huggingface.co/spaces/MRDula/openmcas-browser](https://huggingface.co/spaces/MRDula/openmcas-browser)**
-
-Until the A2A endpoint ships, treat the agent card as a contract: any
-A2A-compliant orchestrator can wire against the skill names and parameters
-described here, and the underlying behavior is what `scripts/` already does.
+The [Cloudflare agent card](https://openmcas.org/.well-known/agent-card.json) advertises the live catalog lookup skill. It supports A2A 1.0 JSON-RPC direct messages. The other research workflows described below run in the repository. [Connection examples](docs/public-interfaces.md)
 
 ## Provider details
 
@@ -45,21 +35,13 @@ described here, and the underlying behavior is what `scripts/` already does.
 - **Press contact:** [audiences/for-press.md](audiences/for-press.md)
 - **Academic / clinical / nonprofit / industry contact:** see [audiences/](audiences/)
 
-## Capabilities
+## Hosted capability
 
-- **Streaming responses:** no (batch only)
-- **Push notifications:** no
-- **State transition history:** no
-- **Multi-modal input:** text, JSON
-- **Output formats:** text, JSON, CSV, Markdown
-- **Authentication:** public — no key required; contributions land via GitHub PRs
-- **Data provenance:** PubChem PUG-REST · AlphaFold DB · PyTDC · hand-curated MCAS literature
+The public agent accepts a compound name or target as text and returns a direct, source-linked catalog reply. Streaming, push notifications and task storage are disabled.
 
-## Skills
+## Local research workflows
 
-The agent exposes 10 skills. Each maps to a script (or scripts) in the
-repository — meaning every skill is independently reproducible from a
-clean checkout.
+These ten workflows run in the repository. Each entry points to its local implementation.
 
 ### 1. `library.search`
 Search the curated MCAS / MCAD compound library by name, PubChem CID,
@@ -124,39 +106,9 @@ Submit a falsifiable hypothesis (rescue / maintenance / remission /
 injury / trigger / cross-cutting) for community review.
 - **Backing:** [`.github/ISSUE_TEMPLATE/hypothesis_proposal.md`](.github/ISSUE_TEMPLATE/hypothesis_proposal.md)
 
-## Authentication
+## Calling the public agent
 
-Public. No key required. Contribution provenance comes from GitHub.
-
-When the hosted endpoint is deployed (see roadmap), authentication
-options under consideration:
-- **Bearer tokens** for sustained contributors.
-- **GitHub App** auth for PR-creating skills.
-- Read-only skills (search, score, predict) remain unauthenticated.
-
-## A2A integration example
-
-For any A2A-compatible orchestrator, the agent card at
-`.well-known/agent-card.json` is the contract. Once the hosted endpoint
-ships, calling `screen.ligand_based` will look like:
-
-```json
-{
-  "skill": "screen.ligand_based",
-  "input": {
-    "smiles": "CS(=O)CCCCN=C=S",
-    "targets": ["KEAP1", "MRGPRX2", "KIT"]
-  }
-}
-```
-
-Until then, the equivalent CLI invocation is:
-
-```bash
-python scripts/score_against_targets.py
-```
-
-(scoring the full library + generated analogs against all 8 targets in one shot).
+The catalog service accepts unauthenticated requests. Use the [A2A request example](docs/public-interfaces.md#a2a) to retrieve a published record.
 
 ## Disclaimers (do not strip)
 

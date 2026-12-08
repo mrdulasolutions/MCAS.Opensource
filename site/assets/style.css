@@ -1075,3 +1075,132 @@ footer {
     border-bottom: 0;
   }
 }
+
+.reader-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding-block: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.91rem;
+  flex-wrap: wrap;
+}
+.reader-bar fieldset {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 0;
+}
+.reader-bar fieldset[hidden] {
+  display: none;
+}
+.reader-bar button {
+  font: inherit;
+  padding: 0.26rem 0.65rem;
+  border: 1px solid #859b97;
+  color: #24483e;
+  background: white;
+  border-radius: 0;
+}
+.reader-bar button + button {
+  border-left: 0;
+}
+.reader-bar button[aria-pressed="true"] {
+  background: #24483e;
+  color: white;
+}
+.reader-bar > a {
+  color: #28524b;
+}
+html[data-reading="plain"] .technical-intro,
+html[data-reading="scientific"] .plain-summary {
+  display: none;
+}
+.term {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.18em;
+}
+#term-definition {
+  padding: 1.6rem;
+  max-width: min(30rem, 85vw);
+  color: #152f38;
+  border: 1px solid #698078;
+  border-radius: 0.25rem;
+}
+#term-definition::backdrop {
+  background: #142a3280;
+}
+#term-definition h2 {
+  margin-top: 0;
+}
+#term-definition form {
+  margin-top: 1.3rem;
+}
+.path-diagram {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+.path-diagram button {
+  flex: 1 1 7rem;
+  text-align: left;
+  background: #f6f8f5;
+  border: 1px solid #93aaa3;
+  color: #193f35;
+  padding: 0.65rem;
+}
+.path-diagram button[aria-pressed="true"] {
+  background: #1b493d;
+  color: white;
+}
+.path-diagram small,
+.path-diagram strong {
+  display: block;
+}
+.path-diagram .arrow {
+  align-self: center;
+  color: #426e61;
+}
+.step-explainer {
+  padding: 0.8rem 1rem;
+  border-left: 0.22rem solid #587c72;
+  background: #f3f7f4;
+}
+details[data-advanced] > summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.75rem 0;
+}
+main p,
+main code {
+  overflow-wrap: break-word;
+}
+@media (max-width: 520px) {
+  .reader-bar {
+    justify-content: space-between;
+    gap: 0.25rem;
+  }
+  .path-diagram {
+    flex-direction: column;
+  }
+  .path-diagram button {
+    flex: auto;
+  }
+  .path-diagram .arrow {
+    transform: rotate(90deg);
+  }
+}
+.footlinks {
+  flex-wrap: wrap;
+}
+.foot {
+  column-gap: 1.5rem;
+  row-gap: 1rem;
+  flex-wrap: wrap;
+}

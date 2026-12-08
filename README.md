@@ -273,16 +273,10 @@ No PHI; pattern-level data only.
 That issue is the reference for how to file a response observation: compound,
 route, onset, what did not work, and no identifying detail. Match its shape.
 
-### Agent2Agent (A2A) protocol
+### Public API, MCP and A2A
 
-This project publishes an [A2A agent card](AGENT_CARD.md) describing its
-10 skills (library search, compound add, trigger report, ligand-based
-screening, warhead scoring, ADMET QSAR, SFN-class analog generation,
-multi-objective ranking, experiment-report scaffolding, hypothesis
-proposal). The canonical machine-readable manifest is at
-[`.well-known/agent-card.json`](.well-known/agent-card.json) (also at
-[`/.well-known/agent.json`](/.well-known/agent.json) for legacy clients
-and [`/a2a.json`](a2a.json) at root).
+Search or fetch published compound records using the HTTP API, connect an MCP tool client or send the catalog agent a compound name using A2A 1.0. The standalone atlas also offers plain-English and scientific reading modes, a glossary and interactive pathway maps. [Client examples](docs/public-interfaces.md) · [Live service](https://openmcas.org/integrations/)
+
 
 ---
 
@@ -313,7 +307,7 @@ not currently a 501(c)(3). See [CONTACT.md](CONTACT.md) for all contact routes.
 ## Cite
 
 See [CITATION.cff](CITATION.cff). Cite the repo + the commit hash you used.
-Quarterly Zenodo DOI snapshots are on the [roadmap](ROADMAP.md).
+Cite the exact [versioned dataset release](https://openmcas.org/datasets/) used in your analysis.
 
 ## License
 

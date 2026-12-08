@@ -1,0 +1,15 @@
+{
+  "version": "2026-12-07.1",
+  "title": "OpenMCAS mast cell research catalog",
+  "creators": [
+    "MR Dula Medical",
+    "OpenMCAS contributors"
+  ],
+  "date": "2026-12-07",
+  "sourceCommit": "86256d29454fc73d2afa311254949e3f3d0b2e0f",
+  "sha256": "0f904103e7862fe2d4d2dcff337eee70fbf314de44e86344fda14f0892773376",
+  "bytes": 733480,
+  "doi": "10.5281/zenodo.24961013",
+  "url": "https://openmcas.org/datasets/2026-12-07.1/",
+  "download": "https://openmcas.org/datasets/2026-12-07.1/research.json"
+}

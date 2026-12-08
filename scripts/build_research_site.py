@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from research_catalog import CATEGORIES, IDENTITY_HOLD, STRUCTURE_CORRECTIONS, ROOT, evidence_types, falsification, record_slug, rows, study_records
 
 from scripts.research_discovery import publish
+from scripts.atlas_reading import export_releases, plain_summary, reading_data
 
 
 def index(path):
@@ -65,7 +66,9 @@ def build():
             mast=number(assay, "mast_cell_stabilizer_prob"), herg=number(raw, "hERG_score"), ames=number(raw, "AMES_score"),
             domain=domain_label, nearest=similarity, trainingMatch=domain.get("training_parent_match"),
             similarities=scores, raw={**raw, **extra.get(name, {}), **receptor.get(name, {})}))
-    return dict(compounds=molecules, studies=studies, pathways=json.loads((ROOT / "site/pathways.json").read_text()), ablation=[r for r in rows("outputs/exp_026/prior_ablation.csv") if r["cohort"] == "same_pool"])
+    for r in molecules:
+        r["plainSummary"] = plain_summary(r, studies)
+    return dict(reading=reading_data(), compounds=molecules, studies=studies, pathways=json.loads((ROOT / "site/pathways.json").read_text()), ablation=[r for r in rows("outputs/exp_026/prior_ablation.csv") if r["cohort"] == "same_pool"])
 
 
 if __name__ == "__main__":
@@ -77,5 +80,6 @@ if __name__ == "__main__":
         shutil.copy2(asset, dest / asset.name)
     data = build()
     (dest / "research.json").write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")))
+    export_releases(dest)
     publish(dest, data)
     print(f"Built {len(data['compounds'])} compound entries and {len(data['studies'])} evidence records in {dest}")

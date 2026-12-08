@@ -45,6 +45,23 @@
         <a class="patient" href="/patients/">Patient guide</a>
       </div>
     </header>
+    <div class="reader-bar wrap" role="region" aria-label="Reading options">
+      <fieldset id="reading-controls" hidden>
+        <legend class="sr">Reading mode</legend>
+        <button type="button" value="plain" aria-pressed="true">
+          Plain English</button
+        ><button type="button" value="scientific" aria-pressed="false">
+          Scientific
+        </button>
+      </fieldset>
+      <a href="/glossary/">Glossary</a>
+    </div>
+    <dialog id="term-definition" aria-labelledby="term-title">
+      <h2 id="term-title"></h2>
+      <p></p>
+      <a href="/glossary/">Read glossary entry</a>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
     <main id="main" class="wrap" tabindex="-1">
       <!-- page content -->
     </main>
@@ -58,6 +75,8 @@
           </p>
         </div>
         <div class="footlinks">
+          <a href="/datasets/">Datasets</a
+          ><a href="/integrations/">API &amp; agents</a>
           <a href="/patients/">Patient guide</a
           ><a href="https://github.com/mrdulasolutions/MCAS.Opensource"
             >GitHub ↗</a

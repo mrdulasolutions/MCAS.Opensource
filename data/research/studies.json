@@ -5,7 +5,8 @@
     "type": "Human clinical",
     "design": "Randomized controlled trial",
     "finding": "People with chronic idiopathic urticaria reported fewer episodes and less itching. The endpoint was symptom control in urticaria.",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/8893110/"
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8893110/",
+    "plainFinding": "People with long-lasting hives had less itching and fewer episodes of hives. The trial measured symptoms."
   },
   {
     "compound": "PSB-172656",
@@ -13,7 +14,8 @@
     "type": "In vitro",
     "design": "Primary human mast cells",
     "finding": "Reduced MRGPRX2-triggered degranulation in donor-derived skin mast cells.",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010006/"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010006/",
+    "plainFinding": "The compound reduced the release of stored chemicals from human skin mast cells in a lab test."
   },
   {
     "compound": "PSB-172656",
@@ -21,7 +23,8 @@
     "type": "Animal",
     "design": "Mouse models",
     "finding": "The same paper reports effects on allergic responses in mice. The murine receptor differs from human MRGPRX2.",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010006/"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010006/",
+    "plainFinding": "The researchers also studied allergic responses in mice. Mice have a different version of the receptor from people."
   },
   {
     "compound": "QWF",
@@ -29,7 +32,8 @@
     "type": "In vitro",
     "design": "Cell-based functional study",
     "finding": "This modified peptide inhibited receptor-mediated responses in cellular assays. Antagonism depends on the stimulus and model.",
-    "url": "https://insight.jci.org/articles/view/89362"
+    "url": "https://insight.jci.org/articles/view/89362",
+    "plainFinding": "This short chain of amino acids reduced the cell response in some lab tests. Its effect depended on which signal the researchers used."
   },
   {
     "compound": "EVO756",
@@ -37,7 +41,8 @@
     "type": "In vitro",
     "design": "Sponsor poster",
     "finding": "The sponsor reports inhibition in LAD2 and primary human skin mast cells. The exact structure remains unresolved in this screen.",
-    "url": "https://www.evommune.com/wp-content/uploads/2023/12/EVO756_poster_PR.pdf"
+    "url": "https://www.evommune.com/wp-content/uploads/2023/12/EVO756_poster_PR.pdf",
+    "plainFinding": "The sponsor reported that the compound blocked a response in two kinds of human mast cells in the lab. The atlas lacks a verified chemical structure for scoring it."
   },
   {
     "compound": "Compound A",
@@ -45,7 +50,8 @@
     "type": "In vitro",
     "design": "LAD2 cell study",
     "finding": "Increasing substance P partly overcame the inhibition seen with Compound A.",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527646/"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527646/",
+    "plainFinding": "Adding more of a signal called substance P reduced some of the blocking effect in this test."
   },
   {
     "compound": "Compound B",
@@ -53,7 +59,8 @@
     "type": "In vitro",
     "design": "Primary human mast cells",
     "finding": "Inhibition of substance P–evoked degranulation was observed in freshly isolated skin mast cells.",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527646/"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527646/",
+    "plainFinding": "Skin mast cells released fewer stored chemicals in response to substance P when the compound was present."
   },
   {
     "compound": "C9",
@@ -61,7 +68,8 @@
     "type": "In vitro",
     "design": "Cell line and donor-derived cells",
     "finding": "Inverse agonism and inhibition were studied in LAD2 and skin mast cells.",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9582160/"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9582160/",
+    "plainFinding": "The researchers tested whether the compound could turn down the receptor’s usual activity and block signals in mast cells grown in the lab."
   },
   {
     "compound": "EP262",
@@ -69,7 +77,8 @@
     "type": "In vitro",
     "design": "Receptor pharmacology",
     "finding": "The study evaluated inverse agonism and antagonism across activating ligands.",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/38971540/"
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38971540/",
+    "plainFinding": "The study tested whether the compound could turn down the receptor’s usual activity and block signals from several molecules."
   },
   {
     "compound": "EP9907",
@@ -77,7 +86,8 @@
     "type": "In vitro",
     "design": "Receptor pharmacology",
     "finding": "The study evaluated inverse agonism and antagonism across activating ligands.",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/38971540/"
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38971540/",
+    "plainFinding": "The study tested whether the compound could turn down the receptor’s usual activity and block signals from several molecules."
   },
   {
     "compound": "GE1111",
@@ -85,7 +95,8 @@
     "type": "In vitro",
     "design": "Human mast-cell line",
     "finding": "The study observed inhibition of compound 48/80–evoked LAD2 responses.",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/36581009/"
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36581009/",
+    "plainFinding": "In the lab, the compound reduced the response of human mast cells to a test chemical."
   },
   {
     "compound": "GE1111",
@@ -93,7 +104,8 @@
     "type": "Animal",
     "design": "Mouse models",
     "finding": "The same publication evaluated mast-cell responses in mouse models.",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/36581009/"
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36581009/",
+    "plainFinding": "The same researchers also studied mast cell responses in mice."
   },
   {
     "compound": "Lomitapide",
@@ -101,7 +113,8 @@
     "type": "In vitro",
     "design": "LUVA cell study",
     "finding": "The experiment used a different stimulus. Direct MRGPRX2 antagonism remains unresolved.",
-    "url": "https://doi.org/10.1002/eji.70152"
+    "url": "https://doi.org/10.1002/eji.70152",
+    "plainFinding": "This test used a different trigger. Whether the compound blocks MRGPRX2 directly is still an open question."
   },
   {
     "compound": "Sulforaphane",
@@ -109,7 +122,8 @@
     "type": "Computational",
     "design": "OpenMCAS sensitivity analysis",
     "finding": "Removing KEAP1 and seed-related terms moved sulforaphane from first to sixth in the same pool.",
-    "url": "https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-026-keap1-ablation.md"
+    "url": "https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-026-keap1-ablation.md",
+    "plainFinding": "When researchers removed ranking rules that favored its pathway and starting structure, sulforaphane moved from first to sixth in the same group."
   },
   {
     "compound": "Cetirizine",
@@ -117,6 +131,7 @@
     "type": "Human clinical",
     "design": "Product labeling",
     "finding": "The cetirizine chewable tablet label warns that drowsiness can occur. See the label for the complete warnings.",
-    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc613bd5-70fd-1d9b-e053-2995a90a41cd"
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc613bd5-70fd-1d9b-e053-2995a90a41cd",
+    "plainFinding": "The label for the chewable tablet says it can make people sleepy. Read the label for the full warnings."
   }
 ]

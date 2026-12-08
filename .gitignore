@@ -101,3 +101,5 @@ priors/
 # Generated Cloudflare site and local Wrangler state
 /site/dist/
 .wrangler/
+
+/site/node_modules/
