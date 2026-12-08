@@ -3,31 +3,26 @@
     "n_candidates": 11,
     "top1_winners_by_frequency": [
       {
-        "name": "Fexofenadine",
-        "frac_at_top1": 0.555,
+        "name": "Cetirizine",
+        "frac_at_top1": 1.0,
         "baseline_rank": 1
       },
       {
-        "name": "Cetirizine",
-        "frac_at_top1": 0.445,
+        "name": "Hydroxyzine",
+        "frac_at_top1": 0.0,
         "baseline_rank": 2
       },
       {
-        "name": "Hydroxyzine",
+        "name": "Fexofenadine",
         "frac_at_top1": 0.0,
         "baseline_rank": 3
       }
     ],
     "top10_most_stable": [
       {
-        "name": "Fexofenadine",
-        "top10_frac": 1.0,
-        "rank_spread": 1
-      },
-      {
         "name": "Cetirizine",
         "top10_frac": 1.0,
-        "rank_spread": 1
+        "rank_spread": 0
       },
       {
         "name": "Hydroxyzine",
@@ -35,24 +30,19 @@
         "rank_spread": 0
       },
       {
-        "name": "Loratadine",
-        "top10_frac": 1.0,
-        "rank_spread": 0
-      },
-      {
-        "name": "Diphenhydramine",
+        "name": "Fexofenadine",
         "top10_frac": 1.0,
         "rank_spread": 1
+      },
+      {
+        "name": "Loratadine",
+        "top10_frac": 1.0,
+        "rank_spread": 2
       },
       {
         "name": "Famotidine",
         "top10_frac": 1.0,
-        "rank_spread": 1
-      },
-      {
-        "name": "Quercetin",
-        "top10_frac": 1.0,
-        "rank_spread": 1
+        "rank_spread": 2
       },
       {
         "name": "Ketotifen",
@@ -65,37 +55,47 @@
         "rank_spread": 2
       },
       {
-        "name": "Ranitidine",
+        "name": "Quercetin",
         "top10_frac": 1.0,
         "rank_spread": 3
+      },
+      {
+        "name": "Ranitidine",
+        "top10_frac": 1.0,
+        "rank_spread": 2
+      },
+      {
+        "name": "Diphenhydramine",
+        "top10_frac": 0.98,
+        "rank_spread": 1
       }
     ],
-    "median_rank_spread": 1
+    "median_rank_spread": 2
   },
   "maintenance": {
     "n_candidates": 80,
     "top1_winners_by_frequency": [
       {
         "name": "Curcumin",
-        "frac_at_top1": 1.0,
+        "frac_at_top1": 0.97,
         "baseline_rank": 1
+      },
+      {
+        "name": "Thymoquinone",
+        "frac_at_top1": 0.03,
+        "baseline_rank": 3
       },
       {
         "name": "Rosmarinic acid",
         "frac_at_top1": 0.0,
         "baseline_rank": 2
-      },
-      {
-        "name": "Thymoquinone",
-        "frac_at_top1": 0.0,
-        "baseline_rank": 3
       }
     ],
     "top10_most_stable": [
       {
         "name": "Curcumin",
         "top10_frac": 1.0,
-        "rank_spread": 0
+        "rank_spread": 1
       },
       {
         "name": "Rosmarinic acid",
@@ -105,7 +105,7 @@
       {
         "name": "Thymoquinone",
         "top10_frac": 1.0,
-        "rank_spread": 3
+        "rank_spread": 4
       },
       {
         "name": "Baicalein",
@@ -118,44 +118,44 @@
         "rank_spread": 2
       },
       {
-        "name": "Montelukast",
-        "top10_frac": 0.97,
+        "name": "EGCG",
+        "top10_frac": 0.95,
         "rank_spread": 5
       },
       {
-        "name": "EGCG",
-        "top10_frac": 0.965,
+        "name": "Montelukast",
+        "top10_frac": 0.94,
         "rank_spread": 5
       },
       {
         "name": "Eicosapentaenoic acid (EPA)",
-        "top10_frac": 0.94,
-        "rank_spread": 6
+        "top10_frac": 0.915,
+        "rank_spread": 7
+      },
+      {
+        "name": "Resveratrol",
+        "top10_frac": 0.905,
+        "rank_spread": 5
       },
       {
         "name": "Docosahexaenoic acid (DHA)",
-        "top10_frac": 0.725,
+        "top10_frac": 0.815,
         "rank_spread": 6
-      },
-      {
-        "name": "Piceatannol",
-        "top10_frac": 0.47,
-        "rank_spread": 7
       }
     ],
     "median_rank_spread": 10
   },
   "remission": {
-    "n_candidates": 102,
+    "n_candidates": 166,
     "top1_winners_by_frequency": [
       {
-        "name": "Erucin",
-        "frac_at_top1": 0.6,
+        "name": "Sulforaphane",
+        "frac_at_top1": 1.0,
         "baseline_rank": 1
       },
       {
-        "name": "Sulforaphane",
-        "frac_at_top1": 0.4,
+        "name": "Erucin",
+        "frac_at_top1": 0.0,
         "baseline_rank": 2
       },
       {
@@ -166,19 +166,19 @@
     ],
     "top10_most_stable": [
       {
-        "name": "Erucin",
+        "name": "Sulforaphane",
         "top10_frac": 1.0,
-        "rank_spread": 1
+        "rank_spread": 0
       },
       {
-        "name": "Sulforaphane",
+        "name": "Erucin",
         "top10_frac": 1.0,
         "rank_spread": 1
       },
       {
         "name": "Phenethyl isothiocyanate",
         "top10_frac": 1.0,
-        "rank_spread": 1
+        "rank_spread": 2
       },
       {
         "name": "Iberin",
@@ -186,36 +186,36 @@
         "rank_spread": 4
       },
       {
-        "name": "Benzyl isothiocyanate",
-        "top10_frac": 1.0,
-        "rank_spread": 5
+        "name": "Sulforaphene",
+        "top10_frac": 0.9,
+        "rank_spread": 6
       },
       {
         "name": "Masitinib",
-        "top10_frac": 0.815,
-        "rank_spread": 36
+        "top10_frac": 0.855,
+        "rank_spread": 35
       },
       {
-        "name": "Sulforaphene",
+        "name": "Glucoraphanin",
+        "top10_frac": 0.795,
+        "rank_spread": 48
+      },
+      {
+        "name": "Midostaurin",
+        "top10_frac": 0.785,
+        "rank_spread": 49
+      },
+      {
+        "name": "Benzyl isothiocyanate",
         "top10_frac": 0.78,
         "rank_spread": 6
       },
       {
-        "name": "Glucoraphanin",
-        "top10_frac": 0.76,
-        "rank_spread": 49
-      },
-      {
-        "name": "Midostaurin",
-        "top10_frac": 0.755,
-        "rank_spread": 50
-      },
-      {
-        "name": "Allyl isothiocyanate",
-        "top10_frac": 0.64,
-        "rank_spread": 7
+        "name": "Avapritinib",
+        "top10_frac": 0.435,
+        "rank_spread": 82
       }
     ],
-    "median_rank_spread": 15
+    "median_rank_spread": 21
   }
 }

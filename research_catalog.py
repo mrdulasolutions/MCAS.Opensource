@@ -6,7 +6,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CATEGORIES = {"remission": "Disease Modification Hypotheses", "rescue": "Rescue", "maintenance": "Maintenance"}
 SCORE_NOTE = "The composite score ranks research hypotheses. It is not a probability of effectiveness."
-IDENTITY_HOLD = {"Avapritinib": "The archived structure differs from PubChem CID 118023034. Structure-based results are withheld pending correction and rescoring."}
+IDENTITY_HOLD: dict[str, str] = {}
+STRUCTURE_CORRECTIONS = {
+    "Avapritinib": "Verified against PubChem CID 118023034 and ChEMBL4204794. The corrected structure appears in the KIT model's training data."
+}
+
 SOURCE = "https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/"
 
 

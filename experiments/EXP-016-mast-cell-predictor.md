@@ -45,7 +45,7 @@ release, LAD2 / HMC-1 / RBL-2H3 mast-cell-line readouts).
 |----------|----------------------------------|
 | **Midostaurin** | **0.840** (KIT inhibitor, mastocytosis-approved — expected high) ✓ |
 | **Luteolin** | **0.728** (classic flavonoid stabilizer) ✓ |
-| **Avapritinib** | 0.619 (KIT D816V inhibitor — appropriate) ✓ |
+| **Avapritinib** | 0.630, outside the similarity domain on the corrected structure. [Correction](avapritinib-correction.md) |
 | **Curcumin** | 0.534 (documented anti-MC activity) ✓ |
 | Famotidine | 0.493 |
 | Diphenhydramine | 0.427 |
@@ -202,8 +202,7 @@ Predictions are chemistry-sensible at the top:
 - **Luteolin 0.728** — most-cited natural mast cell stabilizer in the
   literature; appears in published flavonoid screens against LAD2 /
   RBL-2H3. ✓
-- **Avapritinib 0.619** — KIT D816V inhibitor, advanced systemic
-  mastocytosis. ✓
+- **Avapritinib 0.630** on the corrected structure. Its original 0.619 score belonged to a different molecule.
 - **Curcumin 0.534** — documented Michael-acceptor + mast cell
   stabilizer in vitro. ✓
 

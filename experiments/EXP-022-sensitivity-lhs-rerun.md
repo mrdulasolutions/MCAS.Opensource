@@ -12,6 +12,8 @@ license: MIT
 
 # EXP-022 — Sensitivity LHS rerun over EXP-021 composite
 
+The figures below describe the original EXP-022 cohort. The current [sensitivity summary](../outputs/sensitivity_lhs_summary.json) was recomputed on the expanded library after the [avapritinib correction](avapritinib-correction.md).
+
 > ⚠️ **Not medical advice.** Research/hypothesis use only.
 > See [docs/disclaimers.md](../docs/disclaimers.md).
 

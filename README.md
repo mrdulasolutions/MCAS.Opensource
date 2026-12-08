@@ -38,6 +38,8 @@ targets (KEAP1 / MRGPRX2 / KIT / FcεRI / HRH1–4 / CYSLTR1 / BTK / GLP1R),
 combines covalent-warhead chemistry with predicted toxicity endpoints, and produces
 a transparent **composite ranking** across rescue, maintenance and disease modification hypotheses.
 
+Avapritinib’s library and KIT reference structures were corrected and rescored. The mast-cell estimate is outside its applicability domain, and the KIT model includes training-set overlap. [Correction, source identities and results](experiments/avapritinib-correction.md)
+
 The ranking has been audited in four ways:
 
 1. **It finds what it should (coarse).** **52** held-out clinical mast-cell drugs blind-scored (EXP-024 expansion) → **84.6% recovery@20**, **25% recovery@10**, **7.7% recovery@5**. Self-similarity de-bias improved strict recovery@10 vs the pre-debias ~9.5% on the old 21-set. Read the full curve ([EXP-024](experiments/EXP-024-expanded-benchmarks-self-debias.md)).

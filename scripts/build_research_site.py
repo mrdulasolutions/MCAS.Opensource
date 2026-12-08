@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from research_catalog import CATEGORIES, IDENTITY_HOLD, ROOT, evidence_types, falsification, rows, study_records
+from research_catalog import CATEGORIES, IDENTITY_HOLD, STRUCTURE_CORRECTIONS, ROOT, evidence_types, falsification, rows, study_records
 
 
 def index(path):
@@ -35,6 +35,8 @@ def build():
     for name in sorted(library.keys() | ranked.keys() | extra.keys() | {s["compound"] for s in studies}, key=str.casefold):
         lib = library.get(name, {})
         raw = ranked.get(name, {})
+        if lib.get("canonical_smiles") and raw and lib["canonical_smiles"] != raw["smiles"] and name not in IDENTITY_HOLD:
+            raise ValueError(f"Ranked structure differs from the compound library: {name}")
         if name in IDENTITY_HOLD:
             raw = {}
         assay = extra.get(name, raw)
@@ -57,7 +59,7 @@ def build():
             name=name, category=CATEGORIES.get(categories, categories), target=target, mechanism=mechanism,
             source="Compound library" if lib else ("Generated analog" if raw else "Literature panel"),
             types=evidence_types(name, studies, bool(assay)), criteria=falsification(name, target, mechanism),
-            identity=IDENTITY_HOLD.get(name, ""), composite=number(raw, "composite_score"),
+            identity=IDENTITY_HOLD.get(name, ""), correction=STRUCTURE_CORRECTIONS.get(name, ""), composite=number(raw, "composite_score"),
             mast=number(assay, "mast_cell_stabilizer_prob"), herg=number(raw, "hERG_score"), ames=number(raw, "AMES_score"),
             domain=domain_label, nearest=similarity, trainingMatch=domain.get("training_parent_match"),
             similarities=scores, raw={**raw, **extra.get(name, {}), **receptor.get(name, {})}))

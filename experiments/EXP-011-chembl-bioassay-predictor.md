@@ -217,7 +217,7 @@ H1 hypothesis (R² ≥ 0.60 for ≥ 7 of 11 targets) → **satisfied** (10 of 11
 | Montelukast | 6.38 | 4.79 | 6.68 | 6.75 | **8.95** | 5.83 | 5.76 |
 | Masitinib | **6.61** | 5.18 | 6.33 | 5.65 | 6.56 | 5.32 | 5.46 |
 | Midostaurin | **7.34** | 5.51 | 5.51 | 5.22 | 5.50 | 5.30 | 6.61 |
-| Avapritinib | 6.38 | 4.82 | 6.12 | 6.34 | 5.93 | **6.26** | 6.05 |
+| Avapritinib (corrected structure) | 8.92 | 3.21 | 5.83 | 5.34 | 5.75 | 5.65 | 5.83 |
 | Sulforaphane | 6.04 | 3.98 | 5.33 | 5.36 | 5.72 | 5.55 | 5.76 |
 | Diphenhydramine | 5.88 | 3.20 | 4.92² | 5.34 | 5.35 | 5.67 | 5.48 |
 
@@ -234,11 +234,10 @@ sensible:
 
 - **Montelukast tops CYSLTR1** at 8.95 (gold-standard CysLT1
   antagonist) ✓
-- **Midostaurin tops KIT** at 7.34 (FDA-approved multi-kinase) ✓
+- Midostaurin scores 7.34 on the KIT model.
 - **Hydroxyzine tops HRH1** at 8.23 (potent first-gen, Ki ~2 nM
   clinically) ✓
-- **Avapritinib tops BTK** at 6.26 (KIT-selective TKI with some BTK
-  cross-activity) ✓
+- The prior BTK interpretation used the wrong structure and is withdrawn. The corrected KIT score includes training-set overlap. [Correction and provenance](avapritinib-correction.md)
 - ITC family all in 5.3-5.4 range on HRH1 (no off-target H1 activity) ✓
 
 ### 7.4 Composite ranking shifts after integration

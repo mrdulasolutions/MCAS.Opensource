@@ -97,8 +97,7 @@ compound" bug in CI.
   - Parse `REMARK VINA RESULT` from the output PDBQT, keep the best pose.
 - Top-50 selected by `composite_score` from the corrected
   `outputs/ranked_remission.csv`.
-- One failure (`Avapritinib`): meeko emitted a PDBQT atom type Vina
-  refused to parse. 49 / 50 succeeded.
+- The original run docked 49 of 50 entries. The failed input labeled avapritinib contained boron and represented a different molecule. A subsequent run with verified avapritinib produced five poses. [Structure correction](avapritinib-correction.md)
 
 ### 2.3 — Ligand efficiency
 
@@ -290,8 +289,7 @@ Memory: <1 GB.
   the warhead under their wrong identities and thus didn't get the +0.10
   KEAP1-axis bonus. But the lesson is real: SMILES-syntax validation is
   not enough; an identity check is required.
-- **One ligand (Avapritinib) failed to dock** due to a meeko PDBQT
-  atom-type edge case. 49/50 = 98% coverage.
+- The original 49/50 coverage refers to the archived input structures.
 
 ## 10. Next experiments suggested
 
@@ -305,8 +303,7 @@ Memory: <1 GB.
    (currently 7/54 library compounds are sanity-checked; expand to ~30).
 4. **Schedule the docking step into the GitHub Actions auto-sync** so
    new generated analogs get docked automatically when the pipeline reruns.
-5. **Investigate Avapritinib PDBQT failure** in meeko — file an upstream
-   issue if reproducible with current `meeko` ≥0.7.
+5. The avapritinib follow-up identified a compound identity error. [Corrected docking result](avapritinib-correction.md)
 
 ## 11. References
 

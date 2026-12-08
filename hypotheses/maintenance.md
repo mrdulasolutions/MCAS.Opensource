@@ -64,7 +64,7 @@ hypothesis: **quercetin (broad) + luteolin (BBB-crossing for neuro) + curcumin
 
 ## Top AI-ranked candidates
 
-> 🤖 **Auto-generated artifact.** Produced by `scripts/rank_hypotheses.py` on 2026-12-06 10:09 UTC from commit `39f5fbc`. Inputs: `data/compounds/MCAS_Compound_Library_v1.csv`, `outputs/reinvent_generated.csv`, `outputs/docking_*.csv`, `outputs/warhead_scores.csv`, `outputs/qsar_predictions.csv`. Composite formula and weights documented in [EXP-005](../experiments/EXP-005-multi-objective-ranking.md). Recovery benchmark: [EXP-006](../experiments/EXP-006-known-actives-recovery.md).
+> 🤖 **Auto-generated artifact.** Produced by `scripts/rank_hypotheses.py` on 2026-12-08 01:10 UTC from commit `b88dc0e`. Inputs: `data/compounds/MCAS_Compound_Library_v1.csv`, `outputs/reinvent_generated.csv`, `outputs/docking_*.csv`, `outputs/warhead_scores.csv`, `outputs/qsar_predictions.csv`. Composite formula and weights documented in [EXP-005](../experiments/EXP-005-multi-objective-ranking.md). Recovery benchmark: [EXP-006](../experiments/EXP-006-known-actives-recovery.md).
 
 _Higher composite = better hypothesis. Edit `scripts/rank_hypotheses.py` to change weights or category target mix; the next run will overwrite this table._
 
@@ -78,7 +78,7 @@ _Higher composite = better hypothesis. Edit `scripts/rank_hypotheses.py` to chan
 | 6 | EGCG | 0.571 | 0.15 | 0.19 | 0.12 | 0.12 | yes | 0.76 | 0.42 | 0.71 | library |
 | 7 | Montelukast | 0.540 | 0.14 | 0.11 | 0.15 | 0.21 | — | 0.64 | 0.34 | 0.77 | library |
 | 8 | Eicosapentaenoic acid (EPA) | 0.521 | 0.16 | 0.07 | 0.07 | 0.12 | — | 0.24 | 0.16 | 0.91 | library |
-| 9 | Resveratrol | 0.519 | 0.28 | 0.25 | 0.07 | 0.10 | — | 0.46 | 0.24 | 0.67 | library |
+| 9 | Resveratrol | 0.519 | 0.28 | 0.25 | 0.06 | 0.10 | — | 0.46 | 0.24 | 0.67 | library |
 | 10 | Docosahexaenoic acid (DHA) | 0.517 | 0.17 | 0.08 | 0.08 | 0.12 | — | 0.21 | 0.23 | 0.91 | library |
 
 

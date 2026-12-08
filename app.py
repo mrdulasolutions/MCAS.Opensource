@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urljoin
 
-from research_catalog import CATEGORIES, IDENTITY_HOLD, SCORE_NOTE, evidence_types, falsification, study_records
+from research_catalog import CATEGORIES, IDENTITY_HOLD, STRUCTURE_CORRECTIONS, SCORE_NOTE, evidence_types, falsification, study_records
 
 import pandas as pd
 import streamlit as st
@@ -575,7 +575,7 @@ tabs = st.tabs([
 with tabs[0]:
     st.title("OpenMCAS — Hypothesis Browser")
     st.info(SCORE_NOTE)
-    st.caption("Archived avapritinib results require a corrected structure and rescoring. See PubChem CID 118023034.")
+    st.caption("[Avapritinib structure correction and rescoring](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/avapritinib-correction.md)")
     st.markdown(
         "**An open, reproducible engine for MCAS / MCAD compound hypotheses.** "
         "Rankings come from a CPU pipeline you can re-run. Every prediction is "
@@ -899,6 +899,8 @@ with tabs[5]:
             st.table(pd.DataFrame(comparison).fillna("Unavailable").astype(str))
             st.markdown(f"[Study sources and downloadable reports](https://openmcas.org/#compounds?name={quote(pick)}&other={quote(other)})")
         st.markdown("### Identity")
+        if pick in STRUCTURE_CORRECTIONS:
+            st.info(STRUCTURE_CORRECTIONS[pick])
         lib_row = library[library["name"] == pick]
         is_biologic = False
         biologic_flag = ""

@@ -1,12 +1,12 @@
 cohort,name,source,baseline_rank,ablated_rank,ablated_score
 same_pool,Midostaurin,library,5,1,0.5522
 same_pool,Masitinib,library,6,2,0.5453
-same_pool,Avapritinib,library,28,3,0.5041
+same_pool,Avapritinib,library,25,3,0.501
 same_pool,Glucoraphanin,library,10,4,0.4982
 same_pool,Erucin,library,2,5,0.4867
 same_pool,Sulforaphane,library,1,6,0.4833
 same_pool,Imatinib,library,53,7,0.4738
-same_pool,Phenethyl isothiocyanate,library,3,8,0.4439
+same_pool,Phenethyl isothiocyanate,library,3,8,0.443
 same_pool,Aspirin (acetylsalicylic acid),library,76,9,0.3789
 same_pool,Iberin,library,4,10,0.3695
 same_pool,Ursolic acid,library,87,11,0.3661
@@ -16,7 +16,7 @@ same_pool,Carnosic acid,library,50,14,0.357
 same_pool,GEN_0015,reinvent_generated,140,15,0.3546
 same_pool,Sulforaphene,library,9,16,0.3521
 same_pool,GEN_0023,reinvent_generated,145,17,0.352
-same_pool,GEN_0017,reinvent_generated,77,18,0.3507
+same_pool,GEN_0017,reinvent_generated,77,18,0.3502
 same_pool,GEN_0013,reinvent_generated,153,19,0.349
 same_pool,GEN_0044,reinvent_generated,113,20,0.3484
 same_pool,GEN_0047,reinvent_generated,105,21,0.3466
@@ -32,8 +32,8 @@ same_pool,GEN_0020,reinvent_generated,23,30,0.3363
 same_pool,GEN_0060,reinvent_generated,31,31,0.335
 same_pool,GEN_0073,reinvent_generated,32,31,0.335
 same_pool,GEN_0174,reinvent_generated,68,33,0.3334
-same_pool,Benzyl isothiocyanate,library,7,34,0.3329
-same_pool,Allyl isothiocyanate,library,38,35,0.332
+same_pool,Allyl isothiocyanate,library,38,34,0.332
+same_pool,Benzyl isothiocyanate,library,7,34,0.332
 same_pool,GEN_0090,reinvent_generated,33,36,0.3316
 same_pool,GEN_0030,reinvent_generated,24,37,0.3306
 same_pool,GEN_0063,reinvent_generated,35,37,0.3306
@@ -53,12 +53,12 @@ same_pool,GEN_0113,reinvent_generated,54,51,0.3189
 same_pool,GEN_0016,reinvent_generated,12,52,0.3181
 same_pool,GEN_0037,reinvent_generated,16,53,0.3179
 same_pool,GEN_0034,reinvent_generated,40,54,0.3175
-same_pool,GEN_0014,reinvent_generated,14,55,0.3171
-same_pool,GEN_0008,reinvent_generated,27,56,0.3164
+same_pool,GEN_0014,reinvent_generated,14,55,0.317
+same_pool,GEN_0008,reinvent_generated,28,56,0.3164
 same_pool,GEN_0046,reinvent_generated,36,56,0.3164
-same_pool,GEN_0006,reinvent_generated,25,58,0.3159
+same_pool,GEN_0006,reinvent_generated,26,58,0.3159
 same_pool,GEN_0012,reinvent_generated,15,59,0.3148
-same_pool,GEN_0005,reinvent_generated,26,60,0.3144
+same_pool,GEN_0005,reinvent_generated,27,60,0.3144
 same_pool,GEN_0009,reinvent_generated,8,61,0.3132
 same_pool,GEN_0038,reinvent_generated,19,62,0.313
 same_pool,GEN_0042,reinvent_generated,17,63,0.3127
@@ -88,14 +88,14 @@ same_pool,GEN_0072,reinvent_generated,62,86,0.2931
 same_pool,GEN_0150,reinvent_generated,96,87,0.293
 same_pool,GEN_0145,reinvent_generated,74,88,0.2917
 same_pool,GEN_0154,reinvent_generated,118,89,0.2914
-same_pool,GEN_0059,reinvent_generated,52,90,0.2905
+same_pool,GEN_0059,reinvent_generated,52,90,0.2903
 same_pool,GEN_0141,reinvent_generated,106,91,0.2882
 same_pool,GEN_0074,reinvent_generated,64,92,0.2881
 same_pool,GEN_0144,reinvent_generated,88,93,0.2868
 same_pool,GEN_0138,reinvent_generated,112,94,0.2859
 same_pool,GEN_0071,reinvent_generated,66,95,0.2838
 same_pool,GEN_0152,reinvent_generated,115,96,0.2817
-same_pool,GEN_0081,reinvent_generated,67,97,0.2808
+same_pool,GEN_0081,reinvent_generated,67,97,0.2802
 same_pool,GEN_0115,reinvent_generated,71,98,0.2783
 same_pool,GEN_0112,reinvent_generated,73,99,0.2776
 same_pool,GEN_0137,reinvent_generated,114,100,0.2759
@@ -170,12 +170,12 @@ same_pool,GEN_0157,reinvent_generated,167,168,0.205
 same_pool,GEN_0166,reinvent_generated,166,169,0.1973
 library_only,Midostaurin,library,5,1,0.5522
 library_only,Masitinib,library,6,2,0.5453
-library_only,Avapritinib,library,10,3,0.5041
+library_only,Avapritinib,library,10,3,0.501
 library_only,Glucoraphanin,library,9,4,0.4982
 library_only,Erucin,library,2,5,0.4867
 library_only,Sulforaphane,library,1,6,0.4833
 library_only,Imatinib,library,13,7,0.4738
-library_only,Phenethyl isothiocyanate,library,3,8,0.4439
+library_only,Phenethyl isothiocyanate,library,3,8,0.443
 library_only,Aspirin (acetylsalicylic acid),library,15,9,0.3789
 library_only,Iberin,library,4,10,0.3695
 library_only,Ursolic acid,library,16,11,0.3661
@@ -183,8 +183,8 @@ library_only,Oleanolic acid,library,17,12,0.3603
 library_only,Carnosic acid,library,12,13,0.357
 library_only,Sulforaphene,library,8,14,0.3521
 library_only,Carnosol,library,14,15,0.3448
-library_only,Benzyl isothiocyanate,library,7,16,0.3329
-library_only,Allyl isothiocyanate,library,11,17,0.332
+library_only,Allyl isothiocyanate,library,11,16,0.332
+library_only,Benzyl isothiocyanate,library,7,16,0.332
 library_only,Omalizumab,library,18,18,0.3
 library_only,Semaglutide,library,18,18,0.3
 library_only,Tirzepatide,library,18,18,0.3
@@ -200,7 +200,7 @@ open_library,Biotin,library,,7,0.2415
 open_library,Naltrexone (low-dose),library,,8,0.2306
 open_library,Butyric acid,library,,9,0.2274
 open_library,Alpha-lipoic acid,library,,10,0.2243
-open_library,Resveratrol,library,,11,0.2226
+open_library,Resveratrol,library,,11,0.2218
 open_library,Baicalein,library,,12,0.2213
 open_library,Ascorbic acid,library,,13,0.2178
 open_library,Galangin,library,,13,0.2178
@@ -216,12 +216,12 @@ open_library,Calcitriol,library,,23,0.2079
 open_library,Docosahexaenoic acid (DHA),library,,24,0.2077
 open_library,Acacetin,library,,25,0.2061
 open_library,Rosmarinic acid,library,,26,0.2052
-open_library,Pterostilbene,library,,27,0.2048
-open_library,Myricitrin,library,,28,0.2045
-open_library,Avapritinib,library,,29,0.2041
-open_library,Silibinin,library,,30,0.204
-open_library,6-Gingerol,library,,31,0.2037
-open_library,Cromolyn sodium,library,,31,0.2037
+open_library,Myricitrin,library,,27,0.2045
+open_library,Silibinin,library,,28,0.204
+open_library,Pterostilbene,library,,29,0.2039
+open_library,6-Gingerol,library,,30,0.2037
+open_library,Cromolyn sodium,library,,30,0.2037
+open_library,Avapritinib,library,,32,0.201
 open_library,Fisetin,library,,33,0.2005
 open_library,Montelukast,library,,34,0.2004
 open_library,Hesperidin,library,,35,0.1998
@@ -233,8 +233,8 @@ open_library,Tetrahydrocannabivarin,library,,40,0.1964
 open_library,Beta-caryophyllene,library,,41,0.1957
 open_library,Famotidine,library,,42,0.1954
 open_library,Naringenin,library,,43,0.1946
-open_library,Isorhamnetin,library,,44,0.1933
-open_library,Tetrahydrocannabinolic acid,library,,45,0.1929
+open_library,Tetrahydrocannabinolic acid,library,,44,0.1929
+open_library,Isorhamnetin,library,,45,0.1922
 open_library,Cannabidivarin,library,,46,0.1914
 open_library,Cannabidiol,library,,47,0.1913
 open_library,Oleoylethanolamide,library,,48,0.1904
@@ -242,16 +242,16 @@ open_library,Rutin,library,,49,0.1897
 open_library,Iberin,library,,50,0.1895
 open_library,Beta-pinene,library,,51,0.1894
 open_library,Linalool,library,,52,0.1893
-open_library,Piceatannol,library,,53,0.1892
+open_library,Piceatannol,library,,53,0.1885
 open_library,Cannabidiolic acid,library,,54,0.1882
 open_library,Cannabichromene,library,,55,0.188
 open_library,Cannabichromenic acid,library,,55,0.188
-open_library,Diphenhydramine,library,,57,0.1874
 open_library,Geraniol,library,,57,0.1874
 open_library,Hydroxyzine,library,,57,0.1874
-open_library,Phloretin,library,,60,0.1873
-open_library,Erucin,library,,61,0.1867
-open_library,Ursolic acid,library,,62,0.1861
+open_library,Phloretin,library,,59,0.1873
+open_library,Erucin,library,,60,0.1867
+open_library,Ursolic acid,library,,61,0.1861
+open_library,Diphenhydramine,library,,62,0.1845
 open_library,D-Limonene,library,,63,0.1836
 open_library,Sulforaphane,library,,64,0.1833
 open_library,Alpha-bisabolol,library,,65,0.1831
@@ -288,15 +288,15 @@ open_library,Loratadine,library,,95,0.1606
 open_library,Wogonin,library,,96,0.1568
 open_library,Cannabicyclol,library,,97,0.1548
 open_library,Fexofenadine,library,,98,0.1544
-open_library,Benzyl isothiocyanate,library,,99,0.1529
-open_library,Allyl isothiocyanate,library,,100,0.152
+open_library,Allyl isothiocyanate,library,,99,0.152
+open_library,Benzyl isothiocyanate,library,,99,0.152
 open_library,Magnolol,library,,101,0.1501
 open_library,Tangeretin,library,,102,0.1456
-open_library,Phenethyl isothiocyanate,library,,103,0.1439
+open_library,Phenethyl isothiocyanate,library,,103,0.143
 open_library,Honokiol,library,,104,0.1428
-open_library,Nobiletin,library,,105,0.1415
+open_library,Nobiletin,library,,105,0.1405
 open_library,Cannabigerolic acid,library,,106,0.1393
 open_library,Ivermectin,library,,107,0.1343
 open_library,Methyl red,library,,108,0.1233
-open_library,Lycopodine,library,,109,0.1171
+open_library,Lycopodine,library,,109,0.116
 open_library,Methylene blue,library,,110,0.1149

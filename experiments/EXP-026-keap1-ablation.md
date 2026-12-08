@@ -19,9 +19,9 @@ EXP-005 explicitly expected sulforaphane to outrank omalizumab. EXP-022 perturbe
 | Published ranking, original weights | 169 | Sulforaphane, erucin, phenethyl isothiocyanate | 1 | 2 |
 | Same pool, KEAP1 and seed terms removed | 169 | Midostaurin, masitinib, avapritinib | 6 | 5 |
 | Curated category members only, same ablation | 22 | Midostaurin, masitinib, avapritinib | 6 | 5 |
-| All structure-bearing library entries, same weights for every entry, no curator evidence grade | 110 | Apigenin, kaempferol, luteolin | 64 | 61 |
+| All structure-bearing library entries, same weights for every entry, no curator evidence grade | 110 | Apigenin, kaempferol, luteolin | 64 | 60 |
 
-**Structure correction pending.** The archived input labeled avapritinib differs from [PubChem CID 118023034](https://pubchem.ncbi.nlm.nih.gov/compound/118023034). Its historical rank describes the archived structure. The research explorer withholds this entry’s modeled scores pending a corrected run.
+**Avapritinib correction.** The table and linked CSV use the verified structure and corrected KIT reference. Avapritinib moved from 28th to 25th in the published-weight pool and retained third place after removing the KEAP1 and seed terms. [Correction and before/after results](avapritinib-correction.md)
 
 ## Method and reproducibility
 

@@ -164,7 +164,16 @@ function compounds(params) {
       row("Falsification criteria", (r) => r.criteria.map(esc).join("<br>")),
       row(
         "Structure review",
-        (r) => esc(r.identity) || "No specific identity hold recorded.",
+        (r) =>
+          esc(r.identity) ||
+          (r.correction
+            ? esc(r.correction) +
+              " " +
+              link(
+                repo + "experiments/avapritinib-correction.md",
+                "Correction record",
+              )
+            : "No specific identity hold recorded."),
       ),
     ];
     get("comparison").innerHTML =
