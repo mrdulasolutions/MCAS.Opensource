@@ -48,7 +48,16 @@ def main() -> int:
         print(f"[FAIL] missing {CSV_PATH}. Run build_compound_library.py first.", file=sys.stderr)
         return 1
 
+    from score_against_targets import TARGET_REFERENCES
+
+    verified_cid = "118023034"
+    verified_key = "DWYRIWUZIJHQKQ-SANMLTNESA-N"
     failures: list[str] = []
+    found_avapritinib = False
+    kit_refs = [(s, provenance) for name, s, provenance in TARGET_REFERENCES["KIT"] if name == "Avapritinib"]
+    kit_mol = Chem.MolFromSmiles(kit_refs[0][0]) if len(kit_refs) == 1 else None
+    if kit_mol is None or Chem.MolToInchiKey(kit_mol) != verified_key or kit_refs[0][1] != f"CID {verified_cid}":
+        failures.append("Avapritinib: KIT reference must match the verified CID and stereochemical InChIKey")
     total = 0
     smiles_rows = 0
     biologic_rows = 0
@@ -61,6 +70,14 @@ def main() -> int:
             name = row["name"]
             smiles = row["smiles"]
             biologic = row["biologic_flag"]
+
+            if name == "Avapritinib":
+                found_avapritinib = True
+                structures = [Chem.MolFromSmiles(row[field]) for field in ("smiles", "canonical_smiles")]
+                if row["pubchem_cid"] != verified_cid or any(
+                    mol is None or Chem.MolToInchiKey(mol) != verified_key for mol in structures
+                ):
+                    failures.append("Avapritinib: library CID or stereochemical identity mismatch")
 
             if biologic and not smiles:
                 biologic_rows += 1
@@ -93,6 +110,8 @@ def main() -> int:
                     continue
                 identity_checked += 1
 
+    if not found_avapritinib:
+        failures.append("Avapritinib: verified library entry missing")
     print(f"Validated {total} rows")
     print(f"  small molecules with parseable SMILES: {smiles_rows}")
     print(f"  identity-sanity-checked anchors:        {identity_checked}/{len(IDENTITY_CHECKS)}")

@@ -137,6 +137,7 @@ Methylene blue,CN(C)c1ccc2nc3ccc(=[N+](C)C)cc-3sc2c1.[Cl-],maintenance,library,P
 GEN_0234,CCCCCc1cc(O)c2c(c1CCS(=O)CCCN=C=S)OC(C)(C)c1ccc(C)cc1-2,candidate,reinvent_generated,PTGS2,0.1304,0.1304,False,Celecoxib (CID 2662),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0212,O=c1c(CCS(=O)CCCN=C=S)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,candidate,reinvent_generated,PTGS2,0.1299,0.1299,False,Curcumin (CID 969516),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Oleoylethanolamide,CCCCCCCC/C=C\CCCCCCCC(=O)NCCO,maintenance,library,PTGS2,0.1296,0.1296,False,Curcumin (CID 969516),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,remission,library,PTGS2,0.1294,0.1294,False,Celecoxib (CID 2662),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0231,CCCCCc1cc(O)c2c(c1CCS(=O)CCCN=C=S)OC(C)(CCC=C(C)C)C=C2,candidate,reinvent_generated,PTGS2,0.1294,0.1294,False,Curcumin (CID 969516),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Terpinolene,CC1=CCC(=C(C)C)CC1,maintenance,library,PTGS2,0.1282,0.1282,False,Aspirin (CID 2244),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0190,O=C1CC(c2ccc(O)c(CCS(=O)CCCN=C=S)c2)Oc2cc(O)cc(O)c21,candidate,reinvent_generated,PTGS2,0.1282,0.1282,False,Curcumin (CID 969516),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
@@ -154,7 +155,6 @@ GEN_0260,C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)c(CCS(=O)CCCN=C=S)c(CCCCC)c(C(=O)O)c1O
 GEN_0277,CCCCCc1cc(O)c(C/C=C(\C)CCC=C(C)C)c(O)c1CCS(=O)CCCN=C=S,candidate,reinvent_generated,PTGS2,0.125,0.125,False,Curcumin (CID 969516),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0221,NC(=O)c1cc(CCS(=O)CCCN=C=S)c[n+]([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c1,candidate,reinvent_generated,PTGS2,0.1233,0.1233,False,Ibuprofen (CID 3672),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Carnosol,CC(C)c1cc2c(c(O)c1O)[C@@]13CCCC(C)(C)[C@@H]1C[C@@H]2OC3=O,remission,library,PTGS2,0.1231,0.1231,False,Naproxen (CID 156391),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,remission,library,PTGS2,0.1226,0.1226,False,Celecoxib (CID 2662),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Palmitoylethanolamide,CCCCCCCCCCCCCCCC(=O)NCCO,maintenance,library,PTGS2,0.1224,0.1224,False,Curcumin (CID 969516),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0157,CCS(=O)CCCC#N,candidate,reinvent_generated,PTGS2,0.122,0.122,False,Ibuprofen (CID 3672),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0222,NC(=O)c1c[n+]([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)ccc1CCS(=O)CCCN=C=S,candidate,reinvent_generated,PTGS2,0.1216,0.1216,False,Ibuprofen (CID 3672),ligand_based_similarity_tanimoto_morgan2_2048_self_debias

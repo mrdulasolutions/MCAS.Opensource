@@ -1,4 +1,5 @@
 name,smiles,category,source,target,score,score_raw_with_self,self_match_excluded,best_ref,method
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,remission,library,BTK,0.1887,0.1887,False,Remibrutinib (CID 134324050),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Imatinib,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1,remission,library,BTK,0.1739,0.1739,False,Remibrutinib (CID 134324050),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 NAD+,NC(=O)c1ccc[n+](C2OC(COP(=O)([O-])OP(=O)(O)OCC3OC(n4cnc5c(N)ncnc54)C(O)C3O)C(O)C2O)c1,maintenance,library,BTK,0.1724,0.1724,False,Ibrutinib (CID 24821094),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Loratadine,CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1,rescue,library,BTK,0.1635,0.1635,False,Remibrutinib (CID 134324050),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
@@ -16,7 +17,6 @@ GEN_0256,O=C(O)c1cc(=O)c2c(OCC(O)COc3ccc4oc(C(=O)O)c(CCS(=O)CCCN=C=S)c(=O)c4c3)c
 Hydroxyzine,OCCOCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1,rescue,library,BTK,0.1222,0.1222,False,Ibrutinib (CID 24821094),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Baicalein,O=c1cc(-c2ccccc2)oc2cc(O)c(O)c(O)c12,maintenance,library,BTK,0.1205,0.1205,False,Ibrutinib (CID 24821094),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Chrysin,O=c1cc(-c2ccccc2)oc2cc(O)cc(O)c12,maintenance,library,BTK,0.1205,0.1205,False,Ibrutinib (CID 24821094),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,remission,library,BTK,0.1203,0.1203,False,Remibrutinib (CID 134324050),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Galangin,O=c1c(O)c(-c2ccccc2)oc2cc(O)cc(O)c12,maintenance,library,BTK,0.119,0.119,False,Ibrutinib (CID 24821094),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Naltrexone (low-dose),O=C1CC[C@@]2(O)[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5,maintenance,library,BTK,0.1176,0.1176,False,Ibrutinib (CID 24821094),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Tangeretin,COc1ccc(-c2cc(=O)c3c(OC)c(OC)c(OC)c(OC)c3o2)cc1,maintenance,library,BTK,0.1176,0.1176,False,Ibrutinib (CID 24821094),ligand_based_similarity_tanimoto_morgan2_2048_self_debias

@@ -5,7 +5,6 @@ Masitinib,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nc(-c2cccnc2)cs1,remission,l
 Loratadine,CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1,rescue,library,GLP1R,0.1889,0.1889,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Cetirizine,O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1,rescue,library,GLP1R,0.1807,0.1807,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Cannabidiolic acid,C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)c(C(=O)O)c1O,maintenance,library,GLP1R,0.1778,0.1778,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,remission,library,GLP1R,0.1739,0.1739,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0254,CCOC(=O)N1CCC(=C2c3cc(CCS(=O)CCCN=C=S)c(Cl)cc3CCc3cccnc32)CC1,candidate,reinvent_generated,GLP1R,0.1727,0.1727,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Tetrahydrocannabinolic acid,CCCCCc1cc2c(c(O)c1C(=O)O)[C@@H]1C=C(C)CC[C@H]1C(C)(C)O2,maintenance,library,GLP1R,0.172,0.172,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0240,CCOC(=O)N1CCC(=C2c3ncccc3CCc3cc(Cl)cc(CCS(=O)CCCN=C=S)c32)CC1,candidate,reinvent_generated,GLP1R,0.1651,0.1651,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
@@ -18,6 +17,7 @@ Montelukast,CC(C)(O)c1ccccc1CC[C@@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)c
 GEN_0230,O=C(O)COCCN1CCN(C(c2ccc(Cl)cc2)c2ccccc2CCS(=O)CCCN=C=S)CC1,candidate,reinvent_generated,GLP1R,0.1524,0.1524,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Alpha-bisabolol,CC(C)=CCC[C@@](C)(O)[C@H]1CC=C(C)CC1,maintenance,library,GLP1R,0.1519,0.1519,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Cromolyn sodium,O=C(O)c1cc(=O)c2cc(OCC(O)COc3cccc4oc(C(=O)O)cc(=O)c34)ccc2o1,rescue,library,GLP1R,0.1429,0.1429,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,remission,library,GLP1R,0.1429,0.1429,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0224,O=S(CCCN=C=S)CCc1cccc(C(c2ccc(Cl)cc2)N2CCN(CCOCCO)CC2)c1,candidate,reinvent_generated,GLP1R,0.1415,0.1415,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0184,CN(C)c1ccc(N=Nc2ccccc2C(=O)O)cc1CCS(=O)CCCN=C=S,candidate,reinvent_generated,GLP1R,0.1327,0.1327,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0185,CN(C)c1ccc(N=Nc2ccccc2C(=O)O)c(CCS(=O)CCCN=C=S)c1,candidate,reinvent_generated,GLP1R,0.1327,0.1327,False,Orforglipron (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias

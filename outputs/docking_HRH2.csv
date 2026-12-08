@@ -129,7 +129,6 @@ GEN_0268,Nc1ccc(N=Nc2cccc(N=Nc3cc(CCS(=O)CCCN=C=S)c(N)cc3N)c2)c(N)c1,candidate,r
 Rutin,C[C@@H]1O[C@@H](OC[C@H]2O[C@@H](Oc3c(-c4ccc(O)c(O)c4)oc4cc(O)cc(O)c4c3=O)[C@H](O)[C@@H](O)[C@@H]2O)[C@H](O)[C@H](O)[C@H]1O,maintenance,library,HRH2,0.0928,0.0928,False,Ranitidine (CID 3001055),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0248,C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCC)c(CCS(=O)CCCN=C=S)c1O,candidate,reinvent_generated,HRH2,0.0928,0.0928,False,Cimetidine (CID 2756),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0172,C=CCSC#N,candidate,reinvent_generated,HRH2,0.0926,0.0926,False,Cimetidine (CID 2756),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,remission,library,HRH2,0.0923,0.0923,False,Nizatidine (CID 3033),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0193,O=S(CCCN=C=S)CCc1c(O)cc(O)cc1/C=C/c1ccc(O)c(O)c1,candidate,reinvent_generated,HRH2,0.092,0.092,False,Ranitidine (CID 3001055),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0196,COc1ccc(-c2cc(=O)c3c(O)cc(O)cc3o2)c(CCS(=O)CCCN=C=S)c1,candidate,reinvent_generated,HRH2,0.0918,0.0918,False,Ranitidine (CID 3001055),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0234,CCCCCc1cc(O)c2c(c1CCS(=O)CCCN=C=S)OC(C)(C)c1ccc(C)cc1-2,candidate,reinvent_generated,HRH2,0.0918,0.0918,False,Cimetidine (CID 2756),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
@@ -232,6 +231,7 @@ Cannabicyclol,CC(C)C(NCCNC(C(C)C)C(C)C)C(C)C,maintenance,library,HRH2,0.0769,0.0
 GEN_0158,C=CCC#N,candidate,reinvent_generated,HRH2,0.0769,0.0769,False,Cimetidine (CID 2756),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0258,CC(C)c1c(O)c(O)c2c(c1CCS(=O)CCCN=C=S)[C@@H]1C[C@H]3C(C)(C)CCC[C@]23C(=O)O1,candidate,reinvent_generated,HRH2,0.0769,0.0769,False,Ranitidine (CID 3001055),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0242,COc1cc(O)c(CC=C(C)C)c(O)c1C(=O)/C=C/c1ccc(O)cc1CCS(=O)CCCN=C=S,candidate,reinvent_generated,HRH2,0.0762,0.0762,False,Ranitidine (CID 3001055),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,remission,library,HRH2,0.0761,0.0761,False,Cimetidine (CID 2756),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Hydroxyzine,OCCOCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1,rescue,library,HRH2,0.0759,0.0759,False,Ranitidine (CID 3001055),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Nerolidol,C=CC(C)(O)CC/C=C(\C)CCC=C(C)C,maintenance,library,HRH2,0.0758,0.0758,False,Cimetidine (CID 2756),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Carnosic acid,CC(C)c1cc2c(c(O)c1O)[C@@]1(C(=O)O)CCCC(C)(C)[C@@H]1CC2,remission,library,HRH2,0.075,0.075,False,Cimetidine (CID 2756),ligand_based_similarity_tanimoto_morgan2_2048_self_debias

@@ -151,7 +151,6 @@ Ivermectin,CC[C@H](C)[C@H]1O[C@]2(CC[C@@H]1C)C[C@@H]1C[C@@H](C/C=C(\C)[C@@H](O[C
 Wogonin,COc1c(O)cc(O)c2c(=O)cc(-c3ccccc3)oc12,maintenance,library,CNR2,0.1067,0.1067,False,HU-308 (CID 11652556 (approx)),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0207,O=c1c(O)c(-c2ccc(O)c(CCS(=O)CCCN=C=S)c2)oc2cc(O)cc(O)c12,candidate,reinvent_generated,CNR2,0.1064,0.1064,False,Delta-9-THC (CID 16078),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0216,O=c1c(O)c(-c2cc(O)c(O)c(CCS(=O)CCCN=C=S)c2)oc2cc(O)ccc12,candidate,reinvent_generated,CNR2,0.1064,0.1064,False,Delta-9-THC (CID 16078),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,remission,library,CNR2,0.1053,0.1053,False,Delta-9-THC (CID 16078),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Myricitrin,C[C@@H]1O[C@@H](Oc2c(-c3cc(O)c(O)c(O)c3)oc3cc(O)cc(O)c3c2=O)[C@H](O)[C@H](O)[C@H]1O,maintenance,library,CNR2,0.1034,0.1034,False,Delta-9-THC (CID 16078),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0184,CN(C)c1ccc(N=Nc2ccccc2C(=O)O)cc1CCS(=O)CCCN=C=S,candidate,reinvent_generated,CNR2,0.1034,0.1034,False,Cannabidiol (CID 644019),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Biotin,O=C(O)CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21,maintenance,library,CNR2,0.1029,0.1029,False,Cannabidiol (CID 644019),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
@@ -199,6 +198,7 @@ Sulforaphene,CS(=O)/C=C/CCN=C=S,remission,library,CNR2,0.0877,0.0877,False,Beta-
 GEN_0130,CS(=O)(=O)/C=C/CCN=C=S,candidate,reinvent_generated,CNR2,0.0877,0.0877,False,Beta-caryophyllene (CID 5281515),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Phenethyl isothiocyanate,S=C=NCCc1ccccc1,remission,library,CNR2,0.0862,0.0862,False,Cannabidiol (CID 644019),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0128,CCS(=O)(=O)/C=C/CCN=C=S,candidate,reinvent_generated,CNR2,0.0862,0.0862,False,Beta-caryophyllene (CID 5281515),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,remission,library,CNR2,0.0851,0.0851,False,HU-308 (CID 11652556 (approx)),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0219,CN(C)c1cc2sc3cc(=[N+](C)C)ccc-3nc2cc1CCS(=O)CCCN=C=S.[Cl-],candidate,reinvent_generated,CNR2,0.0851,0.0851,False,Cannabidiol (CID 644019),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0214,CN/C(=C\[N+](=O)[O-])NCCSCc1cc(CCS(=O)CCCN=C=S)c(CN(C)C)o1,candidate,reinvent_generated,CNR2,0.0849,0.0849,False,HU-308 (CID 11652556 (approx)),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0112,CCS(=O)/C=C/CCN=C=S,candidate,reinvent_generated,CNR2,0.0847,0.0847,False,Beta-caryophyllene (CID 5281515),ligand_based_similarity_tanimoto_morgan2_2048_self_debias

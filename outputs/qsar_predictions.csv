@@ -39,7 +39,7 @@ Aspirin (acetylsalicylic acid),CC(=O)Oc1ccccc1C(=O)O,library,0.6517,0.05,0.865
 Masitinib,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nc(-c2cccnc2)cs1,library,0.82,0.455,0.73
 Sulforaphane,CS(=O)CCCCN=C=S,library,0.235,0.545,0.92
 Glucoraphanin,CS(=O)CCCC/C(=N\OS(=O)(=O)O)S[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O,library,0.255,0.335,0.6483
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,library,0.6283,0.44,0.745
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,library,0.7013,0.48,0.7917
 Iberin,CS(=O)CCCN=C=S,library,0.235,0.47,0.925
 Erucin,CSCCCCN=C=S,library,0.265,0.415,0.92
 Sulforaphene,CS(=O)/C=C/CCN=C=S,library,0.25,0.595,0.875

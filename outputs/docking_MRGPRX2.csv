@@ -131,7 +131,6 @@ GEN_0249,CCCCCc1cc2c(c(O)c1CCS(=O)CCCN=C=S)-c1cc(C)ccc1C(C)(C)O2,candidate,reinv
 Ranitidine,CN/C(=C\[N+](=O)[O-])NCCSCc1ccc(CN(C)C)o1,rescue,library,MRGPRX2,0.1143,0.1143,False,Luteolin (CID 5280445),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0222,NC(=O)c1c[n+]([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)ccc1CCS(=O)CCCN=C=S,candidate,reinvent_generated,MRGPRX2,0.1134,0.1134,False,Saikosaponin a (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Geraniol,CC(C)=CCC/C(C)=C/CO,maintenance,library,MRGPRX2,0.1129,0.1129,False,Saikosaponin a (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,remission,library,MRGPRX2,0.1121,0.1121,False,Saikosaponin a (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Cannabidiol,C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)cc1O,maintenance,library,MRGPRX2,0.1111,0.1111,False,Resveratrol (CID 445154),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Montelukast,CC(C)(O)c1ccccc1CC[C@@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)cc3n2)c1,maintenance,library,MRGPRX2,0.1098,0.1098,False,Resveratrol (CID 445154),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0148,CS(=O)Cc1ccc(N=C=S)cc1,candidate,reinvent_generated,MRGPRX2,0.1091,0.1091,False,Quercetin (CID 5280343),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
@@ -206,6 +205,7 @@ Famotidine,NC(N)=Nc1nc(CSCCC(N)=NS(N)(=O)=O)cs1,rescue,library,MRGPRX2,0.0735,0.
 GEN_0176,CN(C)CCOC(c1ccccc1)c1cccc(CCS(=O)CCCN=C=S)c1,candidate,reinvent_generated,MRGPRX2,0.0735,0.0735,False,Resveratrol (CID 445154),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0151,CSCc1ccc(N=C=S)cc1,candidate,reinvent_generated,MRGPRX2,0.0732,0.0732,False,Resveratrol (CID 445154),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0254,CCOC(=O)N1CCC(=C2c3cc(CCS(=O)CCCN=C=S)c(Cl)cc3CCc3cccnc32)CC1,candidate,reinvent_generated,MRGPRX2,0.0722,0.0722,False,Apigenin (CID 5280443),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,remission,library,MRGPRX2,0.0707,0.0707,False,Saikosaponin a (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0134,CSCCc1ccc(N=C=S)cc1,candidate,reinvent_generated,MRGPRX2,0.0702,0.0702,False,Quercetin (CID 5280343),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Alpha-lipoic acid,O=C(O)CCCCC1CCSS1,maintenance,library,MRGPRX2,0.0694,0.0694,False,Saikosaponin a (approx),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0187,CN1CCC(=C2c3ccsc3C(=O)Cc3cccc(CCS(=O)CCCN=C=S)c32)CC1,candidate,reinvent_generated,MRGPRX2,0.0674,0.0674,False,Apigenin (CID 5280443),ligand_based_similarity_tanimoto_morgan2_2048_self_debias

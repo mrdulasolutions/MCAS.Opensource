@@ -49,7 +49,7 @@ TARGET_REFERENCES: dict[str, list[tuple[str, str, str]]] = {
     ],
     "KIT": [
         ("Masitinib",   "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1ncc(-c2cccs2)s1",                          "CID 10074640"),
-        ("Avapritinib", "Cn1ncc(-c2cncc(-c3ccc(N4CCN(C[C@@H](N)c5ccccn5)CC4)nc3)c2)c1",                     "CID 71576428"),
+        ("Avapritinib",     "Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1", "CID 118023034"),
         ("Midostaurin", "CC1OC2(C(C1NC(=O)c1ccccc1)n1c3ccccc3c3c4c(c5c6ccccc6n2c5c31)CNC4=O)C",            "CID 9829523"),
         ("Imatinib",    "Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1",                    "CID 5291"),
         ("Nilotinib",   "Cc1cn(-c2cc(NC(=O)c3ccc(C)c(Nc4nccc(-c5cccnc5)n4)c3)cc(C(F)(F)F)c2)cn1",         "CID 644241"),

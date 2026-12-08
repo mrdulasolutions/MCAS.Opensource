@@ -1,6 +1,7 @@
 name,smiles,category,source,composite_score,score_KEAP1,has_warhead,warheads,vina_kcal_per_mol,vina_n_poses,vina_status,vina_time_s,heavy_atoms,vina_ligand_efficiency
 Midostaurin,CO[C@@H]1[C@H](N(C)C(=O)c2ccccc2)C[C@H]2O[C@]1(C)n1c3ccccc3c3c4c(c5c6ccccc6n2c5c31)C(=O)NC4,remission,library,0.4516,0.1037,False,,-10.458,5,ok,2.5,43,-0.243
 Masitinib,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nc(-c2cccnc2)cs1,remission,library,0.472,0.1205,False,,-10.43,5,ok,3.6,36,-0.29
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,remission,library,0.4826,0.0779,False,,-9.36,5,ok,11.1,37,-0.253
 GEN_0087,O=c1cc(-c2cc(O)c(O)cc2CCS(=O)CCCN=C=S)oc2cc(O)cc(O)c12,remission,reinvent_generated,0.3829,0.3103,True,isothiocyanate,-9.08,5,ok,3.9,31,-0.293
 GEN_0080,O=c1cc(-c2ccc(O)cc2CCS(=O)CCCN=C=S)oc2cc(O)cc(O)c12,remission,reinvent_generated,0.3876,0.2787,True,isothiocyanate,-8.731,5,ok,3.5,30,-0.291
 GEN_0084,O=c1c(O)c(-c2ccc(O)cc2CCS(=O)CCCN=C=S)oc2cc(O)cc(O)c12,remission,reinvent_generated,0.3793,0.2787,True,isothiocyanate,-8.41,5,ok,4.0,31,-0.271
@@ -48,6 +49,3 @@ Erucin,CSCCCCN=C=S,remission,library,0.6318,1.0,True,isothiocyanate,-3.699,5,ok,
 GEN_0002,CSCCCCN=C=S,remission,reinvent_generated,0.4566,1.0,True,isothiocyanate,-3.699,5,ok,0.7,9,-0.411
 GEN_0009,CSCCCN=C=S,remission,reinvent_generated,0.4463,0.8636,True,isothiocyanate,-3.442,5,ok,0.6,8,-0.43
 Allyl isothiocyanate,C=CCN=C=S,remission,library,0.4376,1.0,True,isothiocyanate,-3.161,5,ok,0.4,6,-0.527
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,remission,library,0.4335,0.1385,False,,,,"vina returned 1: 
-
-PDBQT parsing error: Atom type B is not a",,43,

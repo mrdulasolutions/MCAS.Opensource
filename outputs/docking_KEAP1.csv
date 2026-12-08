@@ -239,7 +239,6 @@ Alpha-bisabolol,CC(C)=CCC[C@@](C)(O)[C@H]1CC=C(C)CC1,maintenance,library,KEAP1,0
 Loratadine,CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1,rescue,library,KEAP1,0.1389,0.1389,False,Curcumin (CID 969516),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0166,CS/C=C/CCC#N,candidate,reinvent_generated,KEAP1,0.1389,0.1389,False,Erucin (CID 7373),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0168,CS(=O)(=O)CCCC#N,candidate,reinvent_generated,KEAP1,0.1389,0.1389,False,Iberin (CID 3032358),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,remission,library,KEAP1,0.1385,0.1385,False,Omaveloxolone (RTA408) (CID 49787059 (approx)),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Calcitriol,C=C1/C(=C\C=C2/CCC[C@]3(C)[C@@H]([C@H](C)CCCC(C)(C)O)CC[C@@H]23)C[C@@H](O)C[C@@H]1O,maintenance,library,KEAP1,0.1351,0.1351,False,Omaveloxolone (RTA408) (CID 49787059 (approx)),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0164,CS(=O)(=O)CCCCC#N,candidate,reinvent_generated,KEAP1,0.1351,0.1351,False,Iberin (CID 3032358),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Oleanolic acid,CC1(C)CC[C@]2(C(=O)O)CC[C@]3(C)C(=CC[C@@H]4[C@@]5(C)CC[C@H](O)C(C)(C)[C@@H]5CC[C@]43C)[C@@H]2C1,remission,library,KEAP1,0.1346,0.1346,False,Omaveloxolone (RTA408) (CID 49787059 (approx)),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
@@ -277,3 +276,4 @@ Thymoquinone,CC1=CC(=O)C(C(C)C)=CC1=O,maintenance,library,KEAP1,0.093,0.093,Fals
 Ketotifen,CN1CCC(=C2c3ccccc3CC(=O)c3sccc32)CC1,rescue,library,KEAP1,0.0926,0.0926,False,Benzyl isothiocyanate (CID 2346),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Eucalyptol,CC12CCC(CC1)C(C)(C)O2,maintenance,library,KEAP1,0.0899,0.0899,False,Bardoxolone methyl (CID 400769),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 NAD+,NC(=O)c1ccc[n+](C2OC(COP(=O)([O-])OP(=O)(O)OCC3OC(n4cnc5c(N)ncnc54)C(O)C3O)C(O)C2O)c1,maintenance,library,KEAP1,0.0827,0.0827,False,Omaveloxolone (RTA408) (CID 49787059 (approx)),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,remission,library,KEAP1,0.0779,0.0779,False,Oltipraz (CID 4642),ligand_based_similarity_tanimoto_morgan2_2048_self_debias

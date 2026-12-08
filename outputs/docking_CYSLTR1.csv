@@ -27,7 +27,6 @@ Cannabichromene,CCCCCc1cc(O)c2c(c1)OC(C)(CCC=C(C)C)C=C2,maintenance,library,CYSL
 Tetrahydrocannabinolic acid,CCCCCc1cc2c(c(O)c1C(=O)O)[C@@H]1C=C(C)CC[C@H]1C(C)(C)O2,maintenance,library,CYSLTR1,0.1429,0.1429,False,Pranlukast (CID 4895),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0211,COc1cc(-c2oc3c(CCS(=O)CCCN=C=S)c(O)cc(O)c3c(=O)c2O)ccc1O,candidate,reinvent_generated,CYSLTR1,0.1416,0.1416,False,Pranlukast (CID 4895),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0176,CN(C)CCOC(c1ccccc1)c1cccc(CCS(=O)CCCN=C=S)c1,candidate,reinvent_generated,CYSLTR1,0.1415,0.1415,False,Montelukast (CID 5281040),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,remission,library,CYSLTR1,0.1406,0.1406,False,Montelukast (CID 5281040),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0240,CCOC(=O)N1CCC(=C2c3ncccc3CCc3cc(Cl)cc(CCS(=O)CCCN=C=S)c32)CC1,candidate,reinvent_generated,CYSLTR1,0.1405,0.1405,False,Pranlukast (CID 4895),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Delta-9-THC,CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21,maintenance,library,CYSLTR1,0.14,0.14,False,Pranlukast (CID 4895),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Delta-8-THC,CCCCCc1cc(O)c2c(c1)OC(C)(C)C1CCC(C)=CC21,maintenance,library,CYSLTR1,0.14,0.14,False,Pranlukast (CID 4895),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
@@ -145,6 +144,7 @@ GEN_0220,O=c1c(O)c(-c2cc(O)c(O)c(CCS(=O)CCCN=C=S)c2)oc2cc(O)cc(O)c12,candidate,r
 Docosahexaenoic acid (DHA),CC/C=C\C/C=C\C/C=C\C/C=C\C/C=C\C/C=C\CCC(=O)O,maintenance,library,CYSLTR1,0.0988,0.0988,False,Montelukast (CID 5281040),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Linalool,C=CC(C)(O)CCC=C(C)C,maintenance,library,CYSLTR1,0.0988,0.0988,False,Montelukast (CID 5281040),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0267,NC(=O)c1c[n+]([C@@H]2O[C@H](COP(=O)([O-])O)[C@@H](O)[C@H]2O)ccc1CCS(=O)CCCN=C=S,candidate,reinvent_generated,CYSLTR1,0.0984,0.0984,False,Pranlukast (CID 4895),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,remission,library,CYSLTR1,0.0982,0.0982,False,Pranlukast (CID 4895),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0181,O=c1cc(-c2ccccc2CCS(=O)CCCN=C=S)oc2cc(O)cc(O)c12,candidate,reinvent_generated,CYSLTR1,0.0982,0.0982,False,Pranlukast (CID 4895),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0197,O=c1c(O)c(-c2ccccc2CCS(=O)CCCN=C=S)oc2cc(O)cc(O)c12,candidate,reinvent_generated,CYSLTR1,0.0982,0.0982,False,Pranlukast (CID 4895),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0198,O=c1cc(-c2ccc(O)cc2CCS(=O)CCCN=C=S)oc2cc(O)cc(O)c12,candidate,reinvent_generated,CYSLTR1,0.0982,0.0982,False,Pranlukast (CID 4895),ligand_based_similarity_tanimoto_morgan2_2048_self_debias

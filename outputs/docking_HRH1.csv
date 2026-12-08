@@ -42,7 +42,6 @@ GEN_0189,COc1c(O)cc(O)c2c(=O)c(CCS(=O)CCCN=C=S)c(-c3ccccc3)oc12,candidate,reinve
 Midostaurin,CO[C@@H]1[C@H](N(C)C(=O)c2ccccc2)C[C@H]2O[C@]1(C)n1c3ccccc3c3c4c(c5c6ccccc6n2c5c31)C(=O)NC4,remission,library,HRH1,0.1456,0.1456,False,Fexofenadine (CID 3348),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0256,O=C(O)c1cc(=O)c2c(OCC(O)COc3ccc4oc(C(=O)O)c(CCS(=O)CCCN=C=S)c(=O)c4c3)cccc2o1,candidate,reinvent_generated,HRH1,0.1456,0.1456,False,Cetirizine (CID 2678),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0261,O=C(/C=C/c1cc(O)c(O)cc1CCS(=O)CCCN=C=S)O[C@H](Cc1ccc(O)c(O)c1)C(=O)O,candidate,reinvent_generated,HRH1,0.1444,0.1444,False,Cetirizine (CID 2678),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
-Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,remission,library,HRH1,0.1441,0.1441,False,Fexofenadine (CID 3348),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Cromolyn sodium,O=C(O)c1cc(=O)c2cc(OCC(O)COc3cccc4oc(C(=O)O)cc(=O)c34)ccc2o1,rescue,library,HRH1,0.1429,0.1429,False,Fexofenadine (CID 3348),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0175,O=S(CCCN=C=S)CCc1cc(/C=C/c2cc(O)cc(O)c2)ccc1O,candidate,reinvent_generated,HRH1,0.1429,0.1429,False,Cetirizine (CID 2678),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0238,CC(C)c1c(O)c(O)c2c(c1CCS(=O)CCCN=C=S)CC[C@H]1C(C)(C)CCC[C@]21C(=O)O,candidate,reinvent_generated,HRH1,0.1414,0.1414,False,Fexofenadine (CID 3348),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
@@ -62,6 +61,7 @@ GEN_0152,O=S(CCCN=C=S)CCc1cccc(CCN=C=S)c1,candidate,reinvent_generated,HRH1,0.13
 Nicotinamide riboside,NC(=O)c1ccc[n+]([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c1,maintenance,library,HRH1,0.1316,0.1316,False,Fexofenadine (CID 3348),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0264,CC1(C)SC2C(NC(=O)C(C(=O)O)c3cscc3CCS(=O)CCCN=C=S)C(=O)N2C1C(=O)O,candidate,reinvent_generated,HRH1,0.1313,0.1313,False,Cetirizine (CID 2678),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Tetrahydrocannabivarin,CCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21,maintenance,library,HRH1,0.131,0.131,False,Loratadine (CID 3957),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
+Avapritinib,Cn1cc(-c2cc3c(N4CCN(c5ncc([C@@](C)(N)c6ccc(F)cc6)cn5)CC4)ncnn3c2)cn1,remission,library,HRH1,0.1304,0.1304,False,Fexofenadine (CID 3348),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 Ranitidine,CN/C(=C\[N+](=O)[O-])NCCSCc1ccc(CN(C)C)o1,rescue,library,HRH1,0.129,0.129,False,Diphenhydramine (CID 3100),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0159,O=S(CCCN=C=S)CCc1cccc(CN=C=S)c1,candidate,reinvent_generated,HRH1,0.1286,0.1286,False,Cetirizine (CID 2678),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
 GEN_0276,O=C1CC[C@@]2(O)[C@H]3Cc4c(CCS(=O)CCCN=C=S)cc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5,candidate,reinvent_generated,HRH1,0.1284,0.1284,False,Fexofenadine (CID 3348),ligand_based_similarity_tanimoto_morgan2_2048_self_debias
