@@ -105,14 +105,17 @@ const route = (page, fields = {}) => {
   }
   return path + (params.size ? "?" + params : "");
 };
+function lookupRoute(value) {
+  const q = value.trim();
+  const exact = data.compounds.find(
+    (r) => r.name.toLowerCase() === q.toLowerCase(),
+  );
+  return route("compounds", exact ? { name: exact.name } : { q });
+}
 function home() {
   get("atlas-search").onsubmit = (e) => {
     e.preventDefault();
-    const q = get("lookup").value.trim();
-    const exact = data.compounds.find(
-      (r) => r.name.toLowerCase() === q.toLowerCase(),
-    );
-    location.href = route("compounds", exact ? { name: exact.name } : { q });
+    location.href = lookupRoute(get("lookup").value);
   };
 }
 function compoundDirectory(params) {
@@ -491,6 +494,10 @@ function render() {
     location.replace(
       route(legacy, Object.fromEntries(new URLSearchParams(query.join("?")))),
     );
+    return;
+  }
+  if (page === "compounds" && !slug && params.has("lookup")) {
+    location.replace(lookupRoute(params.get("lookup")));
     return;
   }
   if (page === "compounds" && slug) {
