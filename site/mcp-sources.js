@@ -87,14 +87,20 @@ export async function trials(index, { query, limit, status }) {
 }
 
 const pkFields = ["absorption", "metabolism", "half_life", "bioavailability"];
-function missingLabel(r, kind, note) {
+function missingLabel(r, kind, note, searchUrl) {
   const data =
     kind === "pk"
       ? { pharmacokinetics: Object.fromEntries(pkFields.map((x) => [x, null])) }
       : { interactions: null, contraindications: null };
   return {
     data: { compound: r.name, ...data },
-    citations: [{ title: r.name, url: "https://openmcas.org" + r.path }],
+    ...(searchUrl
+      ? { dataset_version: null, last_updated: new Date().toISOString() }
+      : {}),
+    citations: [
+      { title: r.name, url: "https://openmcas.org" + r.path },
+      ...(searchUrl ? [{ title: "openFDA label lookup", url: searchUrl }] : []),
+    ],
     limitations: [note, "An empty field indicates missing coverage."],
   };
 }
@@ -152,6 +158,7 @@ export async function label(index, r, kind) {
       r,
       kind,
       "No matching US label was returned for this catalog name.",
+      url.href,
     );
   if (!response.ok)
     throw Error("openFDA label service unavailable; retry later.");
@@ -179,6 +186,7 @@ export async function label(index, r, kind) {
       r,
       kind,
       "No unambiguous single-ingredient label was identified among the returned products.",
+      url.href,
     );
   const src =
     "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=" +

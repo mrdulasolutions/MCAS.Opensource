@@ -40,6 +40,10 @@ test("a combination label cannot be attached to a single compound", async () => 
       "interactions",
     );
     assert.equal(r.data.interactions, null);
+    assert.equal(r.dataset_version, null);
+    assert.ok(
+      r.citations.some((c) => c.url.startsWith("https://api.fda.gov/")),
+    );
     assert.ok(r.limitations.length);
   } finally {
     stub.mock.restore();
