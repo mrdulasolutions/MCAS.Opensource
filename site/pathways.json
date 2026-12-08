@@ -1,0 +1,50 @@
+{
+  "MRGPRX2": [
+    "Substance P and other ligands",
+    "MRGPRX2",
+    "Mediator release",
+    "Different ligands can produce different responses. Published antagonist assays specify both the stimulus and cell preparation.",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010006/",
+    "MRGPRX2"
+  ],
+  "KIT": [
+    "Stem cell factor",
+    "KIT",
+    "Survival and proliferation",
+    "Ligand-driven and mutation-driven KIT signaling are distinct research settings. Interpretation depends on the KIT genotype.",
+    "https://www.uniprot.org/uniprotkb/P10721/entry",
+    "KIT"
+  ],
+  "FcεRI": [
+    "IgE receptor cross-linking",
+    "FcεRI",
+    "SYK-dependent signaling",
+    "IgE-mediated activation engages a kinase cascade. FCER1A encodes the receptor’s alpha chain.",
+    "https://www.uniprot.org/uniprotkb/P12319/entry",
+    "FCER1A"
+  ],
+  "SYK": [
+    "Activated immunoreceptor",
+    "SYK",
+    "Downstream phosphorylation",
+    "SYK transmits signals downstream of immunoreceptors including FcεRI.",
+    "https://www.uniprot.org/uniprotkb/P43405/entry",
+    "SYK"
+  ],
+  "KEAP1": [
+    "Electrophile sensing",
+    "KEAP1",
+    "NRF2 regulation",
+    "KEAP1 promotes NRF2 turnover under basal conditions. Altered regulation can increase NRF2-responsive transcription.",
+    "https://www.uniprot.org/uniprotkb/Q14145/entry",
+    "KEAP1"
+  ],
+  "H1": [
+    "Histamine",
+    "H1 receptor",
+    "Target-cell response",
+    "H1 antagonism addresses responses to released histamine. Direct stabilization of the mast cell is a separate hypothesis.",
+    "https://www.uniprot.org/uniprotkb/P35367/entry",
+    "HRH1"
+  ]
+}

@@ -122,3 +122,10 @@ The build joins the compound library, archived scores, applicability audit and
 literature panel by compound name, checking available structure strings for the
 domain join. The evidence index records the study setting, design, finding and
 source. Historical evidence weights remain available in the raw predictions.
+
+The same build writes canonical HTML and Markdown for each compound and pathway,
+the XML sitemap, the short and full LLM guides, and the read-only agent manifest.
+Social previews use page-specific titles and descriptions with the shared
+1200 × 630 atlas card. Its micrograph is cropped from the Ed Uthman image credited
+on the homepage. To check a deployment, fetch a compound URL with JavaScript
+disabled and follow the links in `/llms.txt` and `/.well-known/agents.json`.

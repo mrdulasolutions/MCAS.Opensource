@@ -47,12 +47,12 @@ function table(heads, body, rowHeaders = false) {
 }
 const get = (id) => document.getElementById(id);
 const compoundLink = (n) =>
-  `<a href="#compounds?name=${encodeURIComponent(n)}">${esc(n)}</a>`;
+  `<a href="${route("compounds", { name: n })}">${esc(n)}</a>`;
 const evidenceLink = (n) =>
-  `<a href="#evidence?q=${encodeURIComponent(n)}">View indexed studies →</a>`;
-let data, byName;
+  `<a href="/evidence/?q=${encodeURIComponent(n)}">View indexed studies →</a>`;
+let data, byName, pathways;
 function intro(title, copy) {
-  return `<p class="crumb"><a href="#home">Overview</a><span>/</span>Research atlas</p><h1>${title}</h1><p class="intro">${copy}</p>`;
+  return `<p class="crumb"><a href="/">Overview</a><span>/</span>Research atlas</p><h1>${title}</h1><p class="intro">${copy}</p>`;
 }
 function downloads(records, stem) {
   const holder = document.createElement("div");
@@ -89,49 +89,30 @@ function downloads(records, stem) {
   }
   return holder;
 }
+const pathwaySlug = (name) => (name === "FcεRI" ? "fceri" : name.toLowerCase());
 const route = (page, fields = {}) => {
   const params = new URLSearchParams(
     Object.entries(fields).filter(([, v]) => v),
   );
-  return "#" + page + (params.size ? "?" + params : "");
+  let path = page === "home" ? "/" : "/" + page + "/";
+  if (page === "compounds" && byName.has(params.get("name"))) {
+    path = byName.get(params.get("name")).path;
+    params.delete("name");
+  }
+  if (page === "pathways" && Object.hasOwn(pathways, params.get("target"))) {
+    path += pathwaySlug(params.get("target")) + "/";
+    params.delete("target");
+  }
+  return path + (params.size ? "?" + params : "");
 };
 function home() {
-  const example = byName.get("Avapritinib");
-  const audit = data.ablation.find((r) => r.name === example.name);
-  main.innerHTML = `<div class="masthead">
-    <section class="welcome"><h1>Mast cell <br>research atlas</h1>
-    <p>An independent, open-source platform for investigating mast cell disorders and potential therapeutic pathways.</p>
-    <form id="atlas-search" role="search"><label class="sr" for="lookup">Search compounds, targets or mechanisms</label><div class="searchline"><span class="lens" aria-hidden="true"></span><input type="search" id="lookup" placeholder="Compound or target"><button>Search</button></div></form>
-    <div class="quick"><span>Browse by target</span>${["MRGPRX2", "KIT", "KEAP1"].map((n) => `<a href="${route("pathways", { target: n })}">${n}</a>`).join("")}</div></section>
-    <figure class="micrograph"><img width="723" height="482" src="/mast-cell-wright.jpg" alt="Wright-stained bone marrow aspirate with a dark purple mast cell near the center."><figcaption><div><b>Mast cell, bone marrow aspirate</b><span>Wright stain · detail</span></div><small>${link("https://commons.wikimedia.org/wiki/File:Mast_Cell,_Bone_Marrow_Aspirate,_Wright_Stain_(5916735712).jpg", "Ed Uthman")} · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></small></figcaption></figure></div>
-    <div class="inventory" aria-label="Research collections">${[
-      [data.compounds.length, "Compound records", "compounds"],
-      [Object.keys(pathways).length, "Pathway maps", "pathways"],
-      [data.studies.length, "Indexed findings", "evidence"],
-    ]
-      .map(
-        ([count, label, page]) =>
-          `<a href="#${page}"><strong>${count}</strong><span>${label}</span><i aria-hidden="true">↗</i></a>`,
-      )
-      .join("")}</div>
-    <div class="overview-grid"><section><h2>Research tools</h2><div class="directory-links">${Object.entries(
-      modules,
-    )
-      .map(
-        ([k, [title, description]]) =>
-          `<a href="#${k}"><div><h3>${title}</h3><p>${description}</p></div><span aria-hidden="true">→</span></a>`,
-      )
-      .join("")}</div></section>
-    <aside class="research-note"><div class="note-label">Data correction</div><h2>Avapritinib structure review</h2><p>The library entry and KIT reference were corrected and the affected compounds rescored.</p>
-    <dl><div><dt>Published-weight rank</dt><dd>${esc(audit.baseline_rank)} <small>/ ${data.ablation.length}</small></dd></div><div><dt>Mast-cell assay score</dt><dd>${val(example.mast)}</dd></div><div><dt>Applicability</dt><dd>${esc(example.domain)}</dd></div></dl>
-    <a class="text-link" href="${route("compounds", { name: example.name })}">View corrected record →</a><div class="note-source">${link(repo + "experiments/avapritinib-correction.md", "Correction report")}</div></aside></div>`;
   get("atlas-search").onsubmit = (e) => {
     e.preventDefault();
     const q = get("lookup").value.trim();
     const exact = data.compounds.find(
       (r) => r.name.toLowerCase() === q.toLowerCase(),
     );
-    location.hash = route("compounds", exact ? { name: exact.name } : { q });
+    location.href = route("compounds", exact ? { name: exact.name } : { q });
   };
 }
 function compoundDirectory(params) {
@@ -216,7 +197,7 @@ function compounds(params) {
   }
   const names = data.compounds.map((r) => r.name),
     other = params.get("other");
-  main.innerHTML = `<p class="crumb"><a href="#compounds">Compound Explorer</a><span>/</span>Record</p>
+  main.innerHTML = `<p class="crumb"><a href="/compounds/">Compound Explorer</a><span>/</span>Record</p>
     <h1>${esc(name)}</h1><p class="intro">${esc(byName.get(name).mechanism || byName.get(name).target || "Research compound record")}</p>
     <div class="toolbar filterbar">${field("First compound", "left", names, name)}${field("Compare with", "right", ["Choose a compound", ...names.filter((n) => n !== name)], other)}</div>
     <p class="note">${scoreNote}</p><section id="comparison" aria-label="Compound measurements"></section>`;
@@ -297,7 +278,7 @@ function compounds(params) {
   function changeRecord() {
     const primary = get("left").value,
       secondary = get("right").value;
-    location.hash = route("compounds", {
+    location.href = route("compounds", {
       name: primary,
       other: byName.has(secondary) && secondary !== primary ? secondary : "",
     });
@@ -305,60 +286,12 @@ function compounds(params) {
   get("left").onchange = get("right").onchange = changeRecord;
   compare();
 }
-const pathways = {
-  MRGPRX2: [
-    "Substance P and other ligands",
-    "MRGPRX2",
-    "Mediator release",
-    "Different ligands can produce different responses. Published antagonist assays specify both the stimulus and cell preparation.",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010006/",
-    "MRGPRX2",
-  ],
-  KIT: [
-    "Stem cell factor",
-    "KIT",
-    "Survival and proliferation",
-    "Ligand-driven and mutation-driven KIT signaling are distinct research settings. Interpretation depends on the KIT genotype.",
-    "https://www.uniprot.org/uniprotkb/P10721/entry",
-    "KIT",
-  ],
-  FcεRI: [
-    "IgE receptor cross-linking",
-    "FcεRI",
-    "SYK-dependent signaling",
-    "IgE-mediated activation engages a kinase cascade. FCER1A encodes the receptor’s alpha chain.",
-    "https://www.uniprot.org/uniprotkb/P12319/entry",
-    "FCER1A",
-  ],
-  SYK: [
-    "Activated immunoreceptor",
-    "SYK",
-    "Downstream phosphorylation",
-    "SYK transmits signals downstream of immunoreceptors including FcεRI.",
-    "https://www.uniprot.org/uniprotkb/P43405/entry",
-    "SYK",
-  ],
-  KEAP1: [
-    "Electrophile sensing",
-    "KEAP1",
-    "NRF2 regulation",
-    "KEAP1 promotes NRF2 turnover under basal conditions. Altered regulation can increase NRF2-responsive transcription.",
-    "https://www.uniprot.org/uniprotkb/Q14145/entry",
-    "KEAP1",
-  ],
-  H1: [
-    "Histamine",
-    "H1 receptor",
-    "Target-cell response",
-    "H1 antagonism addresses responses to released histamine. Direct stabilization of the mast cell is a separate hypothesis.",
-    "https://www.uniprot.org/uniprotkb/P35367/entry",
-    "HRH1",
-  ],
-};
+
 function pathwaysView(params) {
-  const name = Object.hasOwn(pathways, params.get("target"))
-      ? params.get("target")
-      : "MRGPRX2",
+  if (!Object.hasOwn(pathways, params.get("target"))) {
+    return;
+  }
+  const name = params.get("target"),
     p = pathways[name];
   const candidates = data.compounds
     .filter((r) => r.target.toUpperCase().includes(p[5]))
@@ -370,7 +303,7 @@ function pathwaysView(params) {
     )
       .map(
         (n) =>
-          `<a ${n === name ? 'aria-current="true"' : ""} href="#pathways?target=${encodeURIComponent(n)}">${n}</a>`,
+          `<a ${n === name ? 'aria-current="true"' : ""} href="${route("pathways", { target: n })}">${n}</a>`,
       )
       .join(
         "",
@@ -380,7 +313,7 @@ function pathwaysView(params) {
       .map((x) => `<span>${x}</span>`)
       .join(
         " → ",
-      )}</div><p>${p[3]}</p><p>${link(p[4], "Pathway source")}${name === "FcεRI" ? ' · <a href="#pathways?target=SYK">Follow SYK signaling →</a>' : ""}</p><h3>Compounds with a pathway annotation</h3><p>${candidates.map(compoundLink).join(" · ") || "No matching annotation in this catalog."}</p><p class="meta">Library and literature annotations vary in evidence quality. ${evidenceLink(name)}</p></section></div>`;
+      )}</div><p>${p[3]}</p><p>${link(p[4], "Pathway source")}${name === "FcεRI" ? ' · <a href="/pathways/syk/">Follow SYK signaling →</a>' : ""}</p><h3>Compounds with a pathway annotation</h3><p>${candidates.map(compoundLink).join(" · ") || "No matching annotation in this catalog."}</p><p class="meta">Library and literature annotations vary in evidence quality. ${evidenceLink(name)}</p></section></div>`;
 }
 function evidence(params) {
   const settings = [
@@ -542,8 +475,8 @@ function patients() {
   patientRecord();
 }
 function render() {
-  const [page, query] = (location.hash.slice(1) || "home").split("?"),
-    params = new URLSearchParams(query);
+  const [page = "home", slug] = location.pathname.split("/").filter(Boolean);
+  const params = new URLSearchParams(location.search);
   const views = {
     home,
     compounds,
@@ -553,18 +486,29 @@ function render() {
     registry,
     patients,
   };
+  const [legacy, ...query] = location.hash.slice(1).split("?");
+  if (Object.hasOwn(views, legacy)) {
+    location.replace(
+      route(legacy, Object.fromEntries(new URLSearchParams(query.join("?")))),
+    );
+    return;
+  }
+  if (page === "compounds" && slug) {
+    const record = data.compounds.find((r) => r.path === location.pathname);
+    if (record) params.set("name", record.name);
+  }
+  if (page === "pathways" && slug) {
+    const target = Object.keys(pathways).find(
+      (name) => pathwaySlug(name) === slug,
+    );
+    if (target) params.set("target", target);
+  }
   main.dataset.page = Object.hasOwn(views, page) ? page : "home";
   document.querySelector(".menu-toggle").setAttribute("aria-expanded", "false");
   (Object.hasOwn(views, page) ? views[page] : home)(params);
-  document.title =
-    ((page === "compounds" &&
-      byName.has(params.get("name")) &&
-      params.get("name")) ||
-      modules[page]?.[0] ||
-      { home: "Mast cell research", patients: "Patient guide" }[page] ||
-      "Research") + " · OpenMCAS";
   document.querySelectorAll("header a").forEach((a) => {
-    if (a.hash.slice(1) === page) a.setAttribute("aria-current", "page");
+    if (a.pathname === (page === "home" ? "/" : "/" + page + "/"))
+      a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
 }
@@ -592,6 +536,7 @@ try {
   const response = await fetch("/research.json");
   if (!response.ok) throw Error(response.status);
   data = await response.json();
+  pathways = data.pathways;
   byName = new Map(data.compounds.map((r) => [r.name, r]));
   render();
   window.addEventListener("hashchange", () => {
@@ -604,6 +549,8 @@ try {
     window.scrollTo(0, 0);
   });
 } catch {
-  main.innerHTML =
-    '<h1>Research data unavailable</h1><p>Reload this page or visit the <a href="https://huggingface.co/spaces/MRDula/openmcas-browser">Hugging Face viewer</a>.</p>';
+  main.insertAdjacentHTML(
+    "beforeend",
+    '<p role="status">Interactive tools could not load. Reload to retry.</p>',
+  );
 }

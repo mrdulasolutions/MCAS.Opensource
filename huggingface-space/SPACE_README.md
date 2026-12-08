@@ -26,7 +26,9 @@ tags:
 
 > ⚠️ **Not medical advice.** Research / hypothesis-generation only. Not a substitute for clinical care. Do not self-treat. Full disclaimer: [docs/disclaimers.md](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/docs/disclaimers.md).
 
-[Standalone research platform](https://openmcas.org) · [Compare compounds](https://openmcas.org/#compounds) · [Patient guide](https://openmcas.org/#patients)
+[Standalone research platform](https://openmcas.org) · [Compare compounds](https://openmcas.org/compounds/) · [Patient guide](https://openmcas.org/patients/)
+
+For programmatic access, the atlas publishes a [full Markdown catalog](https://openmcas.org/llms-full.txt) and a [read-only agent manifest](https://openmcas.org/.well-known/agents.json).
 
 The composite score ranks research hypotheses. It is not a probability of effectiveness.
 

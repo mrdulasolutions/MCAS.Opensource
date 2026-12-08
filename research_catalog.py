@@ -1,6 +1,8 @@
 """Shared research context for the Streamlit demo and the public site."""
 import csv
 import json
+import re
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -12,6 +14,11 @@ STRUCTURE_CORRECTIONS = {
 }
 
 SOURCE = "https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/"
+
+
+def record_slug(name):
+    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    return re.sub("[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
 
 
 def rows(path):

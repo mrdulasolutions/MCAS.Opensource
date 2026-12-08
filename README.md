@@ -4,7 +4,7 @@
 
 An independent, open-source computational research platform dedicated to understanding mast cell disorders and discovering potential therapeutic pathways.
 
-[Explore OpenMCAS](https://openmcas.org) · [Patient guide](https://openmcas.org/#patients) · [Hugging Face demo](https://huggingface.co/spaces/MRDula/openmcas-browser)
+[Explore OpenMCAS](https://openmcas.org) · [Patient guide](https://openmcas.org/patients/) · [Hugging Face demo](https://huggingface.co/spaces/MRDula/openmcas-browser)
 
 The composite score ranks research hypotheses. It is not a probability of effectiveness. The Evidence Explorer identifies the study setting and measured outcome for each indexed finding.
 

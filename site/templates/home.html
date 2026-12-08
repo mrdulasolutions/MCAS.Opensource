@@ -1,0 +1,83 @@
+<div class="masthead">
+  <section class="welcome">
+    <h1>Mast cell <br />research atlas</h1>
+    <p>
+      An independent, open-source platform for investigating mast cell disorders
+      and potential therapeutic pathways.
+    </p>
+    <form id="atlas-search" role="search" action="/compounds/">
+      <label class="sr" for="lookup"
+        >Search compounds, targets or mechanisms</label
+      >
+      <div class="searchline">
+        <span class="lens" aria-hidden="true"></span
+        ><input
+          type="search"
+          id="lookup"
+          name="q"
+          placeholder="Compound or target"
+        /><button>Search</button>
+      </div>
+    </form>
+    <div class="quick"><span>Browse by target</span>$quick</div>
+  </section>
+  <figure class="micrograph">
+    <img
+      width="723"
+      height="482"
+      src="/mast-cell-wright.jpg"
+      alt="Wright-stained bone marrow aspirate with a dark purple mast cell near the center."
+    />
+    <figcaption>
+      <div>
+        <b>Mast cell, bone marrow aspirate</b><span>Wright stain · detail</span>
+      </div>
+      <small
+        ><a
+          href="https://commons.wikimedia.org/wiki/File:Mast_Cell,_Bone_Marrow_Aspirate,_Wright_Stain_(5916735712).jpg"
+          >Ed Uthman ↗</a
+        >
+        ·
+        <a href="https://creativecommons.org/licenses/by/2.0/"
+          >CC BY 2.0</a
+        ></small
+      >
+    </figcaption>
+  </figure>
+</div>
+<div class="inventory" aria-label="Research collections">$inventory</div>
+<div class="overview-grid">
+  <section>
+    <h2>Research tools</h2>
+    <div class="directory-links">$tools</div>
+  </section>
+  <aside class="research-note">
+    <div class="note-label">Data correction</div>
+    <h2>Avapritinib structure review</h2>
+    <p>
+      The library entry and KIT reference were corrected and the affected
+      compounds rescored.
+    </p>
+    <dl>
+      <div>
+        <dt>Published-weight rank</dt>
+        <dd>$rank <small>/ $pool</small></dd>
+      </div>
+      <div>
+        <dt>Mast-cell assay score</dt>
+        <dd>$assay</dd>
+      </div>
+      <div>
+        <dt>Applicability</dt>
+        <dd>$domain</dd>
+      </div>
+    </dl>
+    <a class="text-link" href="$record">View corrected record →</a>
+    <div class="note-source"><a href="$report">Correction report ↗</a></div>
+  </aside>
+</div>
+<section class="panel">
+  <h2>What does the composite score measure?</h2>
+  <p>$score</p>
+  <a href="/registry/">Read the validation results →</a>
+</section>

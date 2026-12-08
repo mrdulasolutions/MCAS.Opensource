@@ -6,7 +6,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from research_catalog import CATEGORIES, IDENTITY_HOLD, STRUCTURE_CORRECTIONS, ROOT, evidence_types, falsification, rows, study_records
+from research_catalog import CATEGORIES, IDENTITY_HOLD, STRUCTURE_CORRECTIONS, ROOT, evidence_types, falsification, record_slug, rows, study_records
+
+from scripts.research_discovery import publish
 
 
 def index(path):
@@ -56,14 +58,14 @@ def build():
         categories = lib.get("category", raw.get("category", ""))
         scores = {k[6:]: number(raw, k) for k in raw if k.startswith("score_") and "ref_" + k[6:] in raw}
         molecules.append(dict(
-            name=name, category=CATEGORIES.get(categories, categories), target=target, mechanism=mechanism,
+            name=name, path=f"/compounds/{record_slug(name)}/", category=CATEGORIES.get(categories, categories), target=target, mechanism=mechanism,
             source="Compound library" if lib else ("Generated analog" if raw else "Literature panel"),
             types=evidence_types(name, studies, bool(assay)), criteria=falsification(name, target, mechanism),
             identity=IDENTITY_HOLD.get(name, ""), correction=STRUCTURE_CORRECTIONS.get(name, ""), composite=number(raw, "composite_score"),
             mast=number(assay, "mast_cell_stabilizer_prob"), herg=number(raw, "hERG_score"), ames=number(raw, "AMES_score"),
             domain=domain_label, nearest=similarity, trainingMatch=domain.get("training_parent_match"),
             similarities=scores, raw={**raw, **extra.get(name, {}), **receptor.get(name, {})}))
-    return dict(compounds=molecules, studies=studies, ablation=[r for r in rows("outputs/exp_026/prior_ablation.csv") if r["cohort"] == "same_pool"])
+    return dict(compounds=molecules, studies=studies, pathways=json.loads((ROOT / "site/pathways.json").read_text()), ablation=[r for r in rows("outputs/exp_026/prior_ablation.csv") if r["cohort"] == "same_pool"])
 
 
 if __name__ == "__main__":
@@ -75,4 +77,5 @@ if __name__ == "__main__":
         shutil.copy2(asset, dest / asset.name)
     data = build()
     (dest / "research.json").write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")))
+    publish(dest, data)
     print(f"Built {len(data['compounds'])} compound entries and {len(data['studies'])} evidence records in {dest}")

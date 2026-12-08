@@ -4,19 +4,27 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#152f38" />
-    <meta
-      name="description"
-      content="Explore compounds, pathways and experimental evidence in open mast cell research."
-    />
-    <title>OpenMCAS · Mast cell research</title>
+    <!-- page metadata -->
     <link rel="stylesheet" href="/style.css" />
+    <noscript
+      ><style>
+        @media (max-width: 860px) {
+          #primary {
+            display: flex;
+          }
+          .menu-toggle {
+            display: none;
+          }
+        }
+      </style></noscript
+    >
     <script type="module" src="/app.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="#home" aria-label="OpenMCAS home"
+        <a class="brand" href="/" aria-label="OpenMCAS home"
           ><span class="mark" aria-hidden="true"
             ><i></i><i></i><i></i><i></i></span
           >Open<strong>MCAS</strong></a
@@ -30,15 +38,15 @@
           Menu
         </button>
         <nav id="primary" aria-label="Main navigation">
-          <a href="#home">Overview</a><a href="#compounds">Compounds</a
-          ><a href="#pathways">Pathways</a><a href="#evidence">Evidence</a
-          ><a href="#lab">Laboratory</a><a href="#registry">Registry</a>
+          <a href="/">Overview</a><a href="/compounds/">Compounds</a
+          ><a href="/pathways/">Pathways</a><a href="/evidence/">Evidence</a
+          ><a href="/lab/">Laboratory</a><a href="/registry/">Registry</a>
         </nav>
-        <a class="patient" href="#patients">Patient guide</a>
+        <a class="patient" href="/patients/">Patient guide</a>
       </div>
     </header>
     <main id="main" class="wrap" tabindex="-1">
-      <p role="status">Loading research records…</p>
+      <!-- page content -->
     </main>
     <footer>
       <div class="wrap foot">
@@ -50,7 +58,7 @@
           </p>
         </div>
         <div class="footlinks">
-          <a href="#patients">Patient guide</a
+          <a href="/patients/">Patient guide</a
           ><a href="https://github.com/mrdulasolutions/MCAS.Opensource"
             >GitHub ↗</a
           ><a href="https://huggingface.co/spaces/MRDula/openmcas-browser"

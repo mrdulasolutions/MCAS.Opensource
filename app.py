@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, urljoin
 
-from research_catalog import CATEGORIES, IDENTITY_HOLD, STRUCTURE_CORRECTIONS, SCORE_NOTE, evidence_types, falsification, study_records
+from research_catalog import CATEGORIES, IDENTITY_HOLD, STRUCTURE_CORRECTIONS, SCORE_NOTE, evidence_types, falsification, record_slug, study_records
 
 import pandas as pd
 import streamlit as st
@@ -534,7 +534,7 @@ st.sidebar.markdown(
     "**Open, MIT-licensed hypothesis-generation engine for MCAS / MCAD.**\n\n"
     "Pharma + herbs + supplements + AI-generated analogs, ranked transparently."
 )
-st.sidebar.markdown("[Research platform](https://openmcas.org) · [Patient guide](https://openmcas.org/#patients)")
+st.sidebar.markdown("[Research platform](https://openmcas.org) · [Patient guide](https://openmcas.org/patients/)")
 st.sidebar.info(SCORE_NOTE)
 st.sidebar.markdown("---")
 st.sidebar.markdown(
@@ -897,7 +897,7 @@ with tabs[5]:
                 }
             st.caption(SCORE_NOTE + " Individual uncertainty intervals have not been calibrated.")
             st.table(pd.DataFrame(comparison).fillna("Unavailable").astype(str))
-            st.markdown(f"[Study sources and downloadable reports](https://openmcas.org/#compounds?name={quote(pick)}&other={quote(other)})")
+            st.markdown(f"[Study sources and downloadable reports](https://openmcas.org/compounds/{record_slug(pick)}/?other={quote(other)})")
         st.markdown("### Identity")
         if pick in STRUCTURE_CORRECTIONS:
             st.info(STRUCTURE_CORRECTIONS[pick])
@@ -913,7 +913,7 @@ with tabs[5]:
             i2.markdown(f"**Subcategory:** `{lib.get('subcategory', '?')}`")
             scored = pick in ranked_all["name"].values and pick not in IDENTITY_HOLD
             i3.markdown(f"**Indexed settings:** {evidence_types(pick, STUDIES, scored)}")
-            st.markdown(f"[Read indexed studies](https://openmcas.org/#evidence?q={quote(pick)})")
+            st.markdown(f"[Read indexed studies](https://openmcas.org/evidence/?q={quote(pick)})")
             st.markdown(f"**Mechanism:** {lib.get('mechanism', '—')}")
             st.markdown(f"**Target(s):** `{lib.get('target', '—')}`")
             if is_biologic:
