@@ -418,6 +418,13 @@ def publish_agent_manifest(dest):
     for suffix, op, description, parameters, schema in [
         ("", "getApi", "Discover the versioned catalog API", [], {"type": "object"}),
         (
+            "/mcp-response-schema",
+            "getMcpSchema",
+            "Read the MCP tool response JSON Schema",
+            [],
+            {"type": "object"},
+        ),
+        (
             "/compounds",
             "searchCompounds",
             "Search compounds by name, target or mechanism",

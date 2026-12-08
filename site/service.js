@@ -1,6 +1,5 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { researchServer, outputSchema } from "./mcp-tools.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
-import { z } from "zod";
 
 const base = "https://openmcas.org";
 const context =
@@ -74,6 +73,7 @@ function page(values, url) {
 }
 async function api(url, env) {
   const path = url.pathname.replace(/\/$/, "");
+  if (path === "/api/v1/mcp-response-schema") return json(outputSchema);
   if (path === "/api/v1")
     return json({
       version: "v1",
@@ -118,61 +118,19 @@ async function api(url, env) {
     );
   return fail("Unknown API route.", 404);
 }
+let cachedIndex;
+async function researchIndex(env) {
+  if (cachedIndex) return cachedIndex;
+  const response = await env.ASSETS.fetch(base + "/mcp-index.json");
+  if (!response.ok) throw Error("Missing MCP catalog index");
+  cachedIndex = await response.json();
+  return cachedIndex;
+}
 async function mcp(request, env) {
-  const server = new McpServer(
-    { name: "openmcas-catalog", version: "1.0.0" },
-    { instructions: context },
-  );
-  const annotations = {
-    readOnlyHint: true,
-    destructiveHint: false,
-    idempotentHint: true,
-    openWorldHint: false,
-  };
-  server.registerTool(
-    "search_compounds",
-    {
-      description:
-        "Search published names, targets or mechanisms. Results include canonical records and evidence settings.",
-      inputSchema: {
-        query: z.string().trim().min(1).max(160),
-        limit: z.number().int().min(1).max(50).default(10),
-      },
-      annotations,
-    },
-    async ({ query, limit }) => {
-      const rows = matches(await catalog(env), query);
-      return {
-        content: [
-          {
-            type: "text",
-            text: JSON.stringify({
-              total: rows.length,
-              items: rows.slice(0, limit).map(summary),
-            }),
-          },
-        ],
-      };
-    },
-  );
-  server.registerTool(
-    "get_compound",
-    {
-      description:
-        "Retrieve a published compound record with source-linked findings and model limitations.",
-      inputSchema: { name: z.string().trim().min(1).max(200) },
-      annotations,
-    },
-    async ({ name }) => {
-      const r = record(await catalog(env), name);
-      return {
-        isError: !r,
-        content: [
-          { type: "text", text: r ? JSON.stringify(r) : "Unknown compound." },
-        ],
-      };
-    },
-  );
+  const server = researchServer(async () => {
+    const [data, index] = await Promise.all([catalog(env), researchIndex(env)]);
+    return { data, index, summary, matches, record };
+  });
   const transport = new WebStandardStreamableHTTPServerTransport({
     sessionIdGenerator: undefined,
     enableJsonResponse: true,

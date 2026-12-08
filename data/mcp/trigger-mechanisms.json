@@ -1,0 +1,63 @@
+[
+  {
+    "id": "ige-allergen",
+    "names": [
+      "allergen",
+      "IgE",
+      "Fc\u03b5RI",
+      "allergic reaction"
+    ],
+    "relationship": "When a multivalent allergen links specific IgE molecules already bound to Fc\u03b5RI, mast-cell signaling can lead to mediator release.",
+    "setting": "Receptor biology",
+    "scope": "This mechanism depends on sensitization to the relevant allergen. It cannot identify an individual's trigger.",
+    "url": "https://www.uniprot.org/uniprotkb/P12319/entry"
+  },
+  {
+    "id": "substance-p",
+    "names": [
+      "substance P",
+      "neuropeptide",
+      "MRGPRX2"
+    ],
+    "relationship": "Substance P can activate MRGPRX2 in human mast-cell models. Published antagonist responses depend on the ligand and cell preparation.",
+    "setting": "In vitro",
+    "scope": "The indexed assays describe cellular responses. Their findings cannot establish which pathway caused an individual episode.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527646/"
+  },
+  {
+    "id": "complement",
+    "names": [
+      "C3a",
+      "C5a",
+      "complement"
+    ],
+    "relationship": "A published human skin mast-cell study measured mediator release in response to complement fragments C3a and C5a.",
+    "setting": "In vitro",
+    "scope": "Results depend on tissue and experimental setting.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7513741/"
+  },
+  {
+    "id": "nsaid",
+    "names": [
+      "NSAID",
+      "aspirin",
+      "COX-1"
+    ],
+    "relationship": "In susceptible patients, COX-1 inhibition is associated with certain cross-reactive NSAID hypersensitivity phenotypes.",
+    "setting": "Clinical classification",
+    "scope": "Selective reactions to an individual drug have a different classification. This association does not establish that an individual's symptoms were mast-cell mediated.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40837856/"
+  },
+  {
+    "id": "cold-urticaria",
+    "names": [
+      "cold",
+      "cold urticaria",
+      "temperature"
+    ],
+    "relationship": "In cold urticaria, cold exposure is associated with release of mediators from skin mast cells.",
+    "setting": "Clinical review",
+    "scope": "The events linking temperature to activation remain incompletely understood. The association applies to cold urticaria.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33249577/"
+  }
+]

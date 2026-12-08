@@ -275,7 +275,7 @@ route, onset, what did not work, and no identifying detail. Match its shape.
 
 ### Public API, MCP and A2A
 
-Search or fetch published compound records using the HTTP API, connect an MCP tool client or send the catalog agent a compound name using A2A 1.0. The standalone atlas also offers plain-English and scientific reading modes, a glossary and interactive pathway maps. [Client examples](docs/public-interfaces.md) · [Live service](https://openmcas.org/integrations/)
+Search or fetch published compound records using the HTTP API, connect an MCP client to 20 research tools or send the catalog agent a compound name using A2A 1.0. The standalone atlas also offers plain-English and scientific reading modes, a glossary and interactive pathway maps. [Client examples](docs/public-interfaces.md) · [Live service](https://openmcas.org/integrations/)
 
 
 ---

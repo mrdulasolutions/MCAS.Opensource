@@ -175,7 +175,16 @@ def additional_pages(pages, Page, data):
     )
     hub.heading("Model Context Protocol")
     hub.paragraph(
-        "Connect a Streamable HTTP MCP client to https://openmcas.org/mcp. The tools search_compounds and get_compound return published results and source links."
+        "Connect a Streamable HTTP MCP client to https://openmcas.org/mcp. The server provides 20 research tools. Each returns data, citations, evidence settings, limitations, applicability and provenance in a common response."
+    )
+    hub.links(
+        [
+            (
+                "All 20 tools and response fields",
+                "https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/docs/public-interfaces.md#mcp",
+            ),
+            ("MCP response JSON Schema", "/api/v1/mcp-response-schema"),
+        ]
     )
     hub.heading("Agent2Agent")
     hub.paragraph(

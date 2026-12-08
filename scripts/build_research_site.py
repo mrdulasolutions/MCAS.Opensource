@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from research_catalog import CATEGORIES, IDENTITY_HOLD, STRUCTURE_CORRECTIONS, ROOT, evidence_types, falsification, record_slug, rows, study_records
 
 from scripts.research_discovery import publish
+from scripts.build_mcp_index import write_index
 from scripts.atlas_reading import export_releases, plain_summary, reading_data
 
 
@@ -80,6 +81,7 @@ if __name__ == "__main__":
         shutil.copy2(asset, dest / asset.name)
     data = build()
     (dest / "research.json").write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")))
+    write_index(dest, data)
     export_releases(dest)
     publish(dest, data)
     print(f"Built {len(data['compounds'])} compound entries and {len(data['studies'])} evidence records in {dest}")

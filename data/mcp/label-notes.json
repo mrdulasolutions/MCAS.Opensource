@@ -1,0 +1,17 @@
+{
+  "Cetirizine": {
+    "label": "Cetirizine hydrochloride oral solution, USP",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9c6a440b-bd0f-414b-bab3-3b2f57c479d7",
+    "date": "2026-01-06",
+    "pharmacokinetics": {"absorption":"In adults, the peak plasma concentration followed oral tablets or solution by about one hour.","metabolism":"Oxidative O-dealkylation accounts for limited metabolism.","half_life":"The mean elimination half-life was 8.3 hours across studies of 146 healthy volunteers.","bioavailability":"Tablets and solution had comparable relative bioavailability. An absolute fraction is not given in this summary."},
+    "contraindications":["Hypersensitivity to cetirizine, an ingredient of this solution, or hydroxyzine."],
+    "interactions":["The chewable tablet label warns that alcohol and sedating medicines may increase drowsiness."],
+    "interaction_source":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc613bd5-70fd-1d9b-e053-2995a90a41cd"
+  },
+  "Avapritinib": {
+    "label":"AYVAKIT oral tablets", "url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=645c887c-8cd4-4623-8da9-ac223d71a8b9","date":"2026-10-20",
+    "pharmacokinetics":{"absorption":"Median time to peak concentration was two to four hours after single doses.","metabolism":"In vitro metabolism principally involved CYP3A4 and CYP3A5, with a smaller contribution from CYP2C9.","half_life":"Reported half-life ranges depend on the population: 32–57 hours in GIST, 20–39 hours in advanced systemic mastocytosis and 38–45 hours in indolent systemic mastocytosis.","bioavailability":null},
+    "interactions":["Strong or moderate CYP3A inhibitors can increase exposure; strong or moderate CYP3A inducers can decrease exposure."],
+    "contraindications":["Section 4 of this US label lists none. The warnings, precautions and drug interactions still apply."]
+  }
+}

@@ -1,3 +1,4 @@
+import { rankScreen } from "./screen.js";
 import { activateReading } from "/reading.js";
 const main = document.querySelector("main");
 const repo = "https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/";
@@ -400,27 +401,7 @@ function laboratory() {
       pool = get("pool").value,
       w = Number(get("weight").value) / 100,
       scope = get("scope").value;
-    const rs = data.compounds
-      .filter(
-        (r) =>
-          !r.identity &&
-          (pool === "All scored structures" || pool === r.source) &&
-          (scope === "Any domain" || r.domain === scope) &&
-          (w === 0 || r.similarities[target] != null) &&
-          (w === 1 || r.mast != null),
-      )
-      .map((r) => ({
-        name: r.name,
-        target,
-        pool,
-        scope,
-        similarityWeight: w,
-        score: w * (r.similarities[target] ?? 0) + (1 - w) * (r.mast ?? 0),
-        similarity: r.similarities[target] ?? null,
-        assayScore: r.mast,
-        domain: r.domain,
-      }))
-      .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+    const rs = rankScreen(data.compounds, target, pool, scope, w);
     results.innerHTML = `<h2>Screen results</h2><p>${rs.length} eligible compounds. ${rs.length ? "Showing the first " + Math.min(25, rs.length) + ". The reports contain every result." : ""}</p>${rs.length ? `<p class="note">Exploratory hypothesis: ${esc(rs[0].name)} warrants a target-specific functional comparison for ${esc(target)}. Binding, direction of activity and clinical benefit remain unestablished by this screen.</p>` : ""}${table(
       [
         "Compound",
