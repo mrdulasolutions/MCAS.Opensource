@@ -17,7 +17,7 @@ See [`CONTACT.md`](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/
 [huggingface.co/spaces/MRDula/openmcas-browser](https://huggingface.co/spaces/MRDula/openmcas-browser)
 
 **Pre-print version**
-v0.1.0 — 2026-05-23.
+Originally 2026-05-23. Scientific review revision 2026-12-07.
 
 ---
 
@@ -46,10 +46,10 @@ covalent-warhead SMARTS detection, PyTDC-trained RandomForest QSAR
 (hERG / AMES / BBB), AutoDock Vina docking against KEAP1 Kelch
 (PDB 4L7B), an MMFF94 covalent C151 adduct thermodynamic proxy,
 per-target ChEMBL bioactivity predictors (67,372 records, median CV
-R² 0.69), and a direct mast-cell-stabilizer RandomForest (1101
-compounds, **CV AUC 0.916 ± 0.019**); (4) combines into a transparent
+R² 0.69), and a mixed-assay activity RandomForest (1101
+compounds, **random-fold ROC AUC 0.916**; publication folds averaged 0.653); (4) combines into a transparent
 multi-objective composite per category (rescue / maintenance /
-remission); and (5) audits the composite for credibility via a
+Disease Modification Candidates); and (5) audits the composite for credibility via a
 known-actives recovery benchmark, a negative-control benchmark,
 single-weight sensitivity analysis, and 200-sample Latin-hypercube
 joint perturbation. The post-audit pipeline achieves **95.2%
@@ -58,10 +58,11 @@ recovery@20** on 21 held-out clinically established mast-cell drugs
 weak and are reported honestly), **100% precision@10** on 20 unrelated
 negative-control drugs, and worst-case single-weight Spearman ρ ≈
 0.93–0.95. Sulforaphane-class isothiocyanates (Erucin, Sulforaphane,
-PEITC, Iberin, Benzyl-ITC) consistently rank at the top of remission —
-the combined SFN class holds remission #1 in **100%** of 200 LHS
-samples under the EXP-022 composite (Erucin/SFN split ~60/40). We
-provide a pre-registered β-hexosaminidase release wet-lab protocol
+PEITC, Iberin, Benzyl-ITC) consistently rank at the top of the KEAP1-weighted ranking —
+the combined SFN class ranks first in **100%** of 200 LHS
+samples under the EXP-022 composite (Erucin/SFN split ~60/40). Removing KEAP1 and seed terms reverses that lead, with midostaurin first and sulforaphane sixth in the same candidate pool. Both actives in an external ten-compound human mast-cell panel scored below all eight inactives. [Ablation](../../experiments/EXP-026-keap1-ablation.md) · [Validation](../../experiments/EXP-027-generalization.md)
+
+We provide a pre-registered β-hexosaminidase release wet-lab protocol
 and a procurement-ready candidate list for REAL-Space-plausible
 SFN-class analogs. Every experiment is a numbered, standardized
 report with reproducible inputs, run commands, and outputs. Every
@@ -115,7 +116,7 @@ hypothesis can be falsified by a wet-lab partner.
   stabilizers, JAK / BTK agents, flavonoids / polyphenols,
   cannabinoids / terpenes / endocannabinoid-likes, NAD+ pathway
   adjuncts, and related stabilizers.
-- **Remission** (n ≈ 22): SFN-class isothiocyanates (Sulforaphane,
+- **Disease Modification Candidates** (n ≈ 22): SFN-class isothiocyanates (Sulforaphane,
   Iberin, Erucin, Sulforaphene, Allyl-ITC, Benzyl-ITC, PEITC,
   Glucoraphanin), KIT TKIs (masitinib, midostaurin, avapritinib,
   imatinib), GLP-1 agonists, rosemary catechol Nrf2 activators,
@@ -192,8 +193,7 @@ as a +0.10 ChEMBL-validated-potency bonus.
 ChEMBL pull for assays tagged with mast-cell readouts: β-hexosaminidase
 release, LAD2 degranulation, HMC-1, histamine release, tryptase
 release. 1101 compounds (553 active, 548 inactive). RandomForest
-on Morgan FP → P(stabilizer). 5-fold CV AUC **0.916 ± 0.019** —
-the strongest single model in the repository. Integrated as a
+on Morgan fingerprints predicts mixed-assay activity. Mean ROC AUC was 0.916 with random folds, 0.890 with scaffold folds and 0.653 with publication folds. Integrated as a
 +0.05 universal bonus across all three categories.
 
 ### 2.10 Multi-objective composite (EXP-005)
@@ -206,8 +206,8 @@ composite = 0.30·evidence
           + 0.10·QED
           + 0.10·warhead
           + 0.15·safety  (1 - hERG, 1 - AMES, +BBB context)
-          + 0.10·vina_LE  [remission category only]
-          + 0.05·c151_score  [remission category only]
+          + 0.10·vina_LE  [upstream category only]
+          + 0.05·c151_score  [upstream category only]
           + 0.10·chembl_pIC50  (max over category-relevant targets)
           + 0.05·mast_cell_stabilizer  (universal)
 ```
@@ -216,7 +216,7 @@ Category-specific target weights:
 
 - Rescue: HRH1 0.45, HRH2 0.20, CYSLTR1 0.20, MRGPRX2 0.15
 - Maintenance: CYSLTR1 0.25, HRH1 0.20, BTK 0.20, MRGPRX2 0.20, KEAP1 0.15
-- Remission: MRGPRX2 0.30, KIT 0.30, KEAP1 0.30, GLP1R 0.10
+- Disease Modification Candidates: MRGPRX2 0.30, KIT 0.30, KEAP1 0.30, GLP1R 0.10
 
 ### 2.11 Credibility audits
 
@@ -251,11 +251,11 @@ Category-specific target weights:
 | Known-actives recovery@20 (maintenance) | **100%** (9/9) | EXP-015 §12 |
 | Negative-control precision@10 (all categories) | **100%** | EXP-007 |
 | Min single-weight Spearman ρ (post-ChEMBL) | **0.946** | EXP-015 §7.3 |
-| Erucin remission #1 stability (LHS, 200 samples) | **91.5%** | EXP-010 |
+| Erucin first-place stability (LHS, 200 samples) | **91.5%** | EXP-010 |
 
 ### 3.2 Top-5 per category (after full audit)
 
-| Rank | Rescue | Maintenance | Remission |
+| Rank | Rescue | Maintenance | Disease Modification Candidates |
 |------|--------|-------------|-----------|
 | 1 | Cetirizine (0.612) | Curcumin (0.690) | **Erucin (0.737)** |
 | 2 | Fexofenadine (0.611) | Rosmarinic acid (0.609) | **Sulforaphane (0.734)** |
@@ -263,26 +263,14 @@ Category-specific target weights:
 | 4 | Loratadine | Quercetin | **Iberin (0.626)** |
 | 5 | Cromolyn | Montelukast | **Benzyl-ITC (0.591)** |
 
-All five remission top compounds carry the isothiocyanate warhead.
+All five leading compounds in the original ranking carry the isothiocyanate warhead.
 
-### 3.3 The remission hypothesis
+### 3.3 The KEAP1 hypothesis
 
 The composite consistently ranks **covalent C151 modifiers of KEAP1**
-at the top of remission. Mechanism:
+at the top of the KEAP1-weighted ranking. The proposed pathway connects KEAP1 modification with Nrf2-responsive transcription. Whether that changes the threshold for mast-cell activation, the disease course, or subsequent clinical outcomes requires separate measurements.
 
-1. ITC warhead reacts covalently with Cys-151 of KEAP1's BTB domain.
-2. KEAP1 dissociates from Nrf2.
-3. Nrf2 escapes proteasomal degradation, translocates to the
-   nucleus, and induces HMOX1 / NQO1 / GCLM (the ARE-driven antioxidant
-   battery).
-4. The mast-cell oxidative-priming state is dampened, raising the
-   degranulation threshold on subsequent triggers.
-
-This is the same pharmacology that DMF (dimethyl fumarate) exploits
-in MS. SFN-class compounds are the natural-product class with the
-clearest C151-modifier signature. The pipeline did not start with
-SFN as a target — it surfaced SFN by composite scoring across all
-inputs, and the headline result is stable under every audit we ran.
+SFN seeded the analog generation and KEAP1 contributed several terms to the composite. In the matched-pool ablation, midostaurin ranked first and SFN sixth. The ranking therefore gives a conditional prediction about a selected library. [EXP-026](../../experiments/EXP-026-keap1-ablation.md)
 
 ### 3.4 Procurement-ready candidates (EXP-017)
 

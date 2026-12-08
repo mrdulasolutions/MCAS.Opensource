@@ -7,13 +7,9 @@ MCAS / MCAD. Hypotheses only — no medical claims, no products, no patents.
 
 A reproducible AI + cheminformatics pipeline that ranks compounds
 (pharma drugs, herbs, supplements, novel analogs) by their plausibility
-as MCAS / MCAD rescue, maintenance, or remission candidates.
+as MCAS / MCAD rescue, maintenance, or disease modification candidates.
 
-The headline finding so far: **sulforaphane** (the broccoli-sprout
-isothiocyanate that covalently activates the cytoprotective Nrf2 pathway
-via its KEAP1 target) ranks #1 in the remission category — ahead of
-FDA-approved KIT inhibitors. The ranking is fully open and reproducible
-on any laptop in three minutes.
+The original ranking rewarded KEAP1-compatible chemistry and placed sulforaphane first. Removing those terms moved it to sixth and midostaurin to first in the same pool. Neither ranking measured patient outcomes. [Ablation experiment](../experiments/EXP-026-keap1-ablation.md)
 
 ## What this repository is NOT
 
@@ -32,13 +28,11 @@ validation before any compound can be called a treatment for anyone.
 - "An MIT-licensed, public hypothesis-generation pipeline for MCAS / MCAD."
 - "The team uses open chemistry databases (PubChem), AI safety prediction
   (PyTDC), and pharmacophore + warhead analysis to rank thousands of
-  compounds across rescue, maintenance, and remission categories."
+  compounds across rescue, maintenance, and disease modification candidate categories."
 - "Top-ranked predictions are pre-registered as standardized experiment
   reports under [`experiments/`](../experiments/) — designed to be
   validated, falsified, or extended by any researcher."
-- "Sulforaphane, the active compound in broccoli sprouts, currently ranks
-  first in the remission category based on a composite of evidence,
-  target similarity, covalent-warhead presence, and predicted safety."
+- "The lead candidate changes when the assumptions about KEAP1 chemistry change."
 
 ## Quotable caveats (please include)
 

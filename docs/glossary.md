@@ -72,6 +72,18 @@ Plain-language definitions for the terms you'll encounter in this repo.
 |---|---|
 | **Rescue** | Acute mediator blockade — stop a flare in progress. |
 | **Maintenance** | Daily stabilization — raise the threshold so triggers don't tip you over. |
-| **Remission** | Upstream / root-cause reversal — fix the underlying priming, not just the symptoms. |
+| **Disease Modification Candidates** | Research category for proposed upstream mechanisms. The historical data key is `remission`. |
 | **EXP-NNN** | A standardized experiment report. Numbered. See [experiments/](../experiments/). |
 | **Composite score** | Our 5-component ranking signal (evidence + target similarity + warhead + safety + drug-likeness). |
+
+## Outcomes and evidence
+
+| Outcome | Evidence needed to support the claim |
+|---|---|
+| Symptomatic control | A measured change in symptom frequency, severity or rescue-medication use over a stated interval. |
+| Mast-cell stabilization | Reduced release of a specified mediator from viable mast cells under a defined challenge. Specify cell source, stimulus and comparator. |
+| Upstream pathway modulation | A measured change in target engagement or downstream signaling, such as Nrf2-responsive transcription. |
+| Disease modification | Controlled longitudinal evidence that an intervention changes the underlying disease course beyond symptomatic effects. |
+| Sustained clinical remission | A prespecified clinical remission criterion maintained for a stated follow-up interval. Define recurrence, rescue medication and whether maintenance treatment continues. |
+
+These are distinct endpoints. A positive result for one supports that endpoint only. The repository's upstream ranking supplies research hypotheses.

@@ -63,6 +63,7 @@ def stage(stage_dir: Path) -> int:
         "data/triggers/MCAS_Triggers_v1.csv",
         "data/injury_mechanisms/MCAS_Injury_Mechanisms_v1.csv",
         "data/targets/MCAS_Targets.csv",
+        "outputs/exp_027/applicability.csv",
     ):
         _cp(REPO_ROOT / sub, stage_dir / sub)
 

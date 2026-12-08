@@ -2,7 +2,7 @@
   "$schema": "https://google.github.io/A2A/schemas/agent-card.json",
   "schemaVersion": "0.2.0",
   "name": "OpenMCAS Hypothesis Agent",
-  "description": "An open, MIT-licensed hypothesis-generation agent for MCAS / MCAD (Mast Cell Activation Syndrome / Disorder). Curates a compound library across pharma, herbs, supplements, and AI-generated analogs; runs ligand-based virtual screening, covalent-warhead detection, ADMET QSAR, and multi-objective ranking across rescue / maintenance / remission categories. Every prediction is published openly so any researcher can audit, falsify, or extend it.",
+  "description": "An open, MIT-licensed hypothesis-generation agent for MCAS / MCAD (Mast Cell Activation Syndrome / Disorder). Curates a compound library across pharma, herbs, supplements, and AI-generated analogs; runs ligand-based virtual screening, covalent-warhead detection, ADMET QSAR, and multi-objective ranking across rescue, maintenance and Disease Modification Candidates categories. Every prediction is published openly so any researcher can audit, falsify, or extend it.",
   "version": "0.1.0",
   "url": "https://github.com/mrdulasolutions/MCAS.Opensource",
   "documentationUrl": "https://github.com/mrdulasolutions/MCAS.Opensource#readme",
@@ -55,7 +55,7 @@
     {
       "id": "library.search",
       "name": "Search the MCAS compound library",
-      "description": "Search the curated MCAS/MCAD compound library by name, PubChem CID, category (rescue / maintenance / remission), target, mechanism, or evidence level. Returns matched entries with SMILES, mechanism, and evidence.",
+      "description": "Search the curated MCAS/MCAD compound library by name, PubChem CID, category (rescue, maintenance or Disease Modification Candidates, stored as remission), target, mechanism, or evidence level. Returns matched entries with SMILES, mechanism, and evidence.",
       "tags": ["search", "library", "compounds", "cheminformatics"],
       "inputModes": ["text/plain", "application/json"],
       "outputModes": ["application/json", "text/csv"],
@@ -75,7 +75,7 @@
       "outputModes": ["application/json"],
       "examples": [
         "Add azelastine to the library as a maintenance H1 antagonist",
-        "Propose adding moringin (CID 73895174) under remission with KEAP1 target"
+        "Propose adding moringin (CID 73895174) as a disease modification candidate with KEAP1 target"
       ]
     },
     {
@@ -140,13 +140,13 @@
     },
     {
       "id": "rank.hypotheses",
-      "name": "Multi-objective ranking across rescue / maintenance / remission",
+      "name": "Multi-objective ranking of rescue, maintenance and disease modification candidates",
       "description": "Compute the composite hypothesis-ranking signal: 0.30 evidence + 0.35 weighted target similarity + 0.10 QED (generated only) + 0.10 warhead score + 0.15 safety bonus + small contextual BBB term. Returns ranked CSVs per category and auto-updates the Top-10 tables in hypotheses/*.md.",
       "tags": ["ranking", "composite", "hypothesis"],
       "inputModes": ["application/json"],
       "outputModes": ["application/json", "text/csv", "text/markdown"],
       "examples": [
-        "Rank the current library + generated analogs for remission",
+        "Rank the current library + generated analogs as disease modification candidates",
         "Show me the top 10 maintenance candidates with their safety profile"
       ]
     },
@@ -165,13 +165,13 @@
     {
       "id": "hypothesis.propose",
       "name": "Propose or critique a hypothesis",
-      "description": "Submit a falsifiable hypothesis (rescue / maintenance / remission / injury / trigger / cross-cutting) with falsifiable predictions, linked compounds and triggers, proposed in-silico tests, and proposed wet-lab tests. Opens a GitHub issue using the hypothesis_proposal template.",
+      "description": "Submit a falsifiable hypothesis (rescue / maintenance / disease modification candidates / injury / trigger / cross-cutting) with falsifiable predictions, linked compounds and triggers, proposed in-silico tests, and proposed wet-lab tests. Opens a GitHub issue using the hypothesis_proposal template.",
       "tags": ["hypothesis", "contribute", "preregistration"],
       "inputModes": ["text/plain", "application/json"],
       "outputModes": ["application/json"],
       "examples": [
         "Propose that PEITC + SCFA synergistically restore the gut-mast axis",
-        "Critique the SFN remission hypothesis with a falsifying experiment"
+        "Critique the SFN upstream pathway hypothesis with a falsifying experiment"
       ]
     }
   ]

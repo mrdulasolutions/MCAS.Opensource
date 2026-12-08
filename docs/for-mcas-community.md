@@ -37,16 +37,11 @@ If you have MCAS or MCAD you already know:
   hypersensitivity.** Avapritinib and bezuclastinib are approved for
   systemic mastocytosis, not non-clonal MCAS.
 
-That last gap — the *remission* drug — is what this project is
-trying to find. Specifically, we are looking for compounds that
-**reduce mast-cell hypersensitivity at the source** instead of
-blocking the chemicals mast cells release after they've already
-fired.
+The project studies whether any compound could change the underlying disease course. Its computational rankings measure chemical and assay features.
 
 ## What we have found so far
 
-The pipeline keeps surfacing the same family of natural compounds
-at the top of the **remission** category:
+The original Disease Modification Candidates ranking rewards KEAP1-compatible chemistry. Removing that preference moved sulforaphane from first to sixth. The original list includes the following isothiocyanates. [Ranking audit](../experiments/EXP-026-keap1-ablation.md)
 
 - **Sulforaphane** — broccoli sprout compound, formed from
   glucoraphanin by the enzyme myrosinase.
@@ -62,9 +57,7 @@ on a protein called KEAP1. When that spot reacts, KEAP1 lets go of
 another protein called Nrf2, which then turns on the body's
 antioxidant defense system.
 
-In plain words: **these molecules quietly retune the dial that
-controls how easily a mast cell decides to fire.** They don't block
-histamine — they make the cell less twitchy in the first place.
+Whether changing this pathway reduces mast-cell reactivity in MCAS or produces a lasting change in symptoms is an open question.
 
 ## Why we haven't told you to eat broccoli sprouts
 
@@ -75,10 +68,7 @@ nothing.
 
 There are three honest reasons we are NOT recommending this:
 
-1. **Computer predictions are not human evidence.** Even our best
-   predictor (the mast-cell stabilizer model, which beats every
-   other model in our project at AUC 0.916) is still a model. It
-   has been wrong before and will be again. Until a real mast-cell
+1. **Computer predictions are not human evidence.** The mast-cell classifier failed a small external human mast-cell test. Until a real mast-cell
    lab tests these compounds on real human mast cells, the
    predictions are *hypotheses*, not facts.
 2. **Sulforaphane supplement quality is wildly variable.** Most

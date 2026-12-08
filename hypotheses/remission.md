@@ -1,13 +1,8 @@
-# Remission hypotheses
+# Disease Modification Candidates
 
 > ⚠️ **Not medical advice.** Research/hypothesis use only. See [docs/disclaimers.md](../docs/disclaimers.md).
 
-**Goal:** **disease modification, not symptom control.** Reverse the upstream
-injury that primes mast cells for inappropriate activation. This is the
-"cure" target — and where the biggest wins (and biggest unknowns) live.
-
-Three distinct mechanistic axes worth pursuing in parallel, because MCAS is
-heterogeneous and a single remission compound is unlikely to work for everyone.
+This category ranks hypotheses about upstream mechanisms. No ranked compound has demonstrated disease modification or sustained clinical remission through these experiments. KIT, GLP-1R and KEAP1/Nrf2 represent different mechanisms and may apply to different populations. [Outcome definitions](../docs/glossary.md#outcomes-and-evidence) · [KEAP1 ablation](../experiments/EXP-026-keap1-ablation.md)
 
 ---
 
@@ -15,7 +10,7 @@ heterogeneous and a single remission compound is unlikely to work for everyone.
 
 For patients with KIT D816V or other gain-of-function KIT variants, the mast
 cell itself is intrinsically dysregulated. Direct kinase inhibition is the
-established remission path.
+a disease-specific therapeutic strategy in systemic mastocytosis. Extrapolation to other MCAS populations requires separate evidence.
 
 | Compound | Status |
 |---|---|
@@ -62,11 +57,11 @@ This is the "leave no stone unturned" axis. The hypothesis:
 > suppresses Nrf2 via KEAP1 oxidation **and** promoter methylation, which
 > lowers the mast cell activation threshold and primes MRGPRX2 hypersensitivity.
 > Restoring Nrf2 tone — by direct activation **and** by demethylating the
-> Nrf2 promoter — undoes the priming and produces durable remission.
+> Nrf2 promoter — could alter priming. Persistence of any effect and the corresponding clinical outcomes remain open questions.
 
 | Compound | Mechanism |
 |---|---|
-| **Sulforaphane (SFN)** | Most potent natural Nrf2 activator. Inhibits caspase-1, NF-kB, MAPKs; upregulates HO-1; suppresses TSLP, TNF-α, IL-1β, IL-6, IL-8 in mast cells. Also a DNMT inhibitor → epigenetic demethylation. **The strongest natural candidate for upstream MCAS rescue.** |
+| **Sulforaphane (SFN)** | Most potent natural Nrf2 activator. Inhibits caspase-1, NF-kB, MAPKs; upregulates HO-1; suppresses TSLP, TNF-α, IL-1β, IL-6, IL-8 in mast cells. Also a DNMT inhibitor → epigenetic demethylation. The original scoring model rewards this chemistry. |
 | Glucoraphanin (+ myrosinase) | SFN precursor; bioactivated by gut flora / mustard seed enzyme. |
 | Resveratrol | Sirtuin + Nrf2 + MRGPRX2 inhibition. |
 | Curcumin | NF-kB + Nrf2; needs phytosomal formulation. |
@@ -124,6 +119,4 @@ degranulation **plus** HMOX1 / NQO1 mRNA induction (Nrf2 readout). See
 
 ### Why this matters
 
-If the SFN / Nrf2 hypothesis is even partially right, we have a remission
-candidate that already exists, costs cents per dose as broccoli sprouts, and
-cannot be patented. That is exactly why this repo exists.
+The ablation changes which compounds lead the ranking. Comparing different mechanisms under the same functional endpoint is necessary before prioritizing this pathway for translational work.

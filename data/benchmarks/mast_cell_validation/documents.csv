@@ -1,0 +1,104 @@
+document_chembl_id,doi,pubmed_id,title
+CHEMBL1121553,10.1021/jm00185a008,6161252,"Substituted 6,7-dihydroimidazo[1,2-a]purin-9(4H)-ones."
+CHEMBL1121627,10.1021/jm00177a010,6767846,"Structure--activity relationships in a series of novel 3,4-dihydro-4-oxopyrimido[4,5-b]quinoline-2-carboxylic acid antiallergy agents."
+CHEMBL1121901,10.1021/jm00134a013,6162958,Synthesis and structure-activity relationship of spiro[isochromanpiperidine] analogues for inhibition of histamine release.
+CHEMBL1121945,10.1021/jm00352a008,6183427,"Nitrogen bridgehead compounds. 18. New antiallergic 4H-pyrido[1,2-a]pyrimidin-4-ones. 1."
+CHEMBL1122608,10.1021/jm00376a003,6148420,"Nitrogen bridgehead compounds. 44. New antiallergic 4H-pyrido[1,2-a]pyrimidin-4-ones. 4."
+CHEMBL1122852,10.1021/jm00149a029,2415706,"Imidazo[1,5-d][1,2,4]triazines as potential antiasthma agents."
+CHEMBL1122868,10.1021/jm00150a014,2999403,"New antiallergic pyrano [3,2-g]quinoline-2,8-dicarboxylic acids with potential for the topical treatment of asthma."
+CHEMBL1123036,10.1021/jm00147a023,2411926,"Synthesis and antiallergic activities of 1,3-oxazolo[4,5-h]quinolines."
+CHEMBL1123223,10.1021/jm00160a008,2428978,New effective gonadotropin releasing hormone antagonists with minimal potency for histamine release in vitro.
+CHEMBL1123376,10.1021/jm00161a045,2431144,3-(1H-tetrazol-5-yl)-4(3H)-quinazolinone sodium salt (MDL 427): a new antiallergic agent.
+CHEMBL1123658,10.1021/jm00384a002,2879915,"1-(2-pyridinyl)piperazine derivatives with antianaphylactic, antibronchospastic, and mast cell stabilizing activities."
+CHEMBL1123797,10.1021/jm00391a010,3612683,Antianaphylactic benzophenones and related compounds.
+CHEMBL1124264,10.1021/jm00402a033,2455052,Predictive structure-activity relationships in a series of pyranoquinoline derivatives. A new primate model for the identification of antiallergic activity.
+CHEMBL1124415,10.1021/jm00123a012,2465410,Acrylamide derivatives as antiallergic agents. 2. Synthesis and structure-activity relationships of N-[4-[4-(diphenylmethyl)-1-piperazinyl]butyl]-3-(3-pyridyl)acryl amides.
+CHEMBL1124502,10.1021/jm00126a036,2470904,Novel indolecarboxamidotetrazoles as potential antiallergy agents.
+CHEMBL1124960,10.1021/jm00163a001,1967317,Histamine H3 ligands: just pharmacological tools or potential therapeutic agents?
+CHEMBL1125357,10.1021/jm00101a003,1280300,"Gonadotropin-releasing hormone antagonists with N omega-triazolylornithine, -lysine, or -p-aminophenylalanine residues at positions 5 and 6."
+CHEMBL1125472,10.1021/jm00092a001,1635053,"5-lipoxygenase: properties, pharmacology, and the quinolinyl(bridged)aryl class of inhibitors."
+CHEMBL1125586,10.1021/jm00111a039,1712394,"Novel thiophene-, pyrrole-, furan-, and benzenecarboxamidotetrazoles as potential antiallergy agents."
+CHEMBL1126163,10.1021/jm00082a004,1371810,Decreased histamine release by luteinizing hormone-releasing hormone antagonists obtained upon translocation of the cationic amino acid from position 8 to position 7.
+CHEMBL1126285,10.1021/jm00083a023,1372359,"Novel benzothiophene-, benzofuran-, and naphthalenecarboxamidotetrazoles as potential antiallergy agents."
+CHEMBL1126800,10.1021/jm00071a002,8410986,Preparation of substituted N-phenyl-4-aryl-2-pyrimidinamines as mediator release inhibitors.
+CHEMBL1128859,10.1016/0960-894X(95)00088-B,,Cmi-206: A potent dual platelet activating factor antagonist and 5-lipoxygenase inhibitor
+CHEMBL1129361,10.1021/jm960088k,8709092,Modulators of leukotriene biosynthesis and receptor activation.
+CHEMBL1130069,10.1021/jm9700474,9207936,Structure-activity relationships of N-hydroxyurea 5-lipoxygenase inhibitors.
+CHEMBL1131028,10.1021/jm9802822,9667957,"Nucleosides and nucleotides. 177. 9-(6,7-dideoxy-beta-D-allo-hept-5- ynofuranosyl)adenine: a selective and potent ligand for P3 purinoceptor-like protein."
+CHEMBL1131146,10.1021/jm9802970,9767653,4-Alkynylphenyl imidazolylpropyl ethers as selective histamine H3-receptor antagonists with high oral central nervous system activity.
+CHEMBL1131374,10.1021/jm9706628,9544205,"Inhibition of Fc epsilon RI-mediated activation of mast cells by 2,3,4-trihydropyrimidino[2,1-a]isoquinolines."
+CHEMBL1131622,10.1021/jm980046r,9599246,"(+/-)-trans-2-[3-methoxy-4-(4-chlorophenylthioethoxy)-5-(N-methyl-N- hydroxyureidyl)methylphenyl]-5-(3,4, 5-trimethoxyphenyl)tetrahydrofuran (CMI-392), a potent dual 5-lipoxygenase inhibitor and platelet-activating factor receptor antagonist."
+CHEMBL1134318,10.1021/jm0102405,11741475,"Design, synthesis, and biological characterization of bivalent 1-methyl-1,2,5,6-tetrahydropyridyl-1,2,5-thiadiazole derivatives as selective muscarinic agonists."
+CHEMBL1134644,10.1021/jm010232o,11708915,Neoceptor concept based on molecular complementarity in GPCRs: a mutant adenosine A(3) receptor with selectively enhanced affinity for amine-modified nucleosides.
+CHEMBL1135541,10.1021/jm020974x,12166930,"Synthesis, biological properties, and molecular modeling investigation of the first potent, selective, and water-soluble human A(3) adenosine receptor antagonist."
+CHEMBL1135592,10.1021/jm020211+,12238926,Structural determinants of A(3) adenosine receptor activation: nucleoside ligands at the agonist/antagonist boundary.
+CHEMBL1135625,10.1021/jm020102v,12361395,Synthesis and antiinflammatory evaluation of 9-anilinoacridine and 9-phenoxyacridine derivatives.
+CHEMBL1136218,10.1016/s0960-894x(03)00658-9,12941345,Potent small molecule inhibitors of spleen tyrosine kinase (Syk).
+CHEMBL1136230,10.1016/s0960-894x(03)00710-8,12951092,Antiallergic principles from Alpinia galanga: structural requirements of phenylpropanoids for inhibition of degranulation and release of TNF-alpha and IL-4 in RBL-2H3 cells.
+CHEMBL1136558,10.1016/s0960-894x(02)00992-7,12565956,Inhibition of mast cell leukotriene release by thiourea derivatives.
+CHEMBL1136910,10.1016/j.bmcl.2009.04.065,19414259,"Acetoxybenzhydrols as highly active and stable analogues of 1'S-1'-acetoxychavicol, a potent antiallergic principal from Alpinia galanga."
+CHEMBL1137286,10.1016/j.bmcl.2006.07.068,16901696,"Vialinin B, a novel potent inhibitor of TNF-alpha production, isolated from an edible mushroom, Thelephora vialis."
+CHEMBL1140148,10.1021/jm8005959,18811133,Structure-activity studies on a series of a 2-aminopyrimidine-containing histamine H4 receptor ligands.
+CHEMBL1140165,10.1021/jm800670r,18817367,"Rotationally constrained 2,4-diamino-5,6-disubstituted pyrimidines: a new class of histamine H4 receptor antagonists with improved druglikeness and in vivo efficacy in pain and inflammation models."
+CHEMBL1142434,10.1021/jm701509k,18341273,Novel prostaglandin D synthase inhibitors generated by fragment-based drug design.
+CHEMBL1145119,10.1021/jm0340795,14521402,"Esters, retroesters, and a retroamide of palmitic acid: pool for the first selective inhibitors of N-palmitoylethanolamine-selective acid amidase."
+CHEMBL1145832,10.1021/jm0204892,12825939,Histamine-releasing activity and binding to the FcepsilonRI alpha human mast cell receptor subunit of mast cell degranulating peptide analogues with alanine substitutions.
+CHEMBL1147060,10.1073/pnas.0702654104,17684099,The Btk tyrosine kinase is a major target of the Bcr-Abl inhibitor dasatinib.
+CHEMBL1147225,10.1021/np030020p,14510616,Tricin from a malagasy connaraceous plant with potent antihistaminic activity.
+CHEMBL1147568,10.1016/j.bmcl.2004.02.005,15081022,5-lipoxygenase inhibitors with histamine H(1) receptor antagonist activity.
+CHEMBL1147978,10.1074/jbc.m700084200,17439950,Small molecule inhibitors of a glycoside hydrolase attenuate inducible AmpC-mediated beta-lactam resistance.
+CHEMBL1148218,10.1021/np040080a,15387643,"Structures of new beta-carboline-type alkaloids with antiallergic effects from Stellaria dichotoma(1,2)."
+CHEMBL1149177,10.1021/jm031141p,15163206,Meta-substituted aryl(thio)ethers as potent partial agonists (or antagonists) for the histamine H3 receptor lacking a nitrogen atom in the side chain.
+CHEMBL1151979,10.1021/np800555y,19271742,Antiallergic potential on RBL-2H3 cells of some phenolic constituents of Zingiber officinale (ginger).
+CHEMBL1152268,10.1016/j.bmcl.2008.09.106,18938080,Discovery and SAR of novel 4-thiazolyl-2-phenylaminopyrimidines as potent inhibitors of spleen tyrosine kinase (SYK).
+CHEMBL1152924,10.1016/j.bmcl.2009.04.039,19427203,Synthetic staurosporines via a ring closing metathesis strategy as potent JAK3 inhibitors and modulators of allergic responses.
+CHEMBL1156047,10.1016/j.bmcl.2009.08.060,19740655,"Diastereoisomers of 2-benzyl-2, 3-dihydro-2-(1H-inden-2-yl)-1H-inden-1-ol: potential anti-inflammatory agents."
+CHEMBL1156051,10.1021/jm900598m,19743861,Synthesis and evaluation of lysophosphatidylserine analogues as inducers of mast cell degranulation. Potent activities of lysophosphatidylthreonine and its 2-deoxy derivative.
+CHEMBL1156436,10.1074/jbc.m609304200,17237499,Pyrimethamine as a potential pharmacological chaperone for late-onset forms of GM2 gangliosidosis.
+CHEMBL1157920,10.1016/j.bmcl.2010.03.053,20363129,Inhibition of antigen-induced degranulation by aryl compounds isolated from the bark of Betula platyphylla in RBL-2H3 cells.
+CHEMBL1159214,10.1021/np50115a016,7760067,The antiallergic activities of synthetic acrophylline and acrophyllidine.
+CHEMBL1212706,10.1038/nchembio.96,18587388,A potent mechanism-inspired O-GlcNAcase inhibitor that blocks phosphorylation of tau in vivo.
+CHEMBL1212882,10.1016/j.bmc.2010.06.083,20663674,Phenolic constituents isolated from Fragaria ananassa Duch. inhibit antigen-stimulated degranulation through direct inhibition of spleen tyrosine kinase activation.
+CHEMBL1250527,10.1016/j.bmc.2010.08.008,20801664,Chalcone glycosides isolated from aerial parts of Brassica rapa L. 'hidabeni' suppress antigen-stimulated degranulation in rat basophilic leukemia RBL-2H3 cells.
+CHEMBL1268907,10.1016/j.bmc.2010.08.047,20870413,Synthesis and evaluation of benzoxazole derivatives as 5-lipoxygenase inhibitors.
+CHEMBL1287765,10.1016/j.bmcl.2010.10.030,21055932,Discovery of novel quinolinone adenosine A2B antagonists.
+CHEMBL1781895,10.1016/j.ejmech.2011.02.068,21421276,Lipid-like sulfoxides and amine oxides as inhibitors of mast cell activation.
+CHEMBL1811903,10.1021/np2002572,21598983,"Protective role of 14-deoxy-11,12-didehydroandrographolide, a noncytotoxic analogue of andrographolide, in allergic airway inflammation."
+CHEMBL2016552,10.1016/j.bmcl.2012.02.087,22425453,Pyrazine-based Syk kinase inhibitors.
+CHEMBL2029333,10.1016/j.bmcl.2012.04.033,22543029,Synthesis of norlignans and in vitro inhibitory activity of antigen-induced degranulation.
+CHEMBL2046368,10.1016/j.bmcl.2012.05.058,22704889,New triterpenoid saponins from cacti and anti-type I allergy activity of saponins from cactus.
+CHEMBL2062398,10.1021/jm201609k,22500977,De novo peptide design with C3a receptor agonist and antagonist activities: theoretical predictions and experimental validation.
+CHEMBL2069193,10.1016/j.bmcl.2012.07.045,22877633,Highly potent aminopyridines as Syk kinase inhibitors.
+CHEMBL2146414,10.1021/np200343t,21800856,Lignan derivatives from Krameria lappacea roots inhibit acute inflammation in vivo and pro-inflammatory mediators in vitro.
+CHEMBL2150966,10.1021/jm300403a,22548342,Discovery of a novel series of potent and orally bioavailable phosphoinositide 3-kinase γ inhibitors.
+CHEMBL2163191,10.1021/jm300421h,22770426,"Antiallergic activity profile in vitro RBL-2H3 and in vivo passive cutaneous anaphylaxis mouse model of new sila-substituted 1,3,4-oxadiazoles."
+CHEMBL2169784,10.1021/jm201271b,22257213,Discovery and development of spleen tyrosine kinase (SYK) inhibitors.
+CHEMBL2203087,10.1016/j.bmc.2012.09.069,23146282,"Analogue-based design, synthesis and docking of non-steroidal anti-inflammatory agents. Part 2: methyl sulfanyl/methyl sulfonyl substituted 2,3-diaryl-2,3-dihydro-1H-quinazolin-4-ones."
+CHEMBL2384912,10.1021/jm400115k,23617679,"Design, synthesis, and inhibitory activity of potent, photoswitchable mast cell activation inhibitors."
+CHEMBL2396532,10.1021/jm400248c,23713581,"A potent and selective small-molecule inhibitor for the lymphoid-specific tyrosine phosphatase (LYP), a target associated with autoimmune diseases."
+CHEMBL3132782,10.1039/C3MD00280B,,Identification of orally bioavailable small-molecule inhibitors of hematopoietic prostaglandin D2 synthase using X-ray fragment based drug discovery
+CHEMBL3352338,10.1021/jm500413g,25004409,Development and biological evaluation of potent and selective c-KIT(D816V) inhibitors.
+CHEMBL3352365,10.1021/np500417d,25397676,"Formononetin attenuates osteoclastogenesis via suppressing the RANKL-induced activation of NF-κB, c-Fos, and nuclear factor of activated T-cells cytoplasmic 1 signaling pathway."
+CHEMBL3352510,10.1021/np500057b,25036668,Anti-Inflammatory Spirostanol and Furostanol Saponins from Solanum macaonense.
+CHEMBL3399948,10.1016/j.bmcl.2015.01.063,25690784,Discovery of 7-azaindole derivatives as potent Orai inhibitors showing efficacy in a preclinical model of asthma.
+CHEMBL3399965,10.1016/j.bmcl.2015.03.075,25872982,Application of cultured human mast cells (CHMC) for the design and structure-activity relationship of IgE-mediated mast cell activation inhibitors.
+CHEMBL3608225,10.1021/acs.jnatprod.5b00233,26308264,Harpagoside Inhibits RANKL-Induced Osteoclastogenesis via Syk-Btk-PLCγ2-Ca(2+) Signaling Pathway and Prevents Inflammation-Mediated Bone Loss.
+CHEMBL3638888,,,Selective glycosidase inhibitors and uses thereof
+CHEMBL3639305,,,Selective glycosidase inhibitors and uses thereof
+CHEMBL3817734,10.1016/j.bmcl.2016.06.028,27324979,Structure-activity relationships of vanillic acid ester analogs in inhibitory effect of antigen-mediated degranulation in rat basophilic leukemia RBL-2H3 cells.
+CHEMBL4138279,10.1021/acs.jnatprod.7b00476,29381070,Probing the Antiallergic and Anti-inflammatory Activity of Biflavonoids and Dihydroflavonols from Dietes bicolor.
+CHEMBL4196163,10.1021/acsmedchemlett.8b00275,30128079,In Silico Identification of Piperidinyl-amine Derivatives as Novel Dual Binders of Oncogene c-myc/c-Kit G-quadruplexes.
+CHEMBL4325834,10.1021/acs.jmedchem.8b00737,30011202,De Novo Molecular Design of a Novel Octapeptide That Inhibits In Vivo Melanogenesis and Has Great Transdermal Ability.
+CHEMBL4330127,10.1021/acs.jmedchem.8b01168,30623649,Discovery of Novel Pyruvate Dehydrogenase Kinase 4 Inhibitors for Potential Oral Treatment of Metabolic Diseases.
+CHEMBL4376878,10.1021/acs.jmedchem.9b00927,31910011,Potent Thiophene Antagonists of Human Complement C3a Receptor with Anti-Inflammatory Activity.
+CHEMBL4392874,10.1021/acs.jnatprod.8b01054,31125231,Inhibitory Effects of Phenylpropanoid Derivatives from Oenanthe javanica on Antigen-Stimulated Degranulation in RBL-2H3 Cells.
+CHEMBL4406904,10.1016/j.bmc.2019.115127,31703894,"Design, synthesis and biological activity of a novel ethylenediamine derivatives as H1 receptor antagonists."
+CHEMBL4715817,10.1021/acs.jmedchem.8b00036,29466000,Python Cathelicidin CATHPb1 Protects against Multidrug-Resistant Staphylococcal Infections by Antimicrobial-Immunomodulatory Duality.
+CHEMBL4725462,10.1021/acsmedchemlett.0c00202,33214818,Biotransformation: Impact and Application of Metabolism in Drug Discovery.
+CHEMBL5038602,10.1021/acs.jmedchem.0c02051,34266235,Potent Lys Patch-Containing Stapled Peptides Targeting PCSK9.
+CHEMBL5137071,10.1021/acs.jmedchem.2c00846,35876064,Convenient Diaryl Ureas as Promising Anti-pseudo-allergic Agents.
+CHEMBL5143572,10.1016/j.bmcl.2022.128575,35065236,Synthesis and evaluation of new potential anti-pseudo-allergic agents.
+CHEMBL5150021,10.1021/acs.jmedchem.2c01151,36219779,Identification of 5-(Aryl/Heteroaryl)amino-4-quinolones as Potent Membrane-Disrupting Agents to Combat Antibiotic-Resistant Gram-Positive Bacteria.
+CHEMBL5329215,10.1016/j.bmc.2023.117514,37984216,Review and prospects of targeted therapies for Spleen tyrosine kinase (SYK).
+CHEMBL5661985,10.1038/nchembio.2334,28288109,In silico design of novel probes for the atypical opioid receptor MRGPRX2.
+CHEMBL5725322,,,Glycosidase inhibitors and uses thereof

@@ -1,6 +1,6 @@
 ---
 name: Hypothesis proposal
-about: Propose or critique a rescue / maintenance / remission hypothesis
+about: Propose or critique a rescue, maintenance or disease modification hypothesis
 title: '[hypothesis] '
 labels: hypothesis
 ---
@@ -15,7 +15,7 @@ inhibition."
 
 - [ ] Rescue
 - [ ] Maintenance
-- [ ] Remission
+- [ ] Disease Modification Candidates
 - [ ] Injury mechanism
 - [ ] Trigger
 - [ ] Cross-cutting

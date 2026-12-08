@@ -1,5 +1,7 @@
 # Methods
 
+For institutional review, start with the [KEAP1 ablation](../experiments/EXP-026-keap1-ablation.md), [predictor generalization audit](../experiments/EXP-027-generalization.md) and [clinical outcome definitions](glossary.md#outcomes-and-evidence). Sulforaphane ranked sixth after ablation. Publication-holdout ROC AUC was 0.653.
+
 End-to-end pipeline for going from "we suspect compound X might help" to a
 ranked, AI-evaluated hypothesis, with a clear handoff to wet-lab validation.
 
@@ -59,7 +61,7 @@ ranked, AI-evaluated hypothesis, with a clear handoff to wet-lab validation.
    rankings on a laptop. Notebooks 03–04 (REINVENT / DiffDock) remain optional
    GPU enrichment; Vina KEAP1 docking is available via `scripts/dock_keap1.py`.
 5. **Category-aware multi-target scoring.** Rescue weights H1/H2/CysLT1/MRGPRX2;
-   maintenance adds BTK/SYK/PTGS2/CNR2/KEAP1; remission is KEAP1/KIT-heavy.
+   maintenance adds BTK/SYK/PTGS2/CNR2/KEAP1; the original Disease Modification Candidates score emphasizes KEAP1 and KIT.
    Composite ranking (`scripts/rank_hypotheses.py`) is category-aware.
 6. **Evidence weighting persists through the pipeline.** A compound with
    strong human clinical evidence keeps that boost even if QSAR or docking is

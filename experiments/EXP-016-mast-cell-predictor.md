@@ -17,6 +17,8 @@ license: MIT
 
 > ⚠️ **Not medical advice.** Research/hypothesis use only.
 
+> **Retrospective audit, 2026-12-07.** The 0.916 figure below is random-fold ROC AUC. Publication holdouts averaged 0.653, and the ten-compound external human mast-cell panel failed. Treat the scores below as mixed-assay activity scores. [Subsequent validation](EXP-027-generalization.md)
+
 ## Headline
 
 EXP-011 trained per-target binding predictors. **This trains a predictor

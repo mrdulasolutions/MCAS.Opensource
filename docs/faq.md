@@ -3,7 +3,7 @@
 ## Patient + caregiver questions
 
 **Q: Is sulforaphane a treatment for MCAS?**
-A: No. Sulforaphane currently ranks first on our **computational hypothesis** for upstream remission. It has never been validated in a clinical trial specifically for MCAS. We are publishing this hypothesis openly so that researchers can validate it. Until that happens, do not interpret this as a treatment recommendation. **Talk to a mast-cell specialist before starting any supplement.**
+A: No. Sulforaphane ranks first under the original KEAP1-weighted model and sixth when the explicit pathway preference is removed. Those rankings address chemical hypotheses. [Ablation](../experiments/EXP-026-keap1-ablation.md) It has never been validated in a clinical trial specifically for MCAS. We are publishing this hypothesis openly so that researchers can validate it. Until that happens, do not interpret this as a treatment recommendation. **Talk to a mast-cell specialist before starting any supplement.**
 
 **Q: Should I eat broccoli sprouts?**
 A: Not a question we can answer for you. MCAS patients react to many "healthy" foods, and brassicas (broccoli, cabbage, etc.) trigger flares in some. If you and your clinician decide to trial broccoli-sprout extract, that's a decision between you two — not something this repo prescribes.

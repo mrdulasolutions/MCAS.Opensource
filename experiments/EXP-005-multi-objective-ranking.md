@@ -17,6 +17,8 @@ license: MIT
 
 > ⚠️ **Not medical advice.** Research/hypothesis use only.
 
+> **Retrospective audit, 2026-12-07.** This is the original design record. Expecting sulforaphane to outrank omalizumab encoded a preference. Removing the KEAP1/SFN terms changes the leader to midostaurin. [Subsequent ablation](EXP-026-keap1-ablation.md)
+
 ## 1. Hypothesis
 
 A composite ranking that combines (a) human evidence weight, (b) per-category

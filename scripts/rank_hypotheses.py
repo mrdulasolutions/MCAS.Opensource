@@ -353,6 +353,8 @@ def composite(
     chembl: dict | None = None,
     mast_cell: float | None = None,
     btb: dict | None = None,
+    *,
+    target_weights: dict[str, float] | None = None,
 ) -> float:
     """Weighted composite per record.
 
@@ -369,7 +371,7 @@ def composite(
     """
     s = 0.0
     cat = record.get("category", "")
-    weights = CATEGORY_TARGETS.get(cat, {})
+    weights = CATEGORY_TARGETS.get(cat, {}) if target_weights is None else target_weights
 
     s += EVIDENCE_WEIGHT.get(record.get("evidence_level", ""), 0.0) * 0.30
 

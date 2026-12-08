@@ -17,7 +17,7 @@ could come next. Your input shapes whether it's useful or noise.
 ## What you'll get from spending 10 minutes here
 
 - A current snapshot of what AI + ligand-based screening + QSAR + warhead
-  analysis suggests for **rescue / maintenance / remission** of MCAS,
+  analysis suggests for **rescue / maintenance / disease modification candidates** of MCAS,
   ranked transparently and reproducibly: [`outputs/ranked_*.csv`](../outputs/).
 - A pre-computed evidence map: every compound is tagged `high` / `medium` /
   `low` evidence with citations in [`data/compounds/seeds.json`](../data/compounds/seeds.json).
@@ -46,7 +46,7 @@ Useful structure:
 
 The composite ranking in [EXP-005](../experiments/EXP-005-multi-objective-ranking.md)
 is author-weighted, not learned. If you think the rescue list under-weights
-something (e.g. cromolyn's GI utility) or the remission list over-weights
+something (e.g. cromolyn's GI utility) or the upstream candidate list over-weights
 something, open a [hypothesis proposal issue](https://github.com/mrdulasolutions/MCAS.Opensource/issues/new?template=hypothesis_proposal.md).
 We will rerun the pipeline with your proposed weighting and publish the diff.
 
@@ -72,7 +72,7 @@ We'll publish results regardless of direction.
 
 - [Rescue — top 10](../hypotheses/rescue.md#top-ai-ranked-candidates)
 - [Maintenance — top 10](../hypotheses/maintenance.md#top-ai-ranked-candidates)
-- [Remission — top 10](../hypotheses/remission.md#top-ai-ranked-candidates)
+- [Disease Modification Candidates — top 10](../hypotheses/remission.md#top-ai-ranked-candidates)
 
 Each row carries the QSAR safety filter outputs (hERG / AMES / BBB) so you
 can read the predicted liability profile before deciding which to engage with.

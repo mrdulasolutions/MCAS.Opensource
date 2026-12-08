@@ -262,7 +262,9 @@ def load_negative_controls() -> pd.DataFrame:
 def load_mast_cell() -> pd.DataFrame:
     if not MAST_CELL_CSV.exists():
         return pd.DataFrame()
-    return pd.read_csv(MAST_CELL_CSV)
+    predictions = pd.read_csv(MAST_CELL_CSV)
+    domain = pd.read_csv(OUT_DIR / "exp_027" / "applicability.csv")
+    return predictions.merge(domain, how="left", on=["name", "smiles"], validate="many_to_one")
 
 
 @st.cache_data
@@ -304,6 +306,10 @@ def load_ranked_all() -> pd.DataFrame:
 # -----------------------------
 # Explanation helpers (no RDKit)
 # -----------------------------
+def category_label(key: str) -> str:
+    return "Disease Modification Candidates" if key == "remission" else str(key).title()
+
+
 CATEGORY_FOCUS = {
     "rescue": ["HRH1", "HRH2", "CYSLTR1", "MRGPRX2"],
     "maintenance": ["CYSLTR1", "HRH1", "BTK", "MRGPRX2", "KEAP1", "CNR2", "SYK", "PTGS2"],
@@ -384,7 +390,7 @@ def explain_rank(row: pd.Series, category: str | None = None) -> list[str]:
 
     mc = _safe_float(row.get("mast_cell_stabilizer_prob"))
     if mc is not None and mc >= 0.4:
-        reasons.append(f"Mast-cell stabilizer model p = {mc:.2f} (EXP-016)")
+        reasons.append(f"Mixed-assay activity score = {mc:.2f} (EXP-016)")
 
     herg = _safe_float(row.get("hERG_score"))
     ames = _safe_float(row.get("AMES_score"))
@@ -574,7 +580,7 @@ tabs = st.tabs([
     "🏠 Overview",
     "🔴 Rescue",
     "🟡 Maintenance",
-    "🟢 Remission",
+    "🟢 Disease Modification Candidates",
     "🔬 Mast-cell predictor",
     "🔍 Compound deep-dive",
     "🎯 Targets",
@@ -607,14 +613,14 @@ with tabs[0]:
         ("Anchor compounds", len(library)),
         ("Rescue candidates", len(rescue)),
         ("Maintenance candidates", len(maintenance)),
-        ("Remission candidates", len(remission)),
+        ("Disease Modification Candidates", len(remission)),
     ])
 
     st.markdown("### Top candidates (with a one-line “why”)")
     for label, cat, df in (
         ("🔴 Rescue", "rescue", rescue),
         ("🟡 Maintenance", "maintenance", maintenance),
-        ("🟢 Remission", "remission", remission),
+        ("🟢 Disease Modification Candidates", "remission", remission),
     ):
         st.markdown(f"#### {label}")
         render_top_cards(df, cat, n=3)
@@ -664,7 +670,7 @@ with tabs[0]:
         "- weighted **target similarity** — ligand-based screen vs curated references\n"
         "- **warhead** chemistry — covalent reactive-group SMARTS (KEAP1 axis)\n"
         "- **safety** — low predicted hERG + AMES (RandomForest QSAR)\n"
-        "- optional enrichments — ChEMBL pIC50, mast-cell stabilizer p, Vina LE, C151 adduct\n\n"
+        "- optional enrichments — ChEMBL pIC50, mast-cell assay activity score, Vina LE, C151 adduct\n\n"
         "Full formula: [EXP-005](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-005-multi-objective-ranking.md). "
         "Methods: [methods.md](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/docs/methods.md)."
     )
@@ -678,7 +684,11 @@ def render_category(tab, category, color, target_cols):
         tab.warning("No ranking data found. Run `python scripts/rank_hypotheses.py` first.")
         return
 
-    tab.subheader(f"{color} {category.title()} ranking — {len(df)} candidates")
+    tab.subheader(f"{color} {category_label(category)} ranking — {len(df)} candidates")
+    if category == "remission":
+        tab.caption("Upstream pathway hypotheses. The ranking has no longitudinal clinical endpoint. "
+                    "Sulforaphane fell from first to sixth when KEAP1 and seed terms were removed. "
+                    "[Ablation results](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-026-keap1-ablation.md)")
     tab.caption(
         "Use filters, then open **Why this ranked** for a plain-English driver list. "
         "Generated analogs with high Tanimoto-to-SFN are near-neighbors, not new scaffolds."
@@ -763,15 +773,12 @@ with tabs[3]:
 # Tab 4: Mast-cell predictor (EXP-016)
 # -----------------------------
 with tabs[4]:
-    st.subheader("🔬 Mast-cell stabilizer predictor (EXP-016)")
+    st.subheader("Mast-cell assay activity predictor")
     st.markdown(
-        "A RandomForest model trained directly on **mast-cell readout assays** from ChEMBL "
-        "(β-hexosaminidase release, LAD2 degranulation, HMC-1, histamine release, "
-        "tryptase release). It predicts the probability that a compound stabilizes mast "
-        "cells — a *direct* phenotypic prediction, not a target-similarity proxy. "
-        "Integrated into the composite as a +0.05 universal bonus across all three "
-        "categories. See "
-        "[EXP-016](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-016-mast-cell-predictor.md)."
+        "The model scores activity across mixed ChEMBL assays, including activation and inhibition. "
+        "Mean ROC AUC was **0.916** on random folds, **0.890** on scaffold folds and **0.653** "
+        "on publication holdouts. It ranked both actives below all eight inactives on a separate "
+        "human mast-cell flavonoid panel. [Validation report](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-027-generalization.md)"
     )
 
     metrics = load_mast_cell_metrics()
@@ -786,14 +793,14 @@ with tabs[4]:
         c2.metric("Active labels", int(float(metrics.get("n_train_active", 0))))
         c3.metric("Inactive labels", int(float(metrics.get("n_train_inactive", 0))))
         c4.metric(
-            "5-fold CV AUC",
+            "Random-fold ROC AUC",
             f"{float(metrics.get('cv_mean_auc', 0)):.3f}",
-            help="Strongest single model in the repo — beats hERG / AMES / BBB baselines."
+            help="Internal validation with random compound splits."
         )
 
         st.markdown("### Prediction distribution")
         st.markdown(
-            "Higher = more mast-cell-stabilizing-like. The integration bonus is +0.05 × p."
+            "Higher scores indicate stronger resemblance to compounds labeled active."
         )
 
         hist_df = mc.copy()
@@ -820,7 +827,7 @@ with tabs[4]:
         f1, f2 = st.columns(2)
         sources_mc = ["all"] + sorted(mc["source"].dropna().unique().tolist())
         src_pick = f1.selectbox("Source", sources_mc, key="mc_src")
-        min_p = f2.slider("Minimum predicted probability", 0.0, 1.0, 0.4, 0.05, key="mc_min")
+        min_p = f2.slider("Minimum assay activity score", 0.0, 1.0, 0.4, 0.05, key="mc_min")
 
         view = mc.copy()
         view["mast_cell_stabilizer_prob"] = view["mast_cell_stabilizer_prob"].astype(float)
@@ -832,7 +839,15 @@ with tabs[4]:
 
         st.markdown(f"### Top compounds — {len(view)} match the filter")
         st.dataframe(
-            view.head(50)[["name", "source", "mast_cell_stabilizer_prob", "smiles"]],
+            view.head(50)[[
+                "name", "source", "mast_cell_stabilizer_prob", "outside_domain",
+                "nearest_other_parent", "training_parent_match",
+            ]].rename(columns={
+                "mast_cell_stabilizer_prob": "Assay activity score",
+                "outside_domain": "Outside similarity domain",
+                "nearest_other_parent": "Nearest other parent",
+                "training_parent_match": "In training",
+            }),
             use_container_width=True,
             hide_index=True,
         )
@@ -851,7 +866,7 @@ with tabs[5]:
     st.markdown(
         "Pick one compound and see every signal the pipeline computes: composite "
         "score per category, target similarities, ChEMBL predicted pIC50s, mast-cell "
-        "predictor probability, Vina docking + ligand efficiency (if docked), C151 "
+        "predictor score, Vina docking + ligand efficiency (if docked), C151 "
         "covalent-adduct energy (if ITC-class), QSAR safety, **why it ranked**, and "
         "**how to falsify it**."
     )
@@ -888,7 +903,7 @@ with tabs[5]:
             biologic_flag = str(lib.get("biologic_flag") or "").strip()
             is_biologic = bool(biologic_flag) and biologic_flag.lower() != "nan"
             i1, i2, i3 = st.columns(3)
-            i1.markdown(f"**Category:** `{lib.get('category', '?')}`")
+            i1.markdown(f"**Category:** `{category_label(lib.get('category', '?'))}`")
             i2.markdown(f"**Subcategory:** `{lib.get('subcategory', '?')}`")
             i3.markdown(f"**Evidence:** `{lib.get('evidence_level', '?')}`")
             st.markdown(f"**Mechanism:** {lib.get('mechanism', '—')}")
@@ -929,7 +944,7 @@ with tabs[5]:
                 show = same_class[["name", "category", "subcategory", "biologic_flag"]].rename(
                     columns={"biologic_flag": "flag"}
                 )
-                st.dataframe(show, use_container_width=True, hide_index=True)
+                st.dataframe(show.assign(category=show["category"].map(category_label)), use_container_width=True, hide_index=True)
         else:
             st.markdown("### Composite ranks (per category)")
             cols = st.columns(3)
@@ -937,12 +952,12 @@ with tabs[5]:
             for col, cat in zip(cols, ["rescue", "maintenance", "remission"]):
                 df = load_ranked(cat)
                 if df.empty or pick not in df["name"].values:
-                    col.metric(cat.title(), "—", help="Not ranked in this category.")
+                    col.metric(category_label(cat), "—", help="Not ranked in this category.")
                 else:
                     r = df[df["name"] == pick].iloc[0]
                     rank = int(df.index[df["name"] == pick][0]) + 1
                     col.metric(
-                        cat.title(),
+                        category_label(cat),
                         f"rank {rank}/{len(df)}",
                         f"composite {r['composite_score']:.3f}",
                     )
@@ -965,8 +980,13 @@ with tabs[5]:
                 mrow = mc[mc["name"] == pick]
                 if not mrow.empty:
                     p = float(mrow.iloc[0]["mast_cell_stabilizer_prob"])
-                    st.markdown("### Mast-cell stabilizer probability (EXP-016)")
-                    st.progress(min(max(p, 0.0), 1.0), text=f"p = {p:.3f}")
+                    st.markdown("### Mast-cell assay activity score (EXP-016)")
+                    st.progress(min(max(p, 0.0), 1.0), text=f"Score {p:.3f}")
+                    domain_flag = mrow.iloc[0]["outside_domain"]
+                    if pd.isna(domain_flag):
+                        st.caption("Similarity domain has not been assessed for this structure.")
+                    elif domain_flag:
+                        st.caption("Outside the training similarity domain for other chemical parents.")
 
             if not chembl.empty:
                 crow = chembl[chembl["name"] == pick]
@@ -1095,7 +1115,7 @@ with tabs[9]:
         cat_rows = []
         for cat in ("rescue", "maintenance", "remission"):
             sub = valid[valid["expected_category"] == cat]
-            row = {"category": cat, "n": len(sub)}
+            row = {"category": category_label(cat), "n": len(sub)}
             for N in (5, 10, 20, 50):
                 row[f"recovery@{N}"] = f"{(sub['rank_in_expected_category'] <= N).sum()}/{len(sub)}"
             cat_rows.append(row)
@@ -1160,7 +1180,7 @@ with tabs[10]:
         "`.well-known/agent-card.json` — see "
         "[AGENT_CARD.md](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/AGENT_CARD.md).\n\n"
         "**Status:** v0.1.x alpha · viewer **v0.2**. "
-        "Current remission leaders are **Erucin ≈ Sulforaphane** (SFN-class ITCs). "
+        "The original Disease Modification Candidates ranking rewards KEAP1-compatible chemistry. "
         "Headline in-silico results have passed internal recovery / negative-control / "
         "sensitivity audits but have **not** been validated in human mast cells. "
         "Wet-lab campaigns are on the roadmap."

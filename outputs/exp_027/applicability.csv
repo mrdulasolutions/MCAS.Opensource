@@ -1,0 +1,227 @@
+name,smiles,training_parent_match,nearest_other_parent,threshold,outside_domain
+Cetirizine,O=C(O)COCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1,False,0.4237,0.375,False
+Loratadine,CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1,False,0.2593,0.375,True
+Fexofenadine,CC(C)(C(=O)O)c1ccc(C(O)CCCN2CCC(C(O)(c3ccccc3)c3ccccc3)CC2)cc1,False,0.2676,0.375,True
+Hydroxyzine,OCCOCCN1CCN(C(c2ccccc2)c2ccc(Cl)cc2)CC1,False,0.4138,0.375,False
+Diphenhydramine,CN(C)CCOC(c1ccccc1)c1ccccc1,False,0.3571,0.375,True
+Famotidine,NC(N)=Nc1nc(CSCCC(N)=NS(N)(=O)=O)cs1,False,0.2278,0.375,True
+Ranitidine,CN/C(=C\[N+](=O)[O-])NCCSCc1ccc(CN(C)C)o1,False,0.2414,0.375,True
+Cromolyn sodium,O=C(O)c1cc(=O)c2cc(OCC(O)COc3cccc4oc(C(=O)O)cc(=O)c34)ccc2o1,False,0.6296,0.375,False
+Ketotifen,CN1CCC(=C2c3ccccc3CC(=O)c3sccc32)CC1,True,0.2333,0.375,True
+Ascorbic acid,O=C1O[C@H]([C@@H](O)CO)C(O)=C1O,False,0.5116,0.375,False
+Quercetin,O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,True,0.5952,0.375,False
+Montelukast,CC(C)(O)c1ccccc1CC[C@@H](SCC1(CC(=O)O)CC1)c1cccc(/C=C/c2ccc3ccc(Cl)cc3n2)c1,False,0.2184,0.375,True
+Naltrexone (low-dose),O=C1CC[C@@]2(O)[C@H]3Cc4ccc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5,False,0.32,0.375,True
+Luteolin,O=c1cc(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,True,0.7778,0.375,False
+Curcumin,COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O,False,0.7429,0.375,False
+EGCG,O=C(O[C@@H]1Cc2c(O)cc(O)cc2O[C@@H]1c1cc(O)c(O)c(O)c1)c1cc(O)c(O)c(O)c1,False,0.209,0.375,True
+Resveratrol,Oc1ccc(/C=C/c2cc(O)cc(O)c2)cc1,False,0.5,0.375,False
+Silibinin,COc1cc([C@H]2Oc3cc([C@H]4Oc5cc(O)cc(O)c5C(=O)[C@@H]4O)ccc3O[C@@H]2CO)ccc1O,False,0.4308,0.375,False
+Apigenin,O=c1cc(-c2ccc(O)cc2)oc2cc(O)cc(O)c12,True,0.8,0.375,False
+Kaempferol,O=c1c(O)c(-c2ccc(O)cc2)oc2cc(O)cc(O)c12,False,0.7838,0.375,False
+Hesperidin,COc1ccc([C@@H]2CC(=O)c3c(O)cc(O[C@@H]4O[C@H](CO[C@@H]5O[C@@H](C)[C@H](O)[C@@H](O)[C@H]5O)[C@@H](O)[C@H](O)[C@H]4O)cc3O2)cc1O,False,0.3258,0.375,True
+Rutin,C[C@@H]1O[C@@H](OC[C@H]2O[C@@H](Oc3c(-c4ccc(O)c(O)c4)oc4cc(O)cc(O)c4c3=O)[C@H](O)[C@@H](O)[C@@H]2O)[C@H](O)[C@H](O)[C@H]1O,False,0.4615,0.375,False
+Myricitrin,C[C@@H]1O[C@@H](Oc2c(-c3cc(O)c(O)c(O)c3)oc3cc(O)cc(O)c3c2=O)[C@H](O)[C@H](O)[C@H]1O,False,0.431,0.375,False
+Cholecalciferol (Vitamin D3),C=C1CC[C@H](O)C/C1=C/C=C1\CCC[C@]2(C)[C@@H]([C@H](C)CCCC(C)C)CC[C@@H]12,False,0.2209,0.375,True
+Calcitriol,C=C1/C(=C\C=C2/CCC[C@]3(C)[C@@H]([C@H](C)CCCC(C)(C)O)CC[C@@H]23)C[C@@H](O)C[C@@H]1O,False,0.2111,0.375,True
+Docosahexaenoic acid (DHA),CC/C=C\C/C=C\C/C=C\C/C=C\C/C=C\C/C=C\CCC(=O)O,False,0.25,0.375,True
+Eicosapentaenoic acid (EPA),CC/C=C\C/C=C\C/C=C\C/C=C\C/C=C\CCCC(=O)O,False,0.25,0.375,True
+Butyric acid,CCCC(=O)O,False,0.2812,0.375,True
+N-Acetylcysteine (NAC),CC(=O)N[C@@H](CS)C(=O)O,False,0.2182,0.375,True
+Taurine,NCCS(=O)(=O)O,False,0.1389,0.375,True
+Alpha-lipoic acid,O=C(O)CCCCC1CCSS1,False,0.25,0.375,True
+Biotin,O=C(O)CCCC[C@@H]1SC[C@@H]2NC(=O)N[C@@H]21,False,0.1698,0.375,True
+Baicalein,O=c1cc(-c2ccccc2)oc2cc(O)c(O)c(O)c12,True,0.7778,0.375,False
+Rosmarinic acid,O=C(/C=C/c1ccc(O)c(O)c1)O[C@H](Cc1ccc(O)c(O)c1)C(=O)O,False,0.5,0.375,False
+Thymoquinone,CC1=CC(=O)C(C(C)C)=CC1=O,False,0.2,0.375,True
+6-Gingerol,CCCCC[C@H](O)CC(=O)CCc1ccc(O)c(OC)c1,True,0.9773,0.375,False
+Aspirin (acetylsalicylic acid),CC(=O)Oc1ccccc1C(=O)O,False,0.4167,0.375,False
+Masitinib,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nc(-c2cccnc2)cs1,False,0.7467,0.375,False
+Sulforaphane,CS(=O)CCCCN=C=S,False,0.1111,0.375,True
+Glucoraphanin,CS(=O)CCCC/C(=N\OS(=O)(=O)O)S[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O,False,0.2254,0.375,True
+Avapritinib,CC1(C)OB(O)c2cc(CNC(=O)c3ccc(C4=NO[C@](c5cc(Cl)c(F)c(Cl)c5)(C(F)(F)F)C4)n4cccc34)ccc21,False,0.1789,0.375,True
+Iberin,CS(=O)CCCN=C=S,False,0.1143,0.375,True
+Erucin,CSCCCCN=C=S,False,0.1176,0.375,True
+Sulforaphene,CS(=O)/C=C/CCN=C=S,False,0.1053,0.375,True
+Allyl isothiocyanate,C=CCN=C=S,False,0.1667,0.375,True
+Benzyl isothiocyanate,S=C=NCc1ccccc1,False,0.2368,0.375,True
+Phenethyl isothiocyanate,S=C=NCCc1ccccc1,False,0.2553,0.375,True
+Midostaurin,CO[C@@H]1[C@H](N(C)C(=O)c2ccccc2)C[C@H]2O[C@]1(C)n1c3ccccc3c3c4c(c5c6ccccc6n2c5c31)C(=O)NC4,True,0.8378,0.375,False
+Cannabidiol,C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)cc1O,False,0.2593,0.375,True
+Cannabigerol,CCCCCc1cc(O)c(C/C=C(\C)CCC=C(C)C)c(O)c1,False,0.322,0.375,True
+Cannabichromene,CCCCCc1cc(O)c2c(c1)OC(C)(CCC=C(C)C)C=C2,False,0.25,0.375,True
+Cannabinol,CCCCCc1cc(O)c2c(c1)OC(C)(C)c1ccc(C)cc1-2,False,0.2778,0.375,True
+Delta-9-THC,CCCCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21,False,0.2333,0.375,True
+Delta-8-THC,CCCCCc1cc(O)c2c(c1)OC(C)(C)C1CCC(C)=CC21,False,0.2333,0.375,True
+Tetrahydrocannabivarin,CCCc1cc(O)c2c(c1)OC(C)(C)[C@@H]1CCC(C)=C[C@@H]21,False,0.194,0.375,True
+Cannabidivarin,C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCC)cc1O,False,0.2281,0.375,True
+Palmitoylethanolamide,CCCCCCCCCCCCCCCC(=O)NCCO,False,0.7143,0.375,False
+Oleoylethanolamide,CCCCCCCC/C=C\CCCCCCCC(=O)NCCO,False,0.5882,0.375,False
+Anandamide,CCCCC/C=C\C/C=C\C/C=C\C/C=C\CCCC(=O)NCCO,False,0.5135,0.375,False
+2-Arachidonoylglycerol,CCCCC/C=C\C/C=C\C/C=C\C/C=C\CCCC(=O)OC(CO)CO,False,0.3214,0.375,True
+Beta-caryophyllene,C=C1CC/C=C(\C)CC[C@@H]2[C@@H]1CC2(C)C,False,0.2059,0.375,True
+Alpha-humulene,C/C1=C\CC/C(C)=C/CC(C)(C)/C=C/C1,False,0.14,0.375,True
+Alpha-pinene,CC1=CCC2CC1C2(C)C,False,0.14,0.375,True
+Beta-pinene,C=C1CCC2CC1C2(C)C,False,0.1935,0.375,True
+D-Limonene,C=C(C)C1CC=C(C)CC1,False,0.1692,0.375,True
+Linalool,C=CC(C)(O)CCC=C(C)C,False,0.1667,0.375,True
+Beta-myrcene,C=CC(=C)CCC=C(C)C,False,0.175,0.375,True
+Eucalyptol,CC12CCC(CC1)C(C)(C)O2,False,0.1475,0.375,True
+Terpinolene,CC1=CCC(=C(C)C)CC1,False,0.1538,0.375,True
+Geraniol,CC(C)=CCC/C(C)=C/CO,False,0.1471,0.375,True
+Alpha-bisabolol,CC(C)=CCC[C@@](C)(O)[C@H]1CC=C(C)CC1,False,0.1757,0.375,True
+Nerolidol,C=CC(C)(O)CC/C=C(\C)CCC=C(C)C,False,0.1458,0.375,True
+Wogonin,COc1c(O)cc(O)c2c(=O)cc(-c3ccccc3)oc12,False,0.5745,0.375,False
+Chrysin,O=c1cc(-c2ccccc2)oc2cc(O)cc(O)c12,True,0.8,0.375,False
+Tangeretin,COc1ccc(-c2cc(=O)c3c(OC)c(OC)c(OC)c(OC)c3o2)cc1,True,0.6905,0.375,False
+Nobiletin,COc1ccc(-c2cc(=O)c3c(OC)c(OC)c(OC)c(OC)c3o2)cc1OC,False,0.7073,0.375,False
+Acacetin,COc1ccc(-c2cc(=O)c3c(O)cc(O)cc3o2)cc1,False,0.7805,0.375,False
+Myricetin,O=c1c(O)c(-c2cc(O)c(O)c(O)c2)oc2cc(O)cc(O)c12,False,0.7568,0.375,False
+Fisetin,O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)ccc12,False,0.6585,0.375,False
+Galangin,O=c1c(O)c(-c2ccccc2)oc2cc(O)cc(O)c12,False,0.7179,0.375,False
+Isorhamnetin,COc1cc(-c2oc3cc(O)cc(O)c3c(=O)c2O)ccc1O,False,0.7209,0.375,False
+Naringenin,O=C1CC(c2ccc(O)cc2)Oc2cc(O)cc(O)c21,False,0.3265,0.375,True
+Hesperetin,COc1ccc([C@@H]2CC(=O)c3c(O)cc(O)cc3O2)cc1O,False,0.35,0.375,True
+Phloretin,O=C(CCc1ccc(O)cc1)c1c(O)cc(O)cc1O,False,0.4865,0.375,False
+Xanthohumol,COc1cc(O)c(CC=C(C)C)c(O)c1C(=O)/C=C/c1ccc(O)cc1,False,0.4058,0.375,False
+Honokiol,C=CCc1ccc(O)c(-c2ccc(O)c(CC=C)c2)c1,False,0.5588,0.375,False
+Magnolol,C=CCc1ccc(O)c(-c2cc(CC=C)ccc2O)c1,False,0.7308,0.375,False
+Pterostilbene,COc1cc(/C=C/c2ccc(O)cc2)cc(OC)c1,False,0.4286,0.375,False
+Carnosic acid,CC(C)c1cc2c(c(O)c1O)[C@@]1(C(=O)O)CCCC(C)(C)[C@@H]1CC2,False,0.1864,0.375,True
+Carnosol,CC(C)c1cc2c(c(O)c1O)[C@@]13CCCC(C)(C)[C@@H]1C[C@@H]2OC3=O,False,0.1707,0.375,True
+Ursolic acid,C[C@H]1[C@H](C)CC[C@]2(C(=O)O)CC[C@]3(C)C(=CC[C@@H]4[C@@]5(C)CC[C@H](O)C(C)(C)[C@@H]5CC[C@]43C)[C@H]12,False,0.3958,0.375,False
+Oleanolic acid,CC1(C)CC[C@]2(C(=O)O)CC[C@]3(C)C(=CC[C@@H]4[C@@]5(C)CC[C@H](O)C(C)(C)[C@@H]5CC[C@]43C)[C@@H]2C1,False,0.4831,0.375,False
+Betulinic acid,C=C(C)[C@@H]1CC[C@]2(C(=O)O)CC[C@]3(C)[C@H](CC[C@@H]4[C@@]5(C)CC[C@H](O)C(C)(C)[C@@H]5CC[C@]43C)[C@@H]12,False,0.4674,0.375,False
+Lupeol,C=C(C)[C@@H]1CC[C@]2(C)CC[C@]3(C)[C@H](CC[C@@H]4[C@@]5(C)CC[C@H](O)C(C)(C)[C@@H]5CC[C@]43C)[C@@H]12,False,0.383,0.375,False
+Piceatannol,Oc1cc(O)cc(/C=C/c2ccc(O)c(O)c2)c1,False,0.5333,0.375,False
+Ellagic acid,O=c1oc2c(O)c(O)cc3c(=O)oc4c(O)c(O)cc1c4c23,False,0.3333,0.375,True
+Cannabidiolic acid,C=C(C)[C@@H]1CCC(C)=C[C@H]1c1c(O)cc(CCCCC)c(C(=O)O)c1O,False,0.2267,0.375,True
+Tetrahydrocannabinolic acid,CCCCCc1cc2c(c(O)c1C(=O)O)[C@@H]1C=C(C)CC[C@H]1C(C)(C)O2,False,0.2179,0.375,True
+Cannabigerolic acid,CC1(C)SC2C(NC(=O)C(C(=O)O)c3ccsc3)C(=O)N2C1C(=O)O,False,0.1857,0.375,True
+Cannabicyclol,CC(C)C(NCCNC(C(C)C)C(C)C)C(C)C,False,0.129,0.375,True
+Cannabichromenic acid,CCCCCc1cc(O)c2c(c1)OC(C)(CCC=C(C)C)C=C2,False,0.25,0.375,True
+Methylene blue,CN(C)c1ccc2nc3ccc(=[N+](C)C)cc-3sc2c1.[Cl-],False,0.322,0.375,True
+Methyl red,CN(C)c1ccc(N=Nc2ccccc2C(=O)O)cc1,False,0.2766,0.375,True
+NAD+,NC(=O)c1ccc[n+](C2OC(COP(=O)([O-])OP(=O)(O)OCC3OC(n4cnc5c(N)ncnc54)C(O)C3O)C(O)C2O)c1,False,0.443,0.375,False
+Nicotinamide mononucleotide,NC(=O)c1ccc[n+]([C@@H]2O[C@H](COP(=O)([O-])O)[C@@H](O)[C@H]2O)c1,False,0.2286,0.375,True
+Nicotinamide riboside,NC(=O)c1ccc[n+]([C@@H]2O[C@H](CO)[C@@H](O)[C@H]2O)c1,False,0.3276,0.375,True
+Ivermectin,CC[C@H](C)[C@H]1O[C@]2(CC[C@@H]1C)C[C@@H]1C[C@@H](C/C=C(\C)[C@@H](O[C@H]3C[C@H](OC)[C@@H](O[C@H]4C[C@H](OC)[C@@H](O)[C@H](C)O4)[C@H](C)O3)[C@@H](C)/C=C/C=C3\CO[C@@H]4[C@H](O)C(C)=C[C@@H](C(=O)O1)[C@]34O)O2,False,0.1824,0.375,True
+Lycopodine,Nc1ccc(N=Nc2cccc(N=Nc3ccc(N)cc3N)c2)c(N)c1,False,0.2321,0.375,True
+Testosterone,C[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@@]43C)[C@@H]1CC[C@@H]2O,False,0.2466,0.375,True
+Imatinib,Cc1ccc(NC(=O)c2ccc(CN3CCN(C)CC3)cc2)cc1Nc1nccc(-c2cccnc2)n1,True,0.4865,0.375,False
+GEN_0000,S=C=NCCc1ccccc1,False,0.2553,0.375,True
+GEN_0001,S=C=NCc1ccccc1,False,0.2368,0.375,True
+GEN_0002,CSCCCCN=C=S,False,0.1176,0.375,True
+GEN_0003,CS(=O)/C=C/CCN=C=S,False,0.1053,0.375,True
+GEN_0004,CS(=O)CCCCN=C=S,False,0.1111,0.375,True
+GEN_0005,CS(=O)CCCN=C=S,False,0.1143,0.375,True
+GEN_0006,CSCCCCCN=C=S,False,0.1471,0.375,True
+GEN_0007,C=CCN=C=S,False,0.1667,0.375,True
+GEN_0008,CS(=O)CCCCCN=C=S,False,0.1389,0.375,True
+GEN_0009,CSCCCN=C=S,False,0.1212,0.375,True
+GEN_0010,CCS(=O)/C=C/CCN=C=S,False,0.1207,0.375,True
+GEN_0011,CS(=O)/C=C/CCC#N,False,0.1364,0.375,True
+GEN_0012,CCS(=O)CCCCN=C=S,False,0.1351,0.375,True
+GEN_0013,CS(=O)CCCCC#N,False,0.1212,0.375,True
+GEN_0014,CCSCCCCN=C=S,False,0.1111,0.375,True
+GEN_0015,CS(=O)CCCCCC#N,False,0.1515,0.375,True
+GEN_0016,CCS(=O)CCCN=C=S,False,0.1389,0.375,True
+GEN_0017,CSCCCCC#N,False,0.129,0.375,True
+GEN_0018,CSCCCCCC#N,False,0.1613,0.375,True
+GEN_0019,CCS(=O)CCCCCN=C=S,False,0.1622,0.375,True
+GEN_0020,CSCCCCSC#N,False,0.129,0.375,True
+GEN_0021,CS(=O)/C=C/CCSC#N,False,0.1224,0.375,True
+GEN_0022,CS(=O)CCc1ccc(C#N)cc1,False,0.2553,0.375,True
+GEN_0023,CS(=O)CCCC#N,False,0.125,0.375,True
+GEN_0024,CCSCCCN=C=S,False,0.1143,0.375,True
+GEN_0025,CSCCCCCSC#N,False,0.1613,0.375,True
+GEN_0026,CCS(=O)(=O)/C=C/CCN=C=S,False,0.1321,0.375,True
+GEN_0027,CSCCCC#N,False,0.1333,0.375,True
+GEN_0028,CS(=O)(=O)/C=C/CCN=C=S,False,0.1224,0.375,True
+GEN_0029,CS(=O)CCCCSC#N,False,0.1111,0.375,True
+GEN_0030,CS(=O)CCc1ccc(N=C=S)cc1,False,0.2174,0.375,True
+GEN_0031,CS(=O)CCCCCSC#N,False,0.1389,0.375,True
+GEN_0032,CSCCc1ccc(N=C=S)cc1,False,0.225,0.375,True
+GEN_0033,CSCCCSC#N,False,0.129,0.375,True
+GEN_0034,CS(=O)(=O)CCc1ccc(N=C=S)cc1,False,0.2727,0.375,True
+GEN_0035,CS/C=C/CCN=C=S,False,0.0926,0.375,True
+GEN_0036,CS(=O)CCCSC#N,False,0.1143,0.375,True
+GEN_0037,CCS(=O)(=O)CCCCN=C=S,False,0.1591,0.375,True
+GEN_0038,CS(=O)(=O)CCCCN=C=S,False,0.1364,0.375,True
+GEN_0039,CCS(=O)(=O)CCCN=C=S,False,0.1628,0.375,True
+GEN_0040,CCS(=O)/C=C/CCC#N,False,0.1304,0.375,True
+GEN_0041,CCS/C=C/CCN=C=S,False,0.1,0.375,True
+GEN_0042,CS(=O)(=O)CCCN=C=S,False,0.1395,0.375,True
+GEN_0043,CS(=O)(=O)CCCCCN=C=S,False,0.1591,0.375,True
+GEN_0044,CS(=O)Cc1ccc(C#N)cc1,False,0.2391,0.375,True
+GEN_0045,CS(=O)(=O)Cc1ccc(N=C=S)cc1,False,0.2449,0.375,True
+GEN_0046,CS(=O)Cc1ccc(N=C=S)cc1,False,0.2,0.375,True
+GEN_0047,CCS(=O)CCCCC#N,False,0.1471,0.375,True
+GEN_0048,CCS(=O)CCc1ccc(N=C=S)cc1,False,0.234,0.375,True
+GEN_0049,CSCc1ccc(N=C=S)cc1,False,0.2093,0.375,True
+GEN_0050,O=S(CCCN=C=S)CCc1cccc(CCN=C=S)c1,False,0.1791,0.375,True
+GEN_0051,CS(=O)CCc1ccc(SC#N)cc1,False,0.2174,0.375,True
+GEN_0052,CCS(=O)Cc1ccc(N=C=S)cc1,False,0.2,0.375,True
+GEN_0053,CCS(=O)/C=C/CCSC#N,False,0.1228,0.375,True
+GEN_0054,CS(=O)(=O)/C=C/CCC#N,False,0.1556,0.375,True
+GEN_0055,CCS(=O)CCCC#N,False,0.1515,0.375,True
+GEN_0056,C=CCC#N,False,0.1875,0.375,True
+GEN_0057,O=S(CCCN=C=S)CCc1ccccc1CN=C=S,False,0.1667,0.375,True
+GEN_0058,O=S(CCCN=C=S)CCc1cccc(CN=C=S)c1,False,0.1739,0.375,True
+GEN_0059,O=S(CCCN=C=S)CCc1ccccc1CCN=C=S,False,0.1731,0.375,True
+GEN_0060,CS(=O)(=O)CCCCSC#N,False,0.1364,0.375,True
+GEN_0061,CS(=O)Cc1ccc(SC#N)cc1,False,0.2083,0.375,True
+GEN_0062,CS(=O)(=O)CCCCC#N,False,0.1463,0.375,True
+GEN_0063,CCS(=O)CCCCSC#N,False,0.1351,0.375,True
+GEN_0064,CS/C=C/CCC#N,False,0.1163,0.375,True
+GEN_0065,CS(=O)(=O)/C=C/CCSC#N,False,0.1273,0.375,True
+GEN_0066,CS(=O)(=O)CCCC#N,False,0.15,0.375,True
+GEN_0067,CCS(=O)CCCSC#N,False,0.1389,0.375,True
+GEN_0068,CS(=O)(=O)CCCSC#N,False,0.1395,0.375,True
+GEN_0069,CS/C=C/CCSC#N,False,0.102,0.375,True
+GEN_0070,C=CCSC#N,False,0.225,0.375,True
+GEN_0071,CC(=O)Oc1c(CCS(=O)CCCN=C=S)cccc1C(=O)O,False,0.2667,0.375,True
+GEN_0072,CC(=O)Oc1cc(CCS(=O)CCCN=C=S)ccc1C(=O)O,False,0.3065,0.375,True
+GEN_0073,O=S(CCCN=C=S)CCc1cc(/C=C/c2cc(O)cc(O)c2)ccc1O,False,0.25,0.375,True
+GEN_0074,CN(C)CCOC(c1ccccc1)c1cccc(CCS(=O)CCCN=C=S)c1,False,0.2286,0.375,True
+GEN_0075,O=S(CCCN=C=S)CCc1cc(O)ccc1/C=C/c1cc(O)cc(O)c1,False,0.2203,0.375,True
+GEN_0076,CN(C)CCOC(c1ccccc1)c1ccccc1CCS(=O)CCCN=C=S,False,0.2319,0.375,True
+GEN_0077,CN1CCC(=C2c3cc(CCS(=O)CCCN=C=S)ccc3CC(=O)c3sccc32)CC1,False,0.5,0.375,False
+GEN_0078,CN1CCC(=C2c3ccsc3C(=O)Cc3cccc(CCS(=O)CCCN=C=S)c32)CC1,False,0.4928,0.375,False
+GEN_0079,O=c1c(CCS(=O)CCCN=C=S)c(-c2ccc(O)cc2)oc2cc(O)cc(O)c12,False,0.3968,0.375,False
+GEN_0080,O=c1cc(-c2ccc(O)cc2CCS(=O)CCCN=C=S)oc2cc(O)cc(O)c12,False,0.4262,0.375,False
+GEN_0081,CCCCC[C@H](O)CC(=O)CCc1cc(OC)c(O)cc1CCS(=O)CCCN=C=S,False,0.5147,0.375,False
+GEN_0082,CCCCC[C@H](O)CC(=O)CCc1cc(CCS(=O)CCCN=C=S)c(O)c(OC)c1,False,0.5217,0.375,False
+GEN_0083,O=c1c(CCS(=O)CCCN=C=S)c(-c2ccccc2)oc2cc(O)c(O)c(O)c12,False,0.381,0.375,False
+GEN_0084,O=c1c(O)c(-c2ccc(O)cc2CCS(=O)CCCN=C=S)oc2cc(O)cc(O)c12,False,0.4062,0.375,False
+GEN_0085,O=c1c(O)c(-c2ccc(O)c(CCS(=O)CCCN=C=S)c2)oc2cc(O)cc(O)c12,False,0.5167,0.375,False
+GEN_0086,O=c1cc(-c2ccccc2CCS(=O)CCCN=C=S)oc2cc(O)c(O)c(O)c12,False,0.4426,0.375,False
+GEN_0087,O=c1cc(-c2cc(O)c(O)cc2CCS(=O)CCCN=C=S)oc2cc(O)cc(O)c12,False,0.4032,0.375,False
+GEN_0088,O=c1c(CCS(=O)CCCN=C=S)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12,False,0.5,0.375,False
+GEN_0089,CN/C(=C\[N+](=O)[O-])NCCSCc1cc(CCS(=O)CCCN=C=S)c(CN(C)C)o1,False,0.1696,0.375,True
+GEN_0090,O=c1c(O)c(-c2cc(O)c(O)cc2CCS(=O)CCCN=C=S)oc2cc(O)cc(O)c12,False,0.4194,0.375,False
+GEN_0091,CN/C(=C\[N+](=O)[O-])NCCSCc1oc(CN(C)C)cc1CCS(=O)CCCN=C=S,False,0.1696,0.375,True
+GEN_0092,O=c1c(O)c(-c2cc(O)c(O)c(CCS(=O)CCCN=C=S)c2)oc2cc(O)cc(O)c12,False,0.459,0.375,False
+GEN_0093,O=S(CCCN=C=S)CCc1ccccc1C(c1ccc(Cl)cc1)N1CCN(CCOCCO)CC1,False,0.2812,0.375,True
+GEN_0094,COc1cc([C@H]2Oc3c(ccc([C@H]4Oc5cc(O)cc(O)c5C(=O)[C@@H]4O)c3CCS(=O)CCCN=C=S)O[C@@H]2CO)ccc1O,False,0.2935,0.375,True
+GEN_0095,O=C(/C=C/c1cc(O)c(O)c(CCS(=O)CCCN=C=S)c1)O[C@H](Cc1ccc(O)c(O)c1)C(=O)O,False,0.2754,0.375,True
+GEN_0096,COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2CCS(=O)CCCN=C=S)ccc1O,False,0.4,0.375,False
+GEN_0097,O=C(O)c1cc(=O)c2c(OCC(O)COc3ccc4oc(C(=O)O)cc(=O)c4c3CCS(=O)CCCN=C=S)cccc2o1,False,0.4789,0.375,False
+GEN_0098,O=C1CC[C@@]2(O)[C@H]3Cc4c(CCS(=O)CCCN=C=S)cc(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5,False,0.2188,0.375,True
+GEN_0099,O=C(O)COCCN1CCN(C(c2ccc(Cl)cc2)c2ccccc2CCS(=O)CCCN=C=S)CC1,False,0.3053,0.375,True
+GEN_0100,O=C1CC[C@@]2(O)[C@H]3Cc4cc(CCS(=O)CCCN=C=S)c(O)c5c4[C@@]2(CCN3CC2CC2)[C@H]1O5,False,0.2316,0.375,True
+GEN_0101,CCOC(=O)N1CCC(=C2c3cc(CCS(=O)CCCN=C=S)c(Cl)cc3CCc3cccnc32)CC1,False,0.2039,0.375,True
+GEN_0102,O=C(/C=C/c1cc(O)c(O)cc1CCS(=O)CCCN=C=S)O[C@H](Cc1ccc(O)c(O)c1)C(=O)O,False,0.2319,0.375,True
+GEN_0103,CCOC(=O)N1CCC(=C2c3ncccc3CCc3cc(Cl)cc(CCS(=O)CCCN=C=S)c32)CC1,False,0.2079,0.375,True
+GEN_0104,O=C(O)COCCN1CCN(C(c2ccc(Cl)cc2)c2cccc(CCS(=O)CCCN=C=S)c2)CC1,False,0.3171,0.375,True
+GEN_0105,O=S(CCCN=C=S)CCc1cccc(C(c2ccc(Cl)cc2)N2CCN(CCOCCO)CC2)c1,False,0.3049,0.375,True
+GEN_0106,COc1c(O)ccc([C@H]2Oc3cc([C@H]4Oc5cc(O)cc(O)c5C(=O)[C@@H]4O)ccc3O[C@@H]2CO)c1CCS(=O)CCCN=C=S,False,0.3146,0.375,True
+GEN_0107,O=C(O)c1cc(=O)c2c(OCC(O)COc3ccc4oc(C(=O)O)c(CCS(=O)CCCN=C=S)c(=O)c4c3)cccc2o1,False,0.4146,0.375,False
+GEN_0108,O=C(O[C@@H]1Cc2c(cc(O)c(CCS(=O)CCCN=C=S)c2O)O[C@@H]1c1cc(O)c(O)c(O)c1)c1cc(O)c(O)c(O)c1,False,0.1807,0.375,True
+GEN_0109,O=C(O[C@@H]1Cc2c(O)cc(O)c(CCS(=O)CCCN=C=S)c2O[C@@H]1c1cc(O)c(O)c(O)c1)c1cc(O)c(O)c(O)c1,False,0.2118,0.375,True
+GEN_0110,COc1cc(/C=C/C(=O)CC(=O)/C=C/c2cc(OC)c(O)cc2CCS(=O)CCCN=C=S)ccc1O,False,0.4062,0.375,False
+GEN_0111,C[C@@H]1O[C@@H](Oc2c(-c3cc(O)c(O)c(O)c3CCS(=O)CCCN=C=S)oc3cc(O)cc(O)c3c2=O)[C@H](O)[C@H](O)[C@H]1O,False,0.2809,0.375,True
+GEN_0112,NC(N)=Nc1nc(CSCCC(N)=NS(N)(=O)=O)c(CCS(=O)CCCN=C=S)s1,False,0.1139,0.375,True
+PSB-172656,CCC1=C(NC2=NC3=CC(=C(C=C3N2C1=O)F)F)C(C)C,False,0.25,0.375,True
+QWF,CC(C)(C)OC(=O)N[C@@H](CCC(=O)N)C(=O)N[C@H](CC1=CN(C2=CC=CC=C21)C=O)C(=O)N[C@@H](CC3=CC=CC=C3)C(=O)OCC4=CC=CC=C4,False,0.3274,0.375,True
+Lomitapide,C1CN(CCC1NC(=O)C2=CC=CC=C2C3=CC=C(C=C3)C(F)(F)F)CCCCC4(C5=CC=CC=C5C6=CC=CC=C64)C(=O)NCC(F)(F)F,False,0.2414,0.375,True

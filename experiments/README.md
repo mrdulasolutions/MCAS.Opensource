@@ -47,3 +47,8 @@ Plus what it found and what it didn't.
 | [EXP-023](EXP-023-keap1-btb-c151-docking.md) | KEAP1 BTB Cys-151 encounter docking fused with adduct energy | Vina on PDB 5DAD box@C151 SG + EXP-012 score_c151 → score_btb_covalent; integrated as KEAP1-axis +0.05 | published | 2026-07-27 |
 | [EXP-024](EXP-024-expanded-benchmarks-self-debias.md) | Expanded recovery/control sets + self-similarity de-bias | known actives ≥50, negatives ≥100; Tanimoto self-match (≥0.99) excluded from target scores | published | 2026-07-27 |
 | [EXP-025](EXP-025-novelty-filter-enamine-cards.md) | Generated-analog novelty filter + Enamine on rankings/UI | tanimoto_to_sfn_class, novelty_score, near-duplicate penalty, REAL-space flags on ranked CSVs + Space | published | 2026-07-27 |
+
+## Scientific review audits
+
+- [EXP-026 · KEAP1 and seed-prior ablation](EXP-026-keap1-ablation.md)
+- [EXP-027 · Scaffold, publication and external validation](EXP-027-generalization.md)

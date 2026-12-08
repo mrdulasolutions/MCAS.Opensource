@@ -13,7 +13,7 @@ something better than what you've been offered. We do too.
 
 ## See what we have (no install, no clone)
 
-🌐 **Live viewer:** [huggingface.co/spaces/MRDula/openmcas-browser](https://huggingface.co/spaces/MRDula/openmcas-browser) — browse the ranked compound lists for rescue, maintenance, and remission. Read the methodology in the About tab.
+🌐 **Live viewer:** [huggingface.co/spaces/MRDula/openmcas-browser](https://huggingface.co/spaces/MRDula/openmcas-browser) — browse the ranked compound lists for rescue, maintenance, and disease modification candidates. Read the methodology in the About tab.
 
 ## What we're trying to do, in plain English
 
@@ -26,7 +26,7 @@ ketotifen. None of these fix the underlying problem.
 This repo is hunting for compounds that might:
 - **Rescue** — stop a flare faster (acute mediator blockade).
 - **Maintenance** — raise your baseline so triggers don't tip you over.
-- **Remission** — reverse the upstream injury that primes the mast cells.
+- **Disease Modification Candidates** — research ideas about what makes mast cells more reactive. The project has yet to establish that any candidate changes the course of MCAS.
 
 We're using AI + open chemistry databases + public protein structures
 to scan thousands of compounds (pharma drugs, herbs, supplements, novel
@@ -55,7 +55,7 @@ add them to the ranking.
 The most patient-readable docs are:
 - [hypotheses/rescue.md](../hypotheses/rescue.md) — acute flare control.
 - [hypotheses/maintenance.md](../hypotheses/maintenance.md) — daily stabilization.
-- [hypotheses/remission.md](../hypotheses/remission.md) — root-cause reversal.
+- [hypotheses/remission.md](../hypotheses/remission.md) — research on upstream pathways.
 - [hypotheses/triggers.md](../hypotheses/triggers.md) — foods, smells, etc.
 
 If anything is jargon-heavy, [open an issue](https://github.com/mrdulasolutions/MCAS.Opensource/issues/new?labels=docs-clarification) and we'll rewrite it. Plain English is a feature here.

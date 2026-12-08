@@ -1,5 +1,7 @@
 # For academic labs
 
+For institutional review, start with the [KEAP1 ablation](../experiments/EXP-026-keap1-ablation.md), [predictor generalization audit](../experiments/EXP-027-generalization.md) and [clinical outcome definitions](../docs/glossary.md#outcomes-and-evidence). Sulforaphane ranked sixth after ablation. Publication-holdout ROC AUC was 0.653.
+
 If you're a PI, grad student, post-doc, or lab manager considering using or
 collaborating with this project, this page is for you.
 

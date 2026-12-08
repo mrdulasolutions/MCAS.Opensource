@@ -1,6 +1,6 @@
 ---
 name: Response observation (anonymous protocol report)
-about: Anonymous report of a rescue / maintenance / remission protocol you've found works for you. Compound + route + onset + duration. Patient-reported data is gold; no PHI.
+about: Anonymous report of a rescue, maintenance or upstream intervention you've found works for you. Compound + route + onset + duration. Patient-reported data is gold; no PHI.
 title: '[response] '
 labels: response-observation, patient-reported
 ---
@@ -41,7 +41,7 @@ labels: response-observation, patient-reported
 - [ ] **Rescue** — stopping an active reaction / flare
 - [ ] **Pre-medication** — before a known trigger exposure
 - [ ] **Maintenance** — daily / routine use to prevent flares
-- [ ] **Remission attempt** — long-term upstream therapy
+- [ ] **Upstream pathway hypothesis** — describe the observed outcome and follow-up interval
 - [ ] Other:
 
 ## Effect pattern
@@ -89,7 +89,7 @@ MCAS research. Aggregated across many anonymous contributors, the
 patterns this template captures (e.g. *"buccal first-gen H1 works in
 ~10 min for skin + respiratory reactions"* or *"luteolin + quercetin
 combo blunts chemical-trigger flares within an hour"*) inform our
-trigger-mechanism map, our rescue / maintenance / remission rankings,
+trigger-mechanism map, our rescue, maintenance and disease modification candidate rankings,
 and our experiment prioritization. Every submission goes through the
 public-by-default review process — no embargoes, no patent capture.
 

@@ -1,5 +1,7 @@
 # For researchers
 
+For institutional review, start with the [KEAP1 ablation](../experiments/EXP-026-keap1-ablation.md), [predictor generalization audit](../experiments/EXP-027-generalization.md) and [clinical outcome definitions](../docs/glossary.md#outcomes-and-evidence). Sulforaphane ranked sixth after ablation. Publication-holdout ROC AUC was 0.653.
+
 Quick orientation for cheminformaticians, immunologists, mast-cell
 biologists, and ML / AI folks who want to scrutinize, fork, or extend this
 work.
@@ -16,7 +18,7 @@ latest commit; each carries its own pre-registration-style report:
 | [EXP-002](../experiments/EXP-002-ligand-based-target-screening.md) | Tanimoto (Morgan r=2, 2048 bits) vs curated reference ligands per target | 157 compounds × 8 MCAS targets |
 | [EXP-003](../experiments/EXP-003-covalent-warhead-scoring.md) | 13 cysteine-reactive SMARTS + KEAP1 pharmacophore filter | 79 compounds carry warhead + pass filter |
 | [EXP-004](../experiments/EXP-004-admet-qsar.md) | RandomForest on Morgan FP, trained on PyTDC hERG / AMES / BBB | Valid AUC 0.89–0.91 |
-| [EXP-005](../experiments/EXP-005-multi-objective-ranking.md) | Composite (evidence + target + warhead + safety + drug-likeness) | Ranked rescue / maintenance / remission CSVs |
+| [EXP-005](../experiments/EXP-005-multi-objective-ranking.md) | Composite (evidence + target + warhead + safety + drug-likeness) | Ranked rescue / maintenance / disease modification candidate CSVs |
 
 Every result CSV is in [`outputs/`](../outputs/) and rebuilds from a single
 seeds file + 5 scripts.

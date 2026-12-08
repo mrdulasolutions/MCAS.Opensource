@@ -1,12 +1,12 @@
 # OpenMCAS
 
-**Open, reproducible hypothesis generation for MCAS / MCAD compounds — ranked transparently for rescue, maintenance, and remission.**
+**Open, reproducible hypothesis generation for MCAS / MCAD compounds — ranked transparently for rescue, maintenance, and disease modification research.**
 
 [![License: MIT](docs/badges/license.svg)](LICENSE)
 [![Validate SMILES](https://github.com/mrdulasolutions/MCAS.Opensource/actions/workflows/validate.yml/badge.svg)](https://github.com/mrdulasolutions/MCAS.Opensource/actions/workflows/validate.yml)
 [![Sync HF Space](https://github.com/mrdulasolutions/MCAS.Opensource/actions/workflows/sync-hf-space.yml/badge.svg)](https://github.com/mrdulasolutions/MCAS.Opensource/actions/workflows/sync-hf-space.yml)
 [![Experiments](docs/badges/experiments.svg)](experiments/)
-[![Mast-cell predictor AUC](docs/badges/mast-cell-predictor.svg)](experiments/EXP-016-mast-cell-predictor.md)
+[![Publication-holdout ROC AUC](docs/badges/mast-cell-predictor.svg)](experiments/EXP-027-generalization.md)
 [![ChEMBL records](docs/badges/chembl-records.svg)](experiments/EXP-011-chembl-bioassay-predictor.md)
 [![Compounds](docs/badges/compounds.svg)](data/compounds/MCAS_Compound_Library_v1.csv)
 [![Generated analogs](docs/badges/generated-analogs.svg)](outputs/reinvent_generated.csv)
@@ -30,15 +30,15 @@ A laptop-runnable, MIT-licensed pipeline that takes pharma drugs, herbs,
 supplements, and AI-generated novel analogs, scores them against MCAS-relevant
 targets (KEAP1 / MRGPRX2 / KIT / FcεRI / HRH1–4 / CYSLTR1 / BTK / GLP1R),
 filters by covalent-warhead chemistry + predicted ADMET safety, and produces
-a transparent **composite ranking** across rescue / maintenance / remission
+a transparent **composite ranking** across rescue / maintenance / disease modification candidate
 categories.
 
-The ranking has been audited in four independent ways:
+The ranking has been audited in four ways:
 
 1. **It finds what it should (coarse).** **52** held-out clinical mast-cell drugs blind-scored (EXP-024 expansion) → **84.6% recovery@20**, **25% recovery@10**, **7.7% recovery@5**. Self-similarity de-bias improved strict recovery@10 vs the pre-debias ~9.5% on the old 21-set. Read the full curve ([EXP-024](experiments/EXP-024-expanded-benchmarks-self-debias.md)).
 2. **It rejects what it shouldn't.** **117** unrelated drugs → **100% precision@10** — none enter any category top-10 ([EXP-024](experiments/EXP-024-expanded-benchmarks-self-debias.md)).
-3. **It doesn't depend on weight-cherry-picking.** ±50% single-weight sweeps + 200-sample LHS → **min Spearman ρ ≈ 0.93–0.95** vs. baseline; SFN-class holds remission #1 under joint perturbation ([EXP-008](experiments/EXP-008-sensitivity-analysis.md), [EXP-022](experiments/EXP-022-sensitivity-lhs-rerun.md)).
-4. **Physics agrees with the chemistry.** Kelch Vina ([EXP-009](experiments/EXP-009-keap1-vina-docking.md)) + **BTB Cys-151 encounter docking** fused with covalent adduct energy ([EXP-023](experiments/EXP-023-keap1-btb-c151-docking.md)).
+3. **Rank sensitivity.** Removing the KEAP1 and sulforaphane terms changes the leader from sulforaphane to midostaurin in the same 169-candidate pool. Sulforaphane moves to sixth. [Ablation experiment](experiments/EXP-026-keap1-ablation.md)
+4. **Predictor generalization.** Mean ROC AUC falls from 0.916 with random folds to 0.890 with scaffold folds and 0.653 with publication folds. On a separate ten-flavonoid human mast-cell panel the model ranked both actives below all eight inactives. [Validation and domain audit](experiments/EXP-027-generalization.md)
 
 CI enforces floor gates via [`scripts/check_audit_gates.py`](scripts/check_audit_gates.py).
 
@@ -75,7 +75,7 @@ plausibility as MCAS / MCAD candidates across three categories:
 
 - **Rescue** — acute mediator blockade.
 - **Maintenance** — daily stabilization.
-- **Remission** — upstream / root-cause reversal.
+- **Disease Modification Candidates** — compounds prioritized for studies of upstream pathways. Clinical disease modification and sustained remission require longitudinal patient evidence. [Outcome definitions](docs/glossary.md#outcomes-and-evidence)
 
 Every prediction is published openly so any researcher can audit,
 falsify, or extend it. No paywalls, no IP capture, no pharma gatekeeping.
@@ -108,7 +108,7 @@ falsify, or extend it. No paywalls, no IP capture, no pharma gatekeeping.
 
 [Full ranking →](hypotheses/maintenance.md#top-ai-ranked-candidates)
 
-### 🟢 Remission top 5
+### 🟢 Disease Modification Candidates — top 5 under the original weights
 | # | Compound | Class | Composite |
 |---|---|---|---|
 | 1 | **Sulforaphane** | Natural ITC / KEAP1 covalent / Nrf2 | **0.725** |
@@ -157,17 +157,17 @@ Each script is documented as a [standardized experiment report](experiments/):
 | [EXP-007](experiments/EXP-007-negative-control-benchmark.md) | Negative-control benchmark | 20 unrelated drugs — **100% precision@10**, all correctly rejected |
 | [EXP-008](experiments/EXP-008-sensitivity-analysis.md) | Sensitivity analysis | ±50% per-weight sweep — **min Spearman ρ = 0.93**, SFN #1 stable in 100% of perturbations |
 | [EXP-009](experiments/EXP-009-keap1-vina-docking.md) | KEAP1 Vina docking + data-bug fix | Real AutoDock Vina docking on 4L7B; **every top-15 by ligand efficiency carries the ITC warhead**. Disclosed + fixed three wrong PubChem CIDs |
-| [EXP-010](experiments/EXP-010-joint-perturbation-lhs.md) | Joint-perturbation Latin-hypercube weight sweep | 200-sample LHS — **Erucin holds remission #1 in 91.5% of samples**; ITC top-5 in remission top-10 in ≥99% of samples |
+| [EXP-010](experiments/EXP-010-joint-perturbation-lhs.md) | Joint-perturbation Latin-hypercube weight sweep | 200-sample LHS — **Erucin leads the original disease modification ranking in 91.5% of samples**; ITC top-5 in its top-10 in ≥99% of samples |
 | [EXP-011](experiments/EXP-011-chembl-bioassay-predictor.md) | ChEMBL bioassay pull + per-target activity predictors | **67,372 records across 11 MCAS targets**, CV R² 0.52–0.80 (median 0.69); integrated as +0.10 ChEMBL-validated potency bonus |
-| [EXP-015](experiments/EXP-015-audit-retread.md) | Audit retread on post-ChEMBL composite | 3 of 4 audits held or tightened (precision@10 = 100%, min ρ tightened 0.933→0.946); remission recovery regression diagnosed as benchmark-label issue, not composite failure |
-| [EXP-016](experiments/EXP-016-mast-cell-predictor.md) | Mast-cell-specific bioassay predictor (β-hex / LAD2 / HMC-1 / histamine release) | **CV AUC 0.916 ± 0.019** — strongest single model in the repo. Luteolin 0.728, Midostaurin 0.840. +0.05 universal bonus across all categories |
+| [EXP-015](experiments/EXP-015-audit-retread.md) | Audit retread on post-ChEMBL composite | 3 of 4 audits held or tightened (precision@10 = 100%, min ρ tightened 0.933→0.946); disease modification candidate recovery regression diagnosed as benchmark-label issue, not composite failure |
+| [EXP-016](experiments/EXP-016-mast-cell-predictor.md) | Mast-cell-specific bioassay predictor (β-hex / LAD2 / HMC-1 / histamine release) | **Random-fold ROC AUC 0.916 ± 0.019**. See EXP-027 for grouped and external tests. Luteolin 0.728, Midostaurin 0.840. +0.05 universal bonus across all categories |
 | [EXP-012](experiments/EXP-012-covalent-c151-adduct.md) | Covalent KEAP1-C151 dithiocarbamate adduct proxy | MMFF94 reaction-energy proxy for the actual SFN mechanism; every ITC produces favorable adduct (ΔE −32 to −76 kcal/mol) |
 | [EXP-013](experiments/EXP-013-rl-generation.md) | Iterative REINVENT-style generation | 4-iter generate-and-select; **265 candidates**; drug-like aromatic sulfonyl-ITCs emerge in iter 3 (QED 0.59-0.60) |
 | [EXP-017](experiments/EXP-017-enamine-availability-check.md) | Procurement check for top generated SFN-class analogs | **20 / 25 (80%)** novel analogs pass the Enamine REAL Space envelope; vendor lookup URLs published. Wet-lab bridge ready. |
 | [EXP-019](experiments/EXP-019-cannabinoids-and-terpenes.md) | Cannabinoid + terpene library expansion + CB2 (CNR2) target | 24 new compounds (CBD / CBG / Δ9-THC / PEA / β-caryophyllene / α-bisabolol / linalool / limonene / eucalyptol / ...); **PEA #9 in maintenance**; all audits hold |
 | [EXP-020](experiments/EXP-020-flavonoids-polyphenols-cannabinoid-acids.md) | Flavonoid + Nrf2 polyphenol + cannabinoid-acid expansion | 29 new compounds (16 mast-cell flavonoids + 8 Nrf2 polyphenols/triterpenes + 5 cannabinoid acids). **CBDA #24 maintenance**, Xanthohumol #28 (Michael warhead), Fisetin #38. Audits hold; surfaced piceatannol-SYK + carnosic-acid-quinone target/warhead gaps |
 | [EXP-021](experiments/EXP-021-new-compounds-syk-cox2-catechol.md) | SYK + COX-2 weighted + catechol covalent warhead + 9 new compounds (methylene blue, NAD+/NMN/NR, ivermectin, testosterone) | **Piceatannol #47 → #12** (SYK); **Luteolin #5 → #2** (catechol); **Baicalein into top-5**; **Carnosic acid #86 → #53** (catechol). recovery@10 *improved* 4.8% → 9.5% with audits intact. The three EXP-020 §10 gaps closed. |
-| [EXP-022](experiments/EXP-022-sensitivity-lhs-rerun.md) | Joint-perturbation LHS over EXP-021 composite | 200 samples × 6 macro-weights. **Curcumin maintenance #1 in 100%** of samples (PTGS2 lift makes it immovable). **Combined SFN class (Erucin + Sulforaphane) remission #1 in 100%** (60/40 split — chemically interchangeable). Piceatannol new in top-10 in 47% of samples. Negative controls still rejected from every top-10. |
+| [EXP-022](experiments/EXP-022-sensitivity-lhs-rerun.md) | Joint-perturbation LHS over EXP-021 composite | 200 samples × 6 macro-weights. **Curcumin maintenance #1 in 100%** of samples (PTGS2 lift makes it immovable). **Combined SFN class (Erucin + Sulforaphane) lead the original disease modification ranking in 100%** (60/40 split — chemically interchangeable). Piceatannol new in top-10 in 47% of samples. Negative controls still rejected from every top-10. |
 
 ---
 
@@ -212,7 +212,7 @@ data/                   Curated compound library, injury mechanisms, triggers, t
 scripts/                The 7-script pipeline (build → generate → score → rank)
 notebooks/              Same pipeline in Jupyter form (01–05)
 experiments/            Standardized experiment reports (EXP-001 … EXP-005)
-hypotheses/             Rescue / maintenance / remission / injury / trigger hypothesis docs
+hypotheses/             Rescue / maintenance / disease modification candidates / injury / trigger hypothesis docs
 outputs/                Pipeline outputs (rankings, predictions, generated analogs)
 docs/                   Methods, disclaimers, wet-lab protocols, contributing, FAQ, glossary
 .claude/skills/         Claude Code skill plugin for guided contribution
@@ -286,7 +286,7 @@ and [`/a2a.json`](a2a.json) at root).
 - **QSAR is RandomForest on Morgan FPs.** Strong baseline (validation AUC 0.89–0.91 on PyTDC) but graph nets can still improve. PR welcome.
 - **No metabolism / interaction modeling.** CYP / GST / UGT effects (a real sulforaphane liability) remain open.
 - **Reference-set self-similarity.** Anchors score ~1.0 against themselves; this **caps recovery@5/@10** ([EXP-006](experiments/EXP-006-known-actives-recovery.md)). Coarse recovery@20 is the headline success metric.
-- **21-compound recovery set is small**; remission expected-set size is especially thin. Expansion is on the [roadmap](ROADMAP.md).
+- **21-compound recovery set is small**; disease modification expected-set size is especially thin. Expansion is on the [roadmap](ROADMAP.md).
 - **Generated tops can be near-duplicates of SFN/Erucin/Iberin.** Check `tanimoto_to_SFN` before treating `GEN_*` as novel scaffolds.
 - **No human validation.** Every headline result is a *hypothesis*. Wet-lab is how this becomes evidence — see [audiences/for-academia.md](audiences/for-academia.md).
 
