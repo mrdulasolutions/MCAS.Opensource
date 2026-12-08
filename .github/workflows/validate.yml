@@ -41,7 +41,7 @@ jobs:
   validate-smiles:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # push / pull_request / workflow_dispatch: github.ref (PR merge ref
           # or branch). workflow_run: branch tip, which includes the refresh
@@ -83,7 +83,7 @@ jobs:
   audit-gates:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: "${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref }}"
 
