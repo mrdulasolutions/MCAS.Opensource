@@ -26,7 +26,11 @@ tags:
 
 > ⚠️ **Not medical advice.** Research / hypothesis-generation only. Not a substitute for clinical care. Do not self-treat. Full disclaimer: [docs/disclaimers.md](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/docs/disclaimers.md).
 
-This Space is a read-only browser for the [**OpenMCAS** open hypothesis engine](https://github.com/mrdulasolutions/MCAS.Opensource) — an MIT-licensed pipeline that ranks compounds (pharma + herbs + supplements + AI-generated analogs) for MCAS / MCAD **rescue**, **maintenance**, and **Disease Modification Candidates** research categories.
+[Standalone research platform](https://openmcas.org) · [Compare compounds](https://openmcas.org/#compounds) · [Patient guide](https://openmcas.org/#patients)
+
+The composite score ranks research hypotheses. It is not a probability of effectiveness.
+
+This Space is a read-only browser for the [**OpenMCAS** open hypothesis engine](https://github.com/mrdulasolutions/MCAS.Opensource) — an MIT-licensed pipeline that ranks compounds (pharma + herbs + supplements + AI-generated analogs) for MCAS / MCAD **rescue**, **maintenance**, and **Disease Modification Hypotheses** research categories.
 
 ## MRGPRX2 and peptides
 
@@ -47,7 +51,7 @@ Open the **MRGPRX2 & peptides** tab for the PSB-172656, QWF and lomitapide score
 - Library anchors: **118**
 - Known-actives set: **52** → recovery@20 **84.6%** · @10 **25%** · @5 **7.7%** (EXP-024)
 - Negative controls: **117** → precision@10 **100%**
-- In the Disease Modification Candidates ranking, removing KEAP1 and seed-dependent terms moved sulforaphane from first to sixth. [Ablation](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-026-keap1-ablation.md)
+- In the Disease Modification Hypotheses ranking, removing KEAP1 and seed-dependent terms moved sulforaphane from first to sixth. [Ablation](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-026-keap1-ablation.md)
 - Mean mast-cell ROC AUC was 0.916 on random folds and 0.653 on publication holdouts. The ten-compound external panel failed. [Validation](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-027-generalization.md)
 - Also: BTB Cys-151 docking (EXP-023), novelty/Enamine tags (EXP-025)
 

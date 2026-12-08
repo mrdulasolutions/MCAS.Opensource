@@ -1,6 +1,12 @@
 # OpenMCAS
 
-**Open, reproducible hypothesis generation for MCAS / MCAD compounds — ranked transparently for rescue, maintenance, and disease modification research.**
+**Open science. Transparent discovery. Better answers for mast cell disease.**
+
+An independent, open-source computational research platform dedicated to understanding mast cell disorders and discovering potential therapeutic pathways.
+
+[Explore OpenMCAS](https://openmcas.org) · [Patient guide](https://openmcas.org/#patients) · [Hugging Face demo](https://huggingface.co/spaces/MRDula/openmcas-browser)
+
+The composite score ranks research hypotheses. It is not a probability of effectiveness. The Evidence Explorer identifies the study setting and measured outcome for each indexed finding.
 
 [![License: MIT](docs/badges/license.svg)](LICENSE)
 [![Validate SMILES](https://github.com/mrdulasolutions/MCAS.Opensource/actions/workflows/validate.yml/badge.svg)](https://github.com/mrdulasolutions/MCAS.Opensource/actions/workflows/validate.yml)
@@ -29,9 +35,8 @@
 A laptop-runnable, MIT-licensed pipeline that takes pharma drugs, herbs,
 supplements, and AI-generated novel analogs, scores them against MCAS-relevant
 targets (KEAP1 / MRGPRX2 / KIT / FcεRI / HRH1–4 / CYSLTR1 / BTK / GLP1R),
-filters by covalent-warhead chemistry + predicted ADMET safety, and produces
-a transparent **composite ranking** across rescue / maintenance / disease modification candidate
-categories.
+combines covalent-warhead chemistry with predicted toxicity endpoints, and produces
+a transparent **composite ranking** across rescue, maintenance and disease modification hypotheses.
 
 The ranking has been audited in four ways:
 
@@ -75,7 +80,7 @@ plausibility as MCAS / MCAD candidates across three categories:
 
 - **Rescue** — acute mediator blockade.
 - **Maintenance** — daily stabilization.
-- **Disease Modification Candidates** — compounds prioritized for studies of upstream pathways. Clinical disease modification and sustained remission require longitudinal patient evidence. [Outcome definitions](docs/glossary.md#outcomes-and-evidence)
+- **Disease Modification Hypotheses** — compounds prioritized for studies of upstream pathways. Clinical disease modification and sustained remission require longitudinal patient evidence. [Outcome definitions](docs/glossary.md#outcomes-and-evidence)
 
 Every prediction is published openly so any researcher can audit,
 falsify, or extend it. No paywalls, no IP capture, no pharma gatekeeping.
@@ -108,7 +113,7 @@ falsify, or extend it. No paywalls, no IP capture, no pharma gatekeeping.
 
 [Full ranking →](hypotheses/maintenance.md#top-ai-ranked-candidates)
 
-### 🟢 Disease Modification Candidates — top 5 under the original weights
+### 🟢 Disease Modification Hypotheses — top 5 under the original weights
 | # | Compound | Class | Composite |
 |---|---|---|---|
 | 1 | **Sulforaphane** | Natural ITC / KEAP1 covalent / Nrf2 | **0.725** |
@@ -212,7 +217,7 @@ data/                   Curated compound library, injury mechanisms, triggers, t
 scripts/                The 7-script pipeline (build → generate → score → rank)
 notebooks/              Same pipeline in Jupyter form (01–05)
 experiments/            Standardized experiment reports (EXP-001 … EXP-005)
-hypotheses/             Rescue / maintenance / disease modification candidates / injury / trigger hypothesis docs
+hypotheses/             Rescue / maintenance / disease modification hypotheses / injury / trigger hypothesis docs
 outputs/                Pipeline outputs (rankings, predictions, generated analogs)
 docs/                   Methods, disclaimers, wet-lab protocols, contributing, FAQ, glossary
 .claude/skills/         Claude Code skill plugin for guided contribution

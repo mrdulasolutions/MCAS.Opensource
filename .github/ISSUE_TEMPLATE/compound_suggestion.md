@@ -16,7 +16,7 @@ labels: compound-suggestion
 
 - [ ] Rescue (acute mediator blockade)
 - [ ] Maintenance (daily stabilization)
-- [ ] Disease Modification Candidates (upstream research hypothesis)
+- [ ] Disease Modification Hypotheses (upstream research hypothesis)
 
 ## Mechanism (best understanding)
 

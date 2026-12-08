@@ -7,7 +7,7 @@ MCAS / MCAD. Hypotheses only — no medical claims, no products, no patents.
 
 A reproducible AI + cheminformatics pipeline that ranks compounds
 (pharma drugs, herbs, supplements, novel analogs) by their plausibility
-as MCAS / MCAD rescue, maintenance, or disease modification candidates.
+as MCAS / MCAD rescue, maintenance, or disease modification hypotheses.
 
 The original ranking rewarded KEAP1-compatible chemistry and placed sulforaphane first. Removing those terms moved it to sixth and midostaurin to first in the same pool. Neither ranking measured patient outcomes. [Ablation experiment](../experiments/EXP-026-keap1-ablation.md)
 

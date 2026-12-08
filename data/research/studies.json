@@ -1,0 +1,122 @@
+[
+  {
+    "compound": "Cetirizine",
+    "mechanism": "H1",
+    "type": "Human clinical",
+    "design": "Randomized controlled trial",
+    "finding": "People with chronic idiopathic urticaria reported fewer episodes and less itching. The endpoint was symptom control in urticaria.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8893110/"
+  },
+  {
+    "compound": "PSB-172656",
+    "mechanism": "MRGPRX2",
+    "type": "In vitro",
+    "design": "Primary human mast cells",
+    "finding": "Reduced MRGPRX2-triggered degranulation in donor-derived skin mast cells.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010006/"
+  },
+  {
+    "compound": "PSB-172656",
+    "mechanism": "MRGPRB2",
+    "type": "Animal",
+    "design": "Mouse models",
+    "finding": "The same paper reports effects on allergic responses in mice. The murine receptor differs from human MRGPRX2.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12010006/"
+  },
+  {
+    "compound": "QWF",
+    "mechanism": "MRGPRX2",
+    "type": "In vitro",
+    "design": "Cell-based functional study",
+    "finding": "This modified peptide inhibited receptor-mediated responses in cellular assays. Antagonism depends on the stimulus and model.",
+    "url": "https://insight.jci.org/articles/view/89362"
+  },
+  {
+    "compound": "EVO756",
+    "mechanism": "MRGPRX2",
+    "type": "In vitro",
+    "design": "Sponsor poster",
+    "finding": "The sponsor reports inhibition in LAD2 and primary human skin mast cells. The exact structure remains unresolved in this screen.",
+    "url": "https://www.evommune.com/wp-content/uploads/2023/12/EVO756_poster_PR.pdf"
+  },
+  {
+    "compound": "Compound A",
+    "mechanism": "MRGPRX2",
+    "type": "In vitro",
+    "design": "LAD2 cell study",
+    "finding": "Increasing substance P partly overcame the inhibition seen with Compound A.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527646/"
+  },
+  {
+    "compound": "Compound B",
+    "mechanism": "MRGPRX2",
+    "type": "In vitro",
+    "design": "Primary human mast cells",
+    "finding": "Inhibition of substance P–evoked degranulation was observed in freshly isolated skin mast cells.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11527646/"
+  },
+  {
+    "compound": "C9",
+    "mechanism": "MRGPRX2",
+    "type": "In vitro",
+    "design": "Cell line and donor-derived cells",
+    "finding": "Inverse agonism and inhibition were studied in LAD2 and skin mast cells.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9582160/"
+  },
+  {
+    "compound": "EP262",
+    "mechanism": "MRGPRX2",
+    "type": "In vitro",
+    "design": "Receptor pharmacology",
+    "finding": "The study evaluated inverse agonism and antagonism across activating ligands.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38971540/"
+  },
+  {
+    "compound": "EP9907",
+    "mechanism": "MRGPRX2",
+    "type": "In vitro",
+    "design": "Receptor pharmacology",
+    "finding": "The study evaluated inverse agonism and antagonism across activating ligands.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38971540/"
+  },
+  {
+    "compound": "GE1111",
+    "mechanism": "MRGPRX2",
+    "type": "In vitro",
+    "design": "Human mast-cell line",
+    "finding": "The study observed inhibition of compound 48/80–evoked LAD2 responses.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36581009/"
+  },
+  {
+    "compound": "GE1111",
+    "mechanism": "MRGPRB2",
+    "type": "Animal",
+    "design": "Mouse models",
+    "finding": "The same publication evaluated mast-cell responses in mouse models.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36581009/"
+  },
+  {
+    "compound": "Lomitapide",
+    "mechanism": "Degranulation",
+    "type": "In vitro",
+    "design": "LUVA cell study",
+    "finding": "The experiment used a different stimulus. Direct MRGPRX2 antagonism remains unresolved.",
+    "url": "https://doi.org/10.1002/eji.70152"
+  },
+  {
+    "compound": "Sulforaphane",
+    "mechanism": "KEAP1",
+    "type": "Computational",
+    "design": "OpenMCAS sensitivity analysis",
+    "finding": "Removing KEAP1 and seed-related terms moved sulforaphane from first to sixth in the same pool.",
+    "url": "https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-026-keap1-ablation.md"
+  },
+  {
+    "compound": "Cetirizine",
+    "mechanism": "Clinical safety",
+    "type": "Human clinical",
+    "design": "Product labeling",
+    "finding": "The cetirizine chewable tablet label warns that drowsiness can occur. See the label for the complete warnings.",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dc613bd5-70fd-1d9b-e053-2995a90a41cd"
+  }
+]

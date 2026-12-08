@@ -108,3 +108,17 @@ page. Don't remove it. If you deploy a fork, please keep:
 - the disclaimer banner,
 - the link to [docs/disclaimers.md](disclaimers.md),
 - the provider attribution to MR Dula Medical.
+
+## Standalone research platform
+
+The Cloudflare Worker serves static assets at [openmcas.org](https://openmcas.org).
+From the repo root, run `python3 scripts/build_research_site.py`. Preview the generated
+bundle with `python3 -m http.server --directory site/dist`. After checking the
+updated data and interface, deploy with `wrangler deploy --config site/wrangler.jsonc`
+from an account authorized for the Worker and domain. Repeat the build and deploy
+after changes to the site, evidence index or prediction tables.
+
+The build joins the compound library, archived scores, applicability audit and
+literature panel by compound name, checking available structure strings for the
+domain join. The evidence index records the study setting, design, finding and
+source. Historical evidence weights remain available in the raw predictions.

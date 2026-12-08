@@ -15,7 +15,7 @@
 5. Rerun the build: `python scripts/build_compound_library.py`.
 6. Validate: `python scripts/validate_smiles.py`.
 
-The public label **Disease Modification Candidates** uses the historical `remission` key in CSVs, scripts and filenames for compatibility. Clinical endpoints are defined in the [glossary](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/docs/glossary.md#outcomes-and-evidence).
+The public label **Disease Modification Hypotheses** uses the historical `remission` key in CSVs, scripts and filenames for compatibility. Clinical endpoints are defined in the [glossary](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/docs/glossary.md#outcomes-and-evidence).
 
 ## Schema
 

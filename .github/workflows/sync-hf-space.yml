@@ -17,6 +17,7 @@ on:
     branches: [main]
     paths:
       - 'app.py'
+      - 'research_catalog.py'
       - 'requirements-app.txt'
       - 'huggingface-space/SPACE_README.md'
       - 'scripts/sync_hf_space.py'

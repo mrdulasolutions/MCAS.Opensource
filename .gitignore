@@ -97,3 +97,7 @@ data/utils/
 *.h5
 *.safetensors
 priors/
+
+# Generated Cloudflare site and local Wrangler state
+/site/dist/
+.wrangler/

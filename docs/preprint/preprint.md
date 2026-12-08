@@ -49,7 +49,7 @@ per-target ChEMBL bioactivity predictors (67,372 records, median CV
 R² 0.69), and a mixed-assay activity RandomForest (1101
 compounds, **random-fold ROC AUC 0.916**; publication folds averaged 0.653); (4) combines into a transparent
 multi-objective composite per category (rescue / maintenance /
-Disease Modification Candidates); and (5) audits the composite for credibility via a
+Disease Modification Hypotheses); and (5) audits the composite for credibility via a
 known-actives recovery benchmark, a negative-control benchmark,
 single-weight sensitivity analysis, and 200-sample Latin-hypercube
 joint perturbation. The post-audit pipeline achieves **95.2%
@@ -116,7 +116,7 @@ hypothesis can be falsified by a wet-lab partner.
   stabilizers, JAK / BTK agents, flavonoids / polyphenols,
   cannabinoids / terpenes / endocannabinoid-likes, NAD+ pathway
   adjuncts, and related stabilizers.
-- **Disease Modification Candidates** (n ≈ 22): SFN-class isothiocyanates (Sulforaphane,
+- **Disease Modification Hypotheses** (n ≈ 22): SFN-class isothiocyanates (Sulforaphane,
   Iberin, Erucin, Sulforaphene, Allyl-ITC, Benzyl-ITC, PEITC,
   Glucoraphanin), KIT TKIs (masitinib, midostaurin, avapritinib,
   imatinib), GLP-1 agonists, rosemary catechol Nrf2 activators,
@@ -216,7 +216,7 @@ Category-specific target weights:
 
 - Rescue: HRH1 0.45, HRH2 0.20, CYSLTR1 0.20, MRGPRX2 0.15
 - Maintenance: CYSLTR1 0.25, HRH1 0.20, BTK 0.20, MRGPRX2 0.20, KEAP1 0.15
-- Disease Modification Candidates: MRGPRX2 0.30, KIT 0.30, KEAP1 0.30, GLP1R 0.10
+- Disease Modification Hypotheses: MRGPRX2 0.30, KIT 0.30, KEAP1 0.30, GLP1R 0.10
 
 ### 2.11 Credibility audits
 
@@ -255,7 +255,7 @@ Category-specific target weights:
 
 ### 3.2 Top-5 per category (after full audit)
 
-| Rank | Rescue | Maintenance | Disease Modification Candidates |
+| Rank | Rescue | Maintenance | Disease Modification Hypotheses |
 |------|--------|-------------|-----------|
 | 1 | Cetirizine (0.612) | Curcumin (0.690) | **Erucin (0.737)** |
 | 2 | Fexofenadine (0.611) | Rosmarinic acid (0.609) | **Sulforaphane (0.734)** |

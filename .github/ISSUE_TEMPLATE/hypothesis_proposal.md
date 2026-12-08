@@ -15,7 +15,7 @@ inhibition."
 
 - [ ] Rescue
 - [ ] Maintenance
-- [ ] Disease Modification Candidates
+- [ ] Disease Modification Hypotheses
 - [ ] Injury mechanism
 - [ ] Trigger
 - [ ] Cross-cutting

@@ -12,7 +12,9 @@ from __future__ import annotations
 import re
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
+
+from research_catalog import CATEGORIES, IDENTITY_HOLD, SCORE_NOTE, evidence_types, falsification, study_records
 
 import pandas as pd
 import streamlit as st
@@ -263,6 +265,7 @@ def load_mast_cell() -> pd.DataFrame:
     if not MAST_CELL_CSV.exists():
         return pd.DataFrame()
     predictions = pd.read_csv(MAST_CELL_CSV)
+    predictions = predictions[~predictions["name"].isin(IDENTITY_HOLD)]
     domain = pd.read_csv(OUT_DIR / "exp_027" / "applicability.csv")
     return predictions.merge(domain, how="left", on=["name", "smiles"], validate="many_to_one")
 
@@ -306,8 +309,11 @@ def load_ranked_all() -> pd.DataFrame:
 # -----------------------------
 # Explanation helpers (no RDKit)
 # -----------------------------
+STUDIES = study_records()
+
+
 def category_label(key: str) -> str:
-    return "Disease Modification Candidates" if key == "remission" else str(key).title()
+    return CATEGORIES.get(key, str(key).title())
 
 
 CATEGORY_FOCUS = {
@@ -348,13 +354,13 @@ def card_why_line(row: pd.Series, category: str | None = None) -> str:
     if scored:
         t, v, ref = scored[0]
         if ref:
-            return f"Top signal: {t} similarity {v:.2f} (nearest: {ref})"
-        return f"Top signal: {t} similarity {v:.2f}"
+            return f"Structure: {t} ligand similarity {v:.2f} (nearest: {ref})"
+        return f"Structure: {t} ligand similarity {v:.2f}"
     if bool(row.get("has_warhead")) is True or str(row.get("has_warhead")).lower() == "true":
         wh = str(row.get("warheads") or "warhead").strip()
         return f"Warhead chemistry: {wh}"
     evidence = str(row.get("evidence_level") or "").strip() or "unspecified"
-    return f"Evidence level: {evidence}"
+    return f"Historical ranking weight: {evidence}"
 
 
 def explain_rank(row: pd.Series, category: str | None = None) -> list[str]:
@@ -364,8 +370,7 @@ def explain_rank(row: pd.Series, category: str | None = None) -> list[str]:
     evidence = str(row.get("evidence_level") or "").strip() or "unspecified"
     source = str(row.get("source") or "")
     reasons.append(
-        f"Evidence weight: {evidence}"
-        + (" (library / clinical anchor)" if source == "library" else " (AI-generated — not clinical evidence)")
+        f"Historical ranking weight: {evidence}. Indexed settings: " + evidence_types(row.get("name"), STUDIES, True)
     )
 
     focus = CATEGORY_FOCUS.get(cat, [])
@@ -382,7 +387,7 @@ def explain_rank(row: pd.Series, category: str | None = None) -> list[str]:
         bits = []
         for t, v, ref in scored[:3]:
             bits.append(f"{t} {v:.2f}" + (f" ~ {ref}" if ref else ""))
-        reasons.append("Strongest target signals: " + "; ".join(bits))
+        reasons.append("Structural similarity to reference ligands (receptor activity requires experimental confirmation): " + "; ".join(bits))
 
     if bool(row.get("has_warhead")) is True or str(row.get("has_warhead")).lower() == "true":
         wh = str(row.get("warheads") or "reactive group").strip() or "reactive group"
@@ -394,12 +399,11 @@ def explain_rank(row: pd.Series, category: str | None = None) -> list[str]:
 
     herg = _safe_float(row.get("hERG_score"))
     ames = _safe_float(row.get("AMES_score"))
-    if herg is not None and ames is not None:
-        safety = 0.5 * (1 - herg) + 0.5 * (1 - ames)
-        label = "favorable" if safety >= 0.55 else ("mixed" if safety >= 0.4 else "cautious")
-        reasons.append(
-            f"Predicted safety ({label}): hERG {herg:.2f}, AMES {ames:.2f} (lower = better)"
-        )
+    if herg is not None:
+        reasons.append(f"Predicted hERG blockade score: {herg:.3f}")
+    if ames is not None:
+        reasons.append(f"Predicted Ames mutagenicity score: {ames:.3f}")
+    reasons.append("Clinical safety requires human exposure and outcome data. These models cover two toxicity endpoints.")
 
     tan = _safe_float(row.get("tanimoto_to_sfn_class"))
     if tan is None:
@@ -440,34 +444,7 @@ def explain_rank(row: pd.Series, category: str | None = None) -> list[str]:
 
 
 def falsify_bullets(row: pd.Series, category: str | None = None) -> list[str]:
-    """What wet-lab / audit result would undermine this ranking."""
-    cat = category or str(row.get("category") or "")
-    name = str(row.get("name") or "this compound")
-    bullets = [
-        f"LAD2 / primary human mast-cell **β-hexosaminidase release** shows no "
-        f"concentration-dependent stabilization by {name} vs vehicle "
-        f"(see `docs/wet-lab-preregistration-v1.md`).",
-    ]
-    if cat == "remission" or bool(row.get("has_warhead")) is True:
-        bullets.append(
-            "KEAP1-C151 / Nrf2 pathway assays (NQO1, HO-1 induction) fail to show "
-            "electrophile-class activity at non-cytotoxic doses."
-        )
-    if cat == "rescue":
-        bullets.append(
-            "H1 / CysLT1 functional antagonism or degranulation blockade is weaker "
-            "than the clinical anchor class at equivalent free concentration."
-        )
-    if str(row.get("source")) == "reinvent_generated":
-        bullets.append(
-            "Synthetic accessibility or Enamine REAL procurement fails, or the "
-            "molecule is a near-duplicate of a known ITC with no differentiated profile."
-        )
-    bullets.append(
-        "Negative-control drugs of the same chemotype rank higher under the same "
-        "composite after an independent reweight — see EXP-007 / EXP-022."
-    )
-    return bullets
+    return falsification(str(row.get("name")), row.get("target"), row.get("mechanism"))
 
 
 def recovery_table(benchmark: pd.DataFrame) -> pd.DataFrame:
@@ -509,13 +486,13 @@ def render_top_cards(df: pd.DataFrame, category: str, n: int = 3) -> None:
     cols = st.columns(min(n, len(df)))
     for col, (_, r) in zip(cols, df.head(n).iterrows()):
         score = _safe_float(r.get("composite_score"), 0.0) or 0.0
-        evidence = str(r.get("evidence_level") or "—")
+        evidence = evidence_types(r.get("name"), STUDIES, True)
         source = str(r.get("source") or "—")
         warhead = bool(r.get("has_warhead")) is True or str(r.get("has_warhead")).lower() == "true"
         name = _html_escape(r.get("name") or "Unknown")
         why = _html_escape(card_why_line(r, category))
         pills = (
-            f'<span class="om-pill">{_html_escape(evidence)} evidence</span>'
+            f'<span class="om-pill">{_html_escape(evidence)}</span>'
             f'<span class="om-pill muted">{_html_escape(source)}</span>'
             + ('<span class="om-pill warn">warhead</span>' if warhead else "")
         )
@@ -557,7 +534,8 @@ st.sidebar.markdown(
     "**Open, MIT-licensed hypothesis-generation engine for MCAS / MCAD.**\n\n"
     "Pharma + herbs + supplements + AI-generated analogs, ranked transparently."
 )
-st.sidebar.caption("Viewer **v0.2.1** — dark-mode cards · why-ranked · audits · falsify-me")
+st.sidebar.markdown("[Research platform](https://openmcas.org) · [Patient guide](https://openmcas.org/#patients)")
+st.sidebar.info(SCORE_NOTE)
 st.sidebar.markdown("---")
 st.sidebar.markdown(
     "**Quick links**\n"
@@ -580,7 +558,7 @@ tabs = st.tabs([
     "🏠 Overview",
     "🔴 Rescue",
     "🟡 Maintenance",
-    "🟢 Disease Modification Candidates",
+    "🟢 Disease Modification Hypotheses",
     "🔬 Mast-cell predictor",
     "🔍 Compound deep-dive",
     "🎯 Targets",
@@ -596,6 +574,8 @@ tabs = st.tabs([
 # -----------------------------
 with tabs[0]:
     st.title("OpenMCAS — Hypothesis Browser")
+    st.info(SCORE_NOTE)
+    st.caption("Archived avapritinib results require a corrected structure and rescoring. See PubChem CID 118023034.")
     st.markdown(
         "**An open, reproducible engine for MCAS / MCAD compound hypotheses.** "
         "Rankings come from a CPU pipeline you can re-run. Every prediction is "
@@ -613,14 +593,14 @@ with tabs[0]:
         ("Anchor compounds", len(library)),
         ("Rescue candidates", len(rescue)),
         ("Maintenance candidates", len(maintenance)),
-        ("Disease Modification Candidates", len(remission)),
+        ("Disease Modification Hypotheses", len(remission)),
     ])
 
     st.markdown("### Top candidates (with a one-line “why”)")
     for label, cat, df in (
         ("🔴 Rescue", "rescue", rescue),
         ("🟡 Maintenance", "maintenance", maintenance),
-        ("🟢 Disease Modification Candidates", "remission", remission),
+        ("🟢 Disease Modification Hypotheses", "remission", remission),
     ):
         st.markdown(f"#### {label}")
         render_top_cards(df, cat, n=3)
@@ -669,7 +649,7 @@ with tabs[0]:
         "- `evidence_level` — published evidence weight (high / medium / low)\n"
         "- weighted **target similarity** — ligand-based screen vs curated references\n"
         "- **warhead** chemistry — covalent reactive-group SMARTS (KEAP1 axis)\n"
-        "- **safety** — low predicted hERG + AMES (RandomForest QSAR)\n"
+        "- **toxicity term** — predicted hERG blockade and Ames mutagenicity (RandomForest QSAR)\n"
         "- optional enrichments — ChEMBL pIC50, mast-cell assay activity score, Vina LE, C151 adduct\n\n"
         "Full formula: [EXP-005](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/experiments/EXP-005-multi-objective-ranking.md). "
         "Methods: [methods.md](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/docs/methods.md)."
@@ -685,6 +665,7 @@ def render_category(tab, category, color, target_cols):
         return
 
     tab.subheader(f"{color} {category_label(category)} ranking — {len(df)} candidates")
+    tab.caption(SCORE_NOTE)
     if category == "remission":
         tab.caption("Upstream pathway hypotheses. The ranking has no longitudinal clinical endpoint. "
                     "Sulforaphane fell from first to sixth when KEAP1 and seed terms were removed. "
@@ -699,11 +680,11 @@ def render_category(tab, category, color, target_cols):
         sources = ["all"] + sorted(df["source"].dropna().unique().tolist()) if "source" in df else ["all"]
         source = col1.selectbox("Source", sources, key=f"src_{category}")
         evidences = ["all", "high", "medium", "low", ""]
-        evidence = col2.selectbox("Evidence level", evidences, key=f"ev_{category}")
+        evidence = col2.selectbox("Historical ranking weight", evidences, key=f"ev_{category}")
         only_warhead = col3.checkbox("Only warhead-positive", value=False, key=f"wh_{category}")
         search = st.text_input("Filter by name / mechanism (substring)", "", key=f"search_{category}")
 
-    filtered = df.copy()
+    filtered = df[~df["name"].isin(IDENTITY_HOLD)].copy()
     if source != "all" and "source" in filtered:
         filtered = filtered[filtered["source"] == source]
     if evidence != "all" and "evidence_level" in filtered:
@@ -740,7 +721,7 @@ def render_category(tab, category, color, target_cols):
     )
     tab.caption(
         f"Showing {min(len(filtered), 100)} of {len(filtered)} matching candidates. "
-        f"Lower hERG / AMES = better predicted safety. Higher BBB = more brain-penetrant."
+        f"Higher hERG and Ames scores indicate stronger predicted endpoint activity. Clinical safety is unassessed."
     )
 
     with tab.expander("Why this ranked + how to falsify", expanded=True):
@@ -753,13 +734,15 @@ def render_category(tab, category, color, target_cols):
             for line in explain_rank(row, category):
                 st.markdown(f"- {line}")
             st.markdown(
-                '<div class="om-falsify"><strong>Falsify me</strong> — results that would undermine this rank:</div>',
+                '<div class="om-falsify"><strong>Mechanism-specific falsification</strong></div>',
                 unsafe_allow_html=True,
             )
             for line in falsify_bullets(row, category):
                 st.markdown(f"- {line}")
-            with st.expander("Raw prediction JSON"):
+            with st.expander("Raw prediction JSON and CSV reports"):
                 st.json(row.dropna().to_dict())
+                st.download_button("Download JSON", row.dropna().to_json(indent=2), "prediction.json", "application/json", key=f"json_{category}")
+                st.download_button("Download CSV", row.to_frame().T.to_csv(index=False), "prediction.csv", "text/csv", key=f"csv_{category}")
 
 
 with tabs[1]:
@@ -867,7 +850,7 @@ with tabs[5]:
         "Pick one compound and see every signal the pipeline computes: composite "
         "score per category, target similarities, ChEMBL predicted pIC50s, mast-cell "
         "predictor score, Vina docking + ligand efficiency (if docked), C151 "
-        "covalent-adduct energy (if ITC-class), QSAR safety, **why it ranked**, and "
+        "covalent-adduct energy (if ITC-class), predicted toxicity endpoints, **why it ranked**, and "
         "**how to falsify it**."
     )
 
@@ -894,6 +877,27 @@ with tabs[5]:
             help="Includes library compounds + AI-generated SFN-class analogs.",
         )
 
+        with st.expander("Compare compounds side by side"):
+            other = st.selectbox("Compare with", [n for n in all_names if n != pick],
+                                 index=0, key="deepdive_compare")
+            comparison = {}
+            for name in (pick, other):
+                matches = ranked_all[ranked_all["name"] == name]
+                scored = not matches.empty and name not in IDENTITY_HOLD
+                r = matches.iloc[0] if scored else pd.Series(dtype=object)
+                context = mc[mc["name"] == name] if not mc.empty else mc
+                outside = context.iloc[0]["outside_domain"] if not context.empty else None
+                comparison[name] = {
+                    "Composite": r.get("composite_score"),
+                    "Predicted hERG blockade": r.get("hERG_score"),
+                    "Predicted Ames mutagenicity": r.get("AMES_score"),
+                    "Mast-cell assay score": r.get("mast_cell_stabilizer_prob"),
+                    "Similarity domain": "Unassessed" if pd.isna(outside) else ("Outside" if outside else "Inside"),
+                    "Indexed evidence settings": evidence_types(name, STUDIES, scored),
+                }
+            st.caption(SCORE_NOTE + " Individual uncertainty intervals have not been calibrated.")
+            st.table(pd.DataFrame(comparison).fillna("Unavailable").astype(str))
+            st.markdown(f"[Study sources and downloadable reports](https://openmcas.org/#compounds?name={quote(pick)}&other={quote(other)})")
         st.markdown("### Identity")
         lib_row = library[library["name"] == pick]
         is_biologic = False
@@ -905,13 +909,17 @@ with tabs[5]:
             i1, i2, i3 = st.columns(3)
             i1.markdown(f"**Category:** `{category_label(lib.get('category', '?'))}`")
             i2.markdown(f"**Subcategory:** `{lib.get('subcategory', '?')}`")
-            i3.markdown(f"**Evidence:** `{lib.get('evidence_level', '?')}`")
+            scored = pick in ranked_all["name"].values and pick not in IDENTITY_HOLD
+            i3.markdown(f"**Indexed settings:** {evidence_types(pick, STUDIES, scored)}")
+            st.markdown(f"[Read indexed studies](https://openmcas.org/#evidence?q={quote(pick)})")
             st.markdown(f"**Mechanism:** {lib.get('mechanism', '—')}")
             st.markdown(f"**Target(s):** `{lib.get('target', '—')}`")
             if is_biologic:
                 st.markdown(
                     f"**Modality:** `biologic` &nbsp;·&nbsp; `flag = {biologic_flag}`"
                 )
+            elif pick in IDENTITY_HOLD:
+                st.warning(IDENTITY_HOLD[pick])
             else:
                 st.markdown(f"**SMILES:** `{lib.get('canonical_smiles') or lib.get('smiles', '—')}`")
                 if pd.notna(lib.get("pubchem_cid")):
@@ -945,7 +953,7 @@ with tabs[5]:
                     columns={"biologic_flag": "flag"}
                 )
                 st.dataframe(show.assign(category=show["category"].map(category_label)), use_container_width=True, hide_index=True)
-        else:
+        elif pick not in IDENTITY_HOLD:
             st.markdown("### Composite ranks (per category)")
             cols = st.columns(3)
             row_for_why = None
@@ -982,16 +990,19 @@ with tabs[5]:
                     p = float(mrow.iloc[0]["mast_cell_stabilizer_prob"])
                     st.markdown("### Mast-cell assay activity score (EXP-016)")
                     st.progress(min(max(p, 0.0), 1.0), text=f"Score {p:.3f}")
+                    st.caption("Individual uncertainty intervals have not been calibrated. The external ten-compound panel ranked both actives last.")
                     domain_flag = mrow.iloc[0]["outside_domain"]
                     if pd.isna(domain_flag):
                         st.caption("Similarity domain has not been assessed for this structure.")
                     elif domain_flag:
                         st.caption("Outside the training similarity domain for other chemical parents.")
+                    else:
+                        st.caption("Inside the training similarity domain. Individual predictive accuracy is unknown.")
 
             if not chembl.empty:
                 crow = chembl[chembl["name"] == pick]
                 if not crow.empty:
-                    st.markdown("### Predicted target binding (ChEMBL, EXP-011)")
+                    st.markdown("### Modeled target activity (ChEMBL, EXP-011)")
                     pIC50_cols = [c for c in chembl.columns if c.startswith("chembl_pIC50_")]
                     pIC50_data = crow.iloc[0][pIC50_cols].to_dict()
                     pIC50_df = pd.DataFrame([
@@ -1000,7 +1011,7 @@ with tabs[5]:
                     ]).sort_values("predicted_pIC50", ascending=False)
                     st.dataframe(pIC50_df, use_container_width=False, hide_index=True, width=400)
                     st.caption(
-                        "pIC50 = −log10(IC50 in M). 7 ≈ 100 nM (good lead). 6 ≈ 1 µM. 5 ≈ 10 µM."
+                        "Legacy columns use pIC50. Training records include other endpoints. These estimates cannot establish binding or direction of activity."
                     )
 
             if not vina.empty:
@@ -1180,7 +1191,7 @@ with tabs[10]:
         "`.well-known/agent-card.json` — see "
         "[AGENT_CARD.md](https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/AGENT_CARD.md).\n\n"
         "**Status:** v0.1.x alpha · viewer **v0.2**. "
-        "The original Disease Modification Candidates ranking rewards KEAP1-compatible chemistry. "
+        "The original Disease Modification Hypotheses ranking rewards KEAP1-compatible chemistry. "
         "Headline in-silico results have passed internal recovery / negative-control / "
         "sensitivity audits but have **not** been validated in human mast cells. "
         "Wet-lab campaigns are on the roadmap."

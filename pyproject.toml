@@ -1,7 +1,7 @@
 [project]
 name = "mcas-opensource"
 version = "0.2.0"
-description = "Open-source hypothesis-generation pipeline for MCAS/MCAD rescue, maintenance, and disease modification candidates."
+description = "Open-source hypothesis-generation pipeline for MCAS/MCAD rescue, maintenance, and disease modification hypotheses."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"

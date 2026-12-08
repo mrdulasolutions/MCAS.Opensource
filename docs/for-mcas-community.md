@@ -41,7 +41,7 @@ The project studies whether any compound could change the underlying disease cou
 
 ## What we have found so far
 
-The original Disease Modification Candidates ranking rewards KEAP1-compatible chemistry. Removing that preference moved sulforaphane from first to sixth. The original list includes the following isothiocyanates. [Ranking audit](../experiments/EXP-026-keap1-ablation.md)
+The original Disease Modification Hypotheses ranking rewards KEAP1-compatible chemistry. Removing that preference moved sulforaphane from first to sixth. The original list includes the following isothiocyanates. [Ranking audit](../experiments/EXP-026-keap1-ablation.md)
 
 - **Sulforaphane** — broccoli sprout compound, formed from
   glucoraphanin by the enzyme myrosinase.

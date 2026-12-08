@@ -1,4 +1,4 @@
-# Disease Modification Candidates
+# Disease Modification Hypotheses
 
 > ⚠️ **Not medical advice.** Research/hypothesis use only. See [docs/disclaimers.md](../docs/disclaimers.md).
 

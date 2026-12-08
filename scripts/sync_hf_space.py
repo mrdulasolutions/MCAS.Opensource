@@ -57,6 +57,9 @@ def stage(stage_dir: Path) -> int:
     _cp(REPO_ROOT / "huggingface-space" / "SPACE_README.md", stage_dir / "README.md")
 
     for sub in (
+        "research_catalog.py",
+        "data/research/studies.json",
+        "data/benchmarks/mast_cell_validation/external_hcmc.csv",
         "data/compounds/MCAS_Compound_Library_v1.csv",
         "data/compounds/README.md",
         "data/compounds/seeds.json",

@@ -17,7 +17,7 @@ could come next. Your input shapes whether it's useful or noise.
 ## What you'll get from spending 10 minutes here
 
 - A current snapshot of what AI + ligand-based screening + QSAR + warhead
-  analysis suggests for **rescue / maintenance / disease modification candidates** of MCAS,
+  analysis suggests for **rescue / maintenance / disease modification hypotheses** of MCAS,
   ranked transparently and reproducibly: [`outputs/ranked_*.csv`](../outputs/).
 - A pre-computed evidence map: every compound is tagged `high` / `medium` /
   `low` evidence with citations in [`data/compounds/seeds.json`](../data/compounds/seeds.json).
@@ -72,7 +72,7 @@ We'll publish results regardless of direction.
 
 - [Rescue — top 10](../hypotheses/rescue.md#top-ai-ranked-candidates)
 - [Maintenance — top 10](../hypotheses/maintenance.md#top-ai-ranked-candidates)
-- [Disease Modification Candidates — top 10](../hypotheses/remission.md#top-ai-ranked-candidates)
+- [Disease Modification Hypotheses — top 10](../hypotheses/remission.md#top-ai-ranked-candidates)
 
 Each row carries the QSAR safety filter outputs (hERG / AMES / BBB) so you
 can read the predicted liability profile before deciding which to engage with.

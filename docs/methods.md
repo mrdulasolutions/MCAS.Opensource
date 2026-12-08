@@ -61,7 +61,7 @@ ranked, AI-evaluated hypothesis, with a clear handoff to wet-lab validation.
    rankings on a laptop. Notebooks 03–04 (REINVENT / DiffDock) remain optional
    GPU enrichment; Vina KEAP1 docking is available via `scripts/dock_keap1.py`.
 5. **Category-aware multi-target scoring.** Rescue weights H1/H2/CysLT1/MRGPRX2;
-   maintenance adds BTK/SYK/PTGS2/CNR2/KEAP1; the original Disease Modification Candidates score emphasizes KEAP1 and KIT.
+   maintenance adds BTK/SYK/PTGS2/CNR2/KEAP1; the original Disease Modification Hypotheses score emphasizes KEAP1 and KIT.
    Composite ranking (`scripts/rank_hypotheses.py`) is category-aware.
 6. **Evidence weighting persists through the pipeline.** A compound with
    strong human clinical evidence keeps that boost even if QSAR or docking is

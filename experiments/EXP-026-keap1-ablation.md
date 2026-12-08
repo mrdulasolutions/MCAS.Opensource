@@ -21,6 +21,8 @@ EXP-005 explicitly expected sulforaphane to outrank omalizumab. EXP-022 perturbe
 | Curated category members only, same ablation | 22 | Midostaurin, masitinib, avapritinib | 6 | 5 |
 | All structure-bearing library entries, same weights for every entry, no curator evidence grade | 110 | Apigenin, kaempferol, luteolin | 64 | 61 |
 
+**Structure correction pending.** The archived input labeled avapritinib differs from [PubChem CID 118023034](https://pubchem.ncbi.nlm.nih.gov/compound/118023034). Its historical rank describes the archived structure. The research explorer withholds this entry’s modeled scores pending a corrected run.
+
 ## Method and reproducibility
 
 The ablation uses the production composite with KEAP1 removed from both the similarity and ChEMBL target averages. Available remaining targets retain their relative weights. It removes the pharmacophore/warhead bonus and penalty, Kelch docking, C151 adduct and BTB terms, and the generated-compound SFN-similarity penalty. General evidence, safety, mast-cell score, and generated-compound QED remain in the same-pool comparison. A second comparison removes every generated compound to address seed selection. The open-library comparison additionally removes the category entrance rule and evidence grade. It changes the research question and its ranks have a different denominator. Ties share rank.

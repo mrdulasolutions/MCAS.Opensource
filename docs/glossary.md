@@ -72,7 +72,7 @@ Plain-language definitions for the terms you'll encounter in this repo.
 |---|---|
 | **Rescue** | Acute mediator blockade — stop a flare in progress. |
 | **Maintenance** | Daily stabilization — raise the threshold so triggers don't tip you over. |
-| **Disease Modification Candidates** | Research category for proposed upstream mechanisms. The historical data key is `remission`. |
+| **Disease Modification Hypotheses** | Research category for proposed upstream mechanisms. The historical data key is `remission`. |
 | **EXP-NNN** | A standardized experiment report. Numbered. See [experiments/](../experiments/). |
 | **Composite score** | Our 5-component ranking signal (evidence + target similarity + warhead + safety + drug-likeness). |
 
