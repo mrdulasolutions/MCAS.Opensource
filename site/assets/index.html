@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#122e37" />
+    <meta name="theme-color" content="#152f38" />
     <meta
       name="description"
       content="Explore compounds, pathways and experimental evidence in open mast cell research."
@@ -17,16 +17,24 @@
     <header>
       <div class="wrap bar">
         <a class="brand" href="#home" aria-label="OpenMCAS home"
-          ><span class="mark" aria-hidden="true">✳</span>Open<span
-            >MCAS</span
-          ></a
+          ><span class="mark" aria-hidden="true"
+            ><i></i><i></i><i></i><i></i></span
+          >Open<strong>MCAS</strong></a
         >
-        <nav aria-label="Main navigation">
-          <a href="#compounds">Compounds</a><a href="#pathways">Pathways</a
-          ><a href="#evidence">Evidence</a><a href="#lab">Laboratory</a
-          ><a href="#registry">Registry</a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary"
+        >
+          Menu
+        </button>
+        <nav id="primary" aria-label="Main navigation">
+          <a href="#home">Overview</a><a href="#compounds">Compounds</a
+          ><a href="#pathways">Pathways</a><a href="#evidence">Evidence</a
+          ><a href="#lab">Laboratory</a><a href="#registry">Registry</a>
         </nav>
-        <a class="patient" href="#patients">Patient guide ↗</a>
+        <a class="patient" href="#patients">Patient guide</a>
       </div>
     </header>
     <main id="main" class="wrap" tabindex="-1">
@@ -34,9 +42,16 @@
     </main>
     <footer>
       <div class="wrap foot">
-        <span>OpenMCAS · Open research for mast cell disorders</span>
         <div>
-          <a href="https://github.com/mrdulasolutions/MCAS.Opensource"
+          <strong>OpenMCAS</strong>
+          <p>
+            Open science. Transparent discovery. Better answers for mast cell
+            disease.
+          </p>
+        </div>
+        <div class="footlinks">
+          <a href="#patients">Patient guide</a
+          ><a href="https://github.com/mrdulasolutions/MCAS.Opensource"
             >GitHub ↗</a
           ><a href="https://huggingface.co/spaces/MRDula/openmcas-browser"
             >Hugging Face ↗</a
