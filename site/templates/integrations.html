@@ -1,0 +1,167 @@
+<div class="api-doc">
+  <div class="api-lead">
+    <div>
+      <h1>$title</h1>
+      <p class="intro">$description</p>
+    </div>
+    <a class="spec-link" href="/openapi.json">OpenAPI specification ↗</a>
+  </div>
+  <nav class="doc-links" aria-label="API reference sections">
+    <a href="#explorer">Request explorer</a
+    ><a href="#connect">Connect an agent</a
+    ><a href="#endpoints">Endpoint reference</a>
+  </nav>
+  <section id="explorer" aria-labelledby="explorer-title">
+    <h2 id="explorer-title">Request explorer</h2>
+    <div id="workbench" hidden>
+      <div class="protocols" role="group" aria-label="Request protocol">
+        <button type="button" value="rest" aria-pressed="true">REST API</button
+        ><button type="button" value="mcp" aria-pressed="false">MCP</button
+        ><button type="button" value="a2a" aria-pressed="false">A2A</button>
+      </div>
+      <div class="api-grid">
+        <form id="request-form">
+          <label for="operation">Operation</label
+          ><select id="operation"></select>
+          <p id="op-help"></p>
+          <div id="api-fields"></div>
+          <div class="request-actions">
+            <button id="run-request" type="submit">Send request</button
+            ><button
+              class="copy-action"
+              type="button"
+              data-copy="agent-request"
+            >
+              Copy for agent
+            </button>
+          </div>
+          <pre id="agent-request" hidden></pre>
+        </form>
+        <div class="exchange">
+          <div class="code-heading">
+            <h3>Request <small>cURL · POSIX shell</small></h3>
+            <button
+              class="copy-action"
+              type="button"
+              data-copy="request-command"
+            >
+              Copy cURL
+            </button>
+          </div>
+          <pre
+            tabindex="0"
+            aria-label="Request command"
+          ><code id="request-command">$rest_command</code></pre>
+          <div class="code-heading">
+            <h3>Response</h3>
+            <button
+              type="button"
+              class="copy-action"
+              data-copy="response-json"
+              disabled
+            >
+              Copy JSON
+            </button>
+          </div>
+          <output id="response-status" aria-live="polite"
+            >Send a request to see the live response.</output
+          >
+          <pre
+            id="response-view"
+            tabindex="0"
+            aria-label="Response body"
+            hidden
+          ><code id="response-json"></code></pre>
+        </div>
+      </div>
+    </div>
+    <noscript
+      ><p>
+        Enable JavaScript to send a request here, or use the terminal examples
+        below.
+      </p></noscript
+    >
+  </section>
+  <section id="connect" aria-labelledby="connect-title">
+    <h2 id="connect-title">Connect an agent</h2>
+    <div class="connection">
+      <div>
+        <strong>MCP server</strong><span>Streamable HTTP · Public access</span>
+      </div>
+      <code id="mcp-address">https://openmcas.org/mcp</code
+      ><button class="copy-action" data-copy="mcp-address">Copy URL</button>
+    </div>
+    <div class="install-grid">$clients</div>
+    <div class="handoff">
+      <div class="code-heading">
+        <h3>Instructions for your agent</h3>
+        <button class="copy-action" data-copy="agent-prompt">
+          Copy instructions
+        </button>
+      </div>
+      <pre id="agent-prompt">$prompt</pre>
+    </div>
+  </section>
+  <section id="endpoints">
+    <h2>Endpoint reference</h2>
+    <div class="reference-table">
+      <table>
+        <caption class="sr">
+          Public GET operations
+        </caption>
+        <thead>
+          <tr>
+            <th>GET endpoint</th>
+            <th>Purpose</th>
+            <th>Parameters</th>
+          </tr>
+        </thead>
+        <tbody>
+          $endpoint_rows
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Compound and evidence lists return <code>items</code>, <code>total</code>,
+      <code>limit</code> and <code>offset</code>. The default page size is 25.
+      Use a limit of 1–100 and a nonnegative offset.
+    </p>
+    <p>
+      MCP tools return the research envelope in <code>structuredContent</code>.
+      Read the payload from <code>data</code> and check <code>isError</code> on
+      the tool result. A2A returns its reply in
+      <code>result.message.parts</code>.
+    </p>
+    <p>
+      <a href="/api/v1/mcp-response-schema">MCP response schema</a> ·
+      <a
+        href="https://github.com/mrdulasolutions/MCAS.Opensource/blob/main/docs/public-interfaces.md#mcp"
+        >All 20 MCP tools</a
+      >
+      · <a href="/.well-known/agent-card.json">A2A agent card</a> ·
+      <a href="/datasets/">Dataset releases</a>
+    </p>
+  </section>
+  <section id="terminal">
+    <h2>Terminal examples</h2>
+    <details>
+      <summary>REST · Read EVO756</summary>
+      <button class="copy-action" data-copy="rest-example">Copy command</button>
+      <pre><code id="rest-example">$rest_command</code></pre>
+    </details>
+    <details>
+      <summary>MCP · Initialize and call a tool</summary>
+      <button class="copy-action" data-copy="mcp-example">Copy commands</button>
+      <pre><code id="mcp-example">$mcp_command</code></pre>
+    </details>
+    <details>
+      <summary>A2A · Send a catalog message</summary>
+      <button class="copy-action" data-copy="a2a-example">Copy command</button>
+      <pre><code id="a2a-example">$a2a_command</code></pre>
+    </details>
+  </section>
+  <div id="copy-status" class="sr" role="status"></div>
+  <script id="api-config" type="application/json">
+    $config
+  </script>
+</div>

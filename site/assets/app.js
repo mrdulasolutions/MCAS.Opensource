@@ -536,36 +536,42 @@ document.querySelector(".skip").onclick = (e) => {
   main.focus();
   main.scrollIntoView();
 };
-try {
-  const response = await fetch("/research.json");
-  if (!response.ok) throw Error(response.status);
-  data = await response.json();
-  pathways = data.pathways;
-  byName = new Map(data.compounds.map((r) => [r.name, r]));
-  render();
-  activateReading(data.reading, main.dataset.page);
-  if (
-    new URLSearchParams(location.search).has("other") &&
-    main.querySelector("[data-advanced]")
-  )
-    main.querySelector("[data-advanced]").open = true;
-  window.addEventListener("hashchange", () => {
-    if (location.hash === "#main") {
-      main.focus();
-      return;
-    }
-    if (
-      !Object.hasOwn(modules, location.hash.slice(1).split("?")[0]) &&
-      !["home", "patients"].includes(location.hash.slice(1))
-    )
-      return;
+if (document.querySelector(".api-doc")) {
+  main.dataset.page = "integrations";
+  document.querySelector("#reading-controls").hidden = true;
+  await import("./integrations.js");
+} else {
+  try {
+    const response = await fetch("/research.json");
+    if (!response.ok) throw Error(response.status);
+    data = await response.json();
+    pathways = data.pathways;
+    byName = new Map(data.compounds.map((r) => [r.name, r]));
     render();
-    main.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-  });
-} catch {
-  main.insertAdjacentHTML(
-    "beforeend",
-    '<p role="status">Interactive tools could not load. Reload to retry.</p>',
-  );
+    activateReading(data.reading, main.dataset.page);
+    if (
+      new URLSearchParams(location.search).has("other") &&
+      main.querySelector("[data-advanced]")
+    )
+      main.querySelector("[data-advanced]").open = true;
+    window.addEventListener("hashchange", () => {
+      if (location.hash === "#main") {
+        main.focus();
+        return;
+      }
+      if (
+        !Object.hasOwn(modules, location.hash.slice(1).split("?")[0]) &&
+        !["home", "patients"].includes(location.hash.slice(1))
+      )
+        return;
+      render();
+      main.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+  } catch {
+    main.insertAdjacentHTML(
+      "beforeend",
+      '<p role="status">Interactive tools could not load. Reload to retry.</p>',
+    );
+  }
 }

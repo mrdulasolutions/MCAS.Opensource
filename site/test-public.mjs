@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
@@ -36,35 +37,29 @@ assert.equal(
 
 const client = new Client({ name: "openmcas-test", version: "1.0.0" });
 await client.connect(new StreamableHTTPClientTransport(new URL(base + "/mcp")));
-const cases = {
-  search_compounds: { query: "MRGPRX2", limit: 2 },
-  get_compound: { name: "EVO756" },
-  compare_compounds: { names: ["Cetirizine", "Avapritinib"] },
-  get_compound_interactions: { name: "Cetirizine" },
-  get_similar_compounds: { name: "Curcumin" },
-  get_compound_pharmacokinetics: { name: "Avapritinib" },
-  search_evidence: { query: "PSB-172656" },
-  get_study: { id: "https://doi.org/10.1248/bpb.26.1685" },
-  get_evidence_summary: {
-    name: "Quercetin",
-    hypothesis: "mast_cell_inhibition_at_10uM",
-  },
-  search_clinical_trials: { query: "EVO756", limit: 3 },
-  get_evidence_gaps: { name: "EVO756", hypothesis: "sustained_MCAS_remission" },
-  list_pathways: {},
-  get_pathway: { name: "FcεRI" },
-  get_target: { name: "H1" },
-  get_trigger_mechanism: { query: "substance P" },
-  run_screen: { target: "KIT", limit: 5 },
-  run_sensitivity_analysis: {
-    target: "KIT",
-    baseline_weight: 0,
-    alternative_weight: 1,
-  },
-  get_validation_results: {},
-  generate_research_hypothesis: { name: "Cetirizine" },
-  define_term: { term: "IC50" },
-};
+const cases = JSON.parse(
+  await readFile(new URL("./mcp-examples.json", import.meta.url), "utf8"),
+);
+const reference = await fetch(base + "/integrations/");
+assert.equal(reference.status, 200);
+const configBlock = (await reference.text()).match(
+  /<script id="api-config" type="application\/json">([\s\S]*?)<\/script>/,
+);
+assert.ok(configBlock, "API explorer has a request configuration");
+const config = JSON.parse(configBlock[1]);
+assert.deepEqual(config.tools, cases);
+const openapi = await read("/openapi.json");
+for (const [path, { get }] of Object.entries(openapi.paths)) {
+  assert.equal(config.rest[get.operationId]?.path, path);
+  assert.deepEqual(
+    config.rest[get.operationId].parameters,
+    get.parameters ?? [],
+  );
+}
+assert.equal(
+  Object.keys(config.rest).length,
+  Object.keys(openapi.paths).length,
+);
 const listed = (await client.listTools()).tools;
 assert.deepEqual(listed.map((t) => t.name).sort(), Object.keys(cases).sort());
 const keys = [

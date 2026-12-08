@@ -2,6 +2,8 @@
 
 The Cloudflare service provides public, read-only access to the research atlas. The live catalog can change after a correction. Use a [dataset release](https://openmcas.org/datasets/) when an analysis needs to be reproducible.
 
+Try a live request, copy its cURL command or hand the configured request to an agent in the [API & MCP reference](https://openmcas.org/integrations/).
+
 ## HTTP API v1
 
 ```sh

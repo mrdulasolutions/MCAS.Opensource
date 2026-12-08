@@ -5,6 +5,7 @@ from html import escape
 from string import Template
 from xml.etree import ElementTree as ET
 
+from scripts.integration_reference import reference_page
 from scripts.atlas_reading import additional_pages, release_manifests
 from research_catalog import ROOT, SCORE_NOTE, SOURCE, record_slug
 
@@ -247,7 +248,9 @@ def home_content(data):
 
 
 def publish(dest, data):
+    publish_agent_manifest(dest)
     pages = make_pages(data)
+    pages["/integrations/"] = reference_page(Page, json.loads((dest / "openapi.json").read_text()))
     template = (ROOT / "site/assets/index.html").read_text()
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     releases = {m["url"]: m for m in release_manifests()}
@@ -371,7 +374,6 @@ def publish(dest, data):
         ]
     )
     (dest / "llms.txt").write_text("\n\n".join(guide) + "\n")
-    publish_agent_manifest(dest)
     # Drop retired records when rebuilding a previous atlas in place.
     for section in ("compounds", "pathways"):
         for index in (dest / section).glob("*/index.html"):

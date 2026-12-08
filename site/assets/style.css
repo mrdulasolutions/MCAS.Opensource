@@ -1204,3 +1204,277 @@ main code {
   row-gap: 1rem;
   flex-wrap: wrap;
 }
+
+/* Integration reference */
+.api-doc {
+  max-width: 1130px;
+  margin-inline: auto;
+}
+.api-doc h1 {
+  margin: 0;
+}
+.api-doc h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  margin: 0 0 1rem;
+}
+.api-doc h3 {
+  font:
+    650 1rem/1.35 "Source Sans",
+    sans-serif;
+  margin: 0;
+}
+.api-doc section[id] {
+  scroll-margin-top: 1rem;
+}
+.api-lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.api-lead .intro {
+  margin: 0.7rem 0;
+  max-width: 57ch;
+}
+.spec-link {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.doc-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+.doc-links a {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.api-doc > section + section {
+  margin-top: 2.5rem;
+}
+.protocols {
+  display: flex;
+  background: #edf3f1;
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  padding: 6px;
+  gap: 4px;
+}
+.protocols button {
+  font:
+    600 0.94rem/1.3 "Source Sans",
+    sans-serif;
+  padding: 0.48rem 0.9rem;
+  color: #32524e;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+}
+.protocols button[aria-pressed="true"] {
+  color: white;
+  background: #245247;
+}
+.api-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.45fr);
+  border: 1px solid var(--rule);
+}
+#request-form {
+  padding: 1.25rem;
+  min-width: 0;
+}
+#request-form label {
+  display: block;
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+}
+#request-form select,
+#request-form input,
+#request-form textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: white;
+  color: var(--ink);
+  border: 1px solid #91a59e;
+  border-radius: 3px;
+  padding: 0.45rem 0.55rem;
+}
+#request-form textarea {
+  font:
+    0.85rem/1.5 ui-monospace,
+    monospace;
+  resize: vertical;
+}
+#api-fields label {
+  margin: 0.7rem 0;
+}
+#request-form button {
+  margin-top: 0.65rem;
+}
+#op-help {
+  color: var(--muted);
+  font-size: 0.94rem;
+  margin: 0.65rem 0;
+}
+.exchange {
+  background: #182f37;
+  padding: 1.2rem 1.35rem;
+  color: #f2f7f5;
+  min-width: 0;
+}
+.code-heading,
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.code-heading small {
+  font-weight: 400;
+  color: #bcd0cc;
+  margin-left: 0.4rem;
+}
+.api-doc pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0.7rem 0;
+  font:
+    0.84rem/1.6 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+}
+.exchange pre {
+  max-height: 18rem;
+  overflow: auto;
+  color: #e8f6f0;
+  padding: 0.85rem;
+  background: #11282e;
+  border-radius: 3px;
+}
+.exchange pre + div {
+  border-top: 1px solid #496167;
+  padding-top: 0.9rem;
+  margin-top: 1rem;
+}
+.exchange output {
+  display: block;
+  color: #c9d9d6;
+  margin: 0.6rem 0;
+  font-size: 0.9rem;
+}
+.api-doc .copy-action {
+  display: none;
+  padding: 0.3rem 0.65rem;
+  font:
+    0.92rem "Source Sans",
+    sans-serif;
+  border-radius: 3px;
+  background: transparent;
+  border: 1px solid #829790;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.api-doc.interactive .copy-action {
+  display: inline-block;
+}
+.exchange .copy-action {
+  color: #e1f3ed;
+  border-color: #79918a;
+}
+.api-doc .copy-action:disabled {
+  opacity: 0.6;
+}
+.connection {
+  padding: 1rem 1.1rem;
+  background: var(--light);
+  border-left: 3px solid var(--accent);
+  flex-wrap: wrap;
+}
+.connection strong,
+.connection span {
+  display: block;
+}
+.connection span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.connection code {
+  margin-right: auto;
+}
+.install-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.install-grid section,
+.handoff {
+  border: 1px solid var(--rule);
+  padding: 1rem;
+  min-width: 0;
+}
+.handoff pre {
+  font:
+    1rem/1.55 "Source Sans",
+    sans-serif;
+  max-width: 88ch;
+}
+.reference-table {
+  overflow: auto;
+}
+.reference-table table {
+  width: 100%;
+}
+.reference-table th,
+.reference-table td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+.api-doc details {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.api-doc summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.api-doc details pre {
+  background: #f3f6f4;
+  padding: 0.8rem;
+}
+@media (max-width: 760px) {
+  .api-grid,
+  .install-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .api-lead {
+    display: block;
+  }
+  .doc-links {
+    gap: 0.65rem 1rem;
+  }
+  .reference-table code {
+    overflow-wrap: anywhere;
+  }
+  .connection {
+    gap: 0.6rem;
+  }
+  .code-heading small {
+    display: block;
+    margin: 0;
+  }
+}
+
+.request-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}

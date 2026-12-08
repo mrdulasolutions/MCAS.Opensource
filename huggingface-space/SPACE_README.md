@@ -28,7 +28,7 @@ tags:
 
 [Standalone research platform](https://openmcas.org) · [Compare compounds](https://openmcas.org/compounds/) · [Patient guide](https://openmcas.org/patients/)
 
-For programmatic access, the atlas publishes a [full Markdown catalog](https://openmcas.org/llms-full.txt), [versioned datasets](https://openmcas.org/datasets/), [the public API, 20 MCP tools and A2A access](https://openmcas.org/integrations/) and a [read-only agent manifest](https://openmcas.org/.well-known/agents.json).
+For programmatic access, the atlas publishes a [full Markdown catalog](https://openmcas.org/llms-full.txt), [versioned datasets](https://openmcas.org/datasets/), [a live API explorer with copyable REST, MCP and A2A commands](https://openmcas.org/integrations/) and a [read-only agent manifest](https://openmcas.org/.well-known/agents.json).
 
 The composite score ranks research hypotheses. It is not a probability of effectiveness.
 
